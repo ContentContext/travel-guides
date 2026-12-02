@@ -62,15 +62,17 @@ button,input,select{font:inherit;color:inherit}
 .mast nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .mast nav a:hover{color:var(--red)}
 /* section heads, index-like */
-.kicker{display:flex;align-items:center;gap:14px;border-top:6px solid var(--ink);padding-top:16px;margin-bottom:clamp(20px,3vw,36px)}
+.kicker{display:flex;align-items:center;gap:14px;border-top:6px solid var(--ink);padding:16px 56px 0 0;margin-bottom:clamp(20px,3vw,36px);position:relative}
+.kicker.closed{margin-bottom:0}
+.secbody[hidden]{display:none}
 .kicker span{font-size:14px;font-weight:600}
-.kicker b{display:grid;place-items:center;width:40px;height:40px;margin:4px;background:var(--red);color:#fff;font:700 18px/1 Epilogue,sans-serif;transform:rotate(45deg)}
+.kicker b{display:grid;place-items:center;width:40px;height:40px;margin:4px;background:var(--red);color:#fff;font:700 18px/1 Sentient,Georgia,serif;transform:rotate(45deg)}
 .kicker b>span{transform:rotate(-45deg)}
 .kicker b.y{background:var(--blue)}
 .kicker i{flex:1;height:0;border-top:1px dashed var(--rule)}
 .kicker em{font:italic 400 15px Melodrama,Georgia,serif;color:var(--muted)}
 .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
-.lead h2{font:700 clamp(40px,5.8vw,72px)/.98 Epilogue,sans-serif;letter-spacing:-.035em}
+.lead h2{font:700 clamp(38px,5.4vw,66px)/1 Sentient,Georgia,serif;letter-spacing:-.015em}
 .lead p{margin:0;color:var(--muted);max-width:44ch;font-size:18px}
 /* tool */
 .tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -122,15 +124,16 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* results as an index */
 .results{margin-top:clamp(48px,6vw,80px)}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:8px}
-.rhead h3{font:700 clamp(26px,3.2vw,40px)/1.05 Epilogue,sans-serif;letter-spacing:-.03em}
-.resd>summary{list-style:none;cursor:pointer;position:relative;padding-right:56px}
+.rhead h3{font:700 clamp(26px,3vw,36px)/1.12 Sentient,Georgia,serif}
+.resd>summary{list-style:none;cursor:pointer;position:relative}
 .resd>summary::-webkit-details-marker{display:none}
-.resd>summary .tog{position:absolute;right:0;top:22px;width:36px;height:36px;background:var(--ink)}
-.resd>summary .tog::before,.resd>summary .tog::after{content:"";position:absolute;left:10px;right:10px;top:17px;height:2px;background:var(--paper)}
-.resd>summary .tog::after{transform:rotate(90deg);transition:transform .2s}
-.resd[open]>summary .tog::after{transform:rotate(0)}
-.resd>summary:hover .tog{background:var(--red)}
-.resd>summary .rhead{padding-right:0}
+.tog{position:absolute;right:0;top:0;width:36px;height:36px;background:var(--ink);border:0;padding:0;cursor:pointer}
+.kicker .tog{top:-6px;width:40px;height:40px}
+.tog::before,.tog::after{content:"";position:absolute;left:10px;right:10px;top:calc(50% - 1px);height:2px;background:var(--paper)}
+.tog::after{transform:rotate(90deg);transition:transform .2s}
+.tog[aria-expanded=true]::after,.resd[open]>summary .tog::after{transform:rotate(0)}
+.tog:hover,.resd>summary:hover .tog{background:var(--red)}
+.resd>summary .rhead{padding-right:56px}
 .resd:not([open])>summary .rhead{margin-bottom:0}
 .stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .stile{border:0;background:transparent;padding:10px 6px 8px;cursor:pointer;display:grid;justify-items:start;gap:2px;text-align:left;border-top:4px solid var(--rule)}
@@ -140,8 +143,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .stile:hover{border-top-color:var(--ink)}
 .stile[aria-pressed=true]{border-top-color:var(--red);background:var(--card)}
 .stile[aria-pressed=true] span{color:var(--ink);font-weight:600}
-.fchip{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 6px}
-.fchip svg{width:26px;height:26px;flex:none}
+.ftiles .stile svg{width:72px;height:72px;margin-bottom:6px}
 .cbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:220px}
 .cbars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .cbars i{display:block;background:var(--ochre);min-height:3px}
@@ -195,7 +197,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .back h3{padding-right:64px}
 .card.lock .back{border-top-color:var(--red)}
 .card.hl .face{outline:2px solid var(--red);outline-offset:6px}
-.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--card)}
+.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--sea)}
 .pic>svg{position:absolute;inset:0;width:100%;height:100%}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:16px 0 0;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -251,7 +253,8 @@ footer a{color:var(--ink)}
 
 <main>
 <section class="band" id="halfway" aria-labelledby="h-half"><div class="wrap">
- <div class="kicker"><b><span>1</span></b><span>Meet halfway</span><i></i><em>Plate I · the halfway map</em></div>
+ <div class="kicker"><b><span>1</span></b><span>Meet halfway</span><i></i><em>Plate I · the halfway map</em><button class="tog" type="button" aria-expanded="true" aria-controls="sb1" aria-label="Open or close Meet halfway"></button></div>
+ <div class="secbody" id="sb1">
  <div class="lead">
   <h2 id="h-half">Find a historic inn halfway between friends</h2>
   <p>Type two addresses. In Inns follows the road between you, finds the point where your drive times are equal, and lists the old inns around it by drive time. Slide the point if one of you is happy to drive further.</p>
@@ -284,11 +287,12 @@ footer a{color:var(--ink)}
   </div>
  </div>
  <div class="results" id="results" aria-live="polite"></div>
-</div></section>
+</div></div></section>
 
 <div class="ticker b" id="t2" aria-hidden="true"><div class="vp"><div class="tr"></div></div></div>
 <section class="band reg" id="register" aria-labelledby="h-reg"><div class="wrap">
- <div class="kicker"><b class="y"><span>2</span></b><span>The register</span><i></i><em>Plate II · every inn, counted</em></div>
+ <div class="kicker"><b class="y"><span>2</span></b><span>The register</span><i></i><em>Plate II · every inn, counted</em><button class="tog" type="button" aria-expanded="true" aria-controls="sb2" aria-label="Open or close The register"></button></div>
+ <div class="secbody" id="sb2">
  <div class="lead">
   <h2 id="h-reg">Every inn 100 years or older</h2>
   <p>Taverns, coaching inns, village inns, grand hotels and old houses turned bed-and-breakfasts. Hover over a card to turn it over; click or tap to pin it.</p>
@@ -309,7 +313,7 @@ footer a{color:var(--ink)}
  </form>
  <div class="picked" id="picked"></div>
  <div id="out"><div class="empty">Opening the register…</div></div>
-</div></section>
+</div></div></section>
 </main>
 
 <footer class="band" id="notes"><div class="wrap cols">
@@ -381,16 +385,23 @@ const picto=t=>`<use href="#pt${Math.max(0,TYPES.indexOf(t))}"/>`;
 const house='<svg viewBox="0 0 9 11" aria-hidden="true"><path d="M0 11V4L4.5 0L9 4V11Z" fill="currentColor"/></svg>';
 
 /* the card picture: a small atlas plate */
+const SHAPE={
+ ME:'<circle cx="104" cy="70" r="52"/>',
+ NH:'<path d="M104 14L160 118H48Z"/>',
+ VT:'<rect x="72" y="12" width="64" height="112"/>',
+ MA:'<rect x="40" y="38" width="128" height="68"/>',
+ RI:'<path d="M104 14L160 70L104 126L48 70Z"/>',
+ CT:'<rect x="54" y="20" width="100" height="100"/>',
+ NY:'<path d="M48 122A56 56 0 0 1 160 122Z"/>'};
 function plate(i){
  const b=BBOX[i.state],pad=Math.max(b[2]-b[0],b[3]-b[1])*.08,x0=b[0]-pad,y0=b[1]-pad,w=b[2]-b[0]+2*pad,h=b[3]-b[1]+2*pad;
  const [px,py]=P(i.lat,i.lng),sc=Math.max(w,h)/120;
- return `<svg viewBox="0 0 240 160" aria-hidden="true">
- <rect x="62" y="18" width="92" height="92" fill="var(--w${i.state})" style="mix-blend-mode:multiply"/>
+ const stamp=`<g transform="translate(166 12)"><rect width="62" height="46" fill="var(--card)"/>${[...Array(11)].map((_,k)=>`<circle cx="${3+k*5.6}" cy="0" r="1.8" fill="var(--sea)"/><circle cx="${3+k*5.6}" cy="46" r="1.8" fill="var(--sea)"/>`).join('')}${[...Array(9)].map((_,k)=>`<circle cx="0" cy="${3+k*5.1}" r="1.8" fill="var(--sea)"/><circle cx="62" cy="${3+k*5.1}" r="1.8" fill="var(--sea)"/>`).join('')}<rect x="4" y="4" width="54" height="38" fill="none" stroke="var(--ink)" stroke-width=".7"/><text x="31" y="27" text-anchor="middle" font-family="Epilogue" font-weight="700" font-size="${i.yearApprox?13:17}" fill="var(--ink)">${yr(i)}</text><text x="31" y="37" text-anchor="middle" font-family="Melodrama" font-style="italic" font-size="8" fill="var(--muted)">built</text></g>`;
+ return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="var(--sea)"/><rect width="240" height="160" fill="url(#sea)"/>
+ <g fill="var(--w${i.state})" style="mix-blend-mode:multiply">${SHAPE[i.state]||SHAPE.CT}</g>
  <svg x="18" y="10" width="136" height="136" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="url(#cp${i.state})" stroke="var(--ink)" stroke-width="${sc*.9}"/><circle cx="${px}" cy="${py}" r="${sc*5}" fill="var(--red)"/><circle cx="${px}" cy="${py}" r="${sc*11}" fill="none" stroke="var(--red)" stroke-width="${sc*1.2}"/></svg>
- <svg x="190" y="14" width="34" height="34" viewBox="0 0 40 40">${picto(i.typology)}</svg>
- <text x="226" y="128" text-anchor="end" font-family="Epilogue" font-weight="700" font-size="${i.yearApprox?26:30}" letter-spacing="-1" fill="var(--ink)">${yr(i)}</text>
- <text x="226" y="145" text-anchor="end" font-family="Epilogue" font-size="9.5" fill="var(--muted)">built</text>
- <text x="18" y="152" font-family="Epilogue" font-size="10" font-weight="600" fill="var(--ink)">${esc(i.town.toLowerCase())}</text></svg>`}
+ ${stamp}<g transform="translate(178 94)"><circle cx="19" cy="19" r="25" fill="var(--card)" stroke="var(--ink)" stroke-width=".8"/><svg x="1" y="1" width="36" height="36" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
+ <text x="14" y="152" font-family="Epilogue" font-size="10" font-weight="600" fill="var(--ink)">${esc(i.town.toLowerCase())}</text></svg>`}
 function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
 
 /* ---------- state ---------- */
@@ -640,7 +651,8 @@ function buildFilters(){
  document.getElementById('states').className='stiles';
  document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06;return`<button type="button" class="stile" aria-pressed="false" data-st="${s}"><svg viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--w${s})"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/110}"/></svg><b>${INNS.filter(i=>i.state===s).length}</b><span>${ABBR[s]}</span></button>`}).join('');
  const foods=[...new Set(INNS.flatMap(i=>i.food))].sort((a,b)=>(a==='Not recorded')-(b==='Not recorded')||a.localeCompare(b));
- document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="chip fchip" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--paper)"/>${FOODI[f]||FOODI['Not recorded']}</svg>${esc(f)}</button>`).join('');
+ document.getElementById('foods').className='stiles ftiles';
+ document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="stile" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 26 26" aria-hidden="true">${FOODI[f]||FOODI['Not recorded']}</svg><b>${INNS.filter(i=>i.food.includes(f)).length}</b><span>${esc(f)}</span></button>`).join('');
  const ys=INNS.map(i=>i.year),mn=Math.min(...ys),mx=Math.max(...ys);
  for(const id of['y0','y1']){const el=document.getElementById(id);el.min=mn;el.max=mx;el.placeholder=id==='y0'?mn:mx}
  document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
@@ -664,6 +676,9 @@ function bind(){
  document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VIEW=b.dataset.v;document.querySelectorAll('.views .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
  document.getElementById('clear').addEventListener('click',clearF)}
 
+for(const t of document.querySelectorAll('.kicker .tog')){const id=t.getAttribute('aria-controls'),b=document.getElementById(id),k=t.closest('.kicker');
+ const setOpen=o=>{b.hidden=!o;t.setAttribute('aria-expanded',o);k.classList.toggle('closed',!o);store.set('sec-'+id,o);if(o&&id==='sb1')requestAnimationFrame(()=>drawMap&&drawMap())};
+ if(store.get('sec-'+id)===false)setOpen(false);t.addEventListener('click',()=>setOpen(b.hidden))}
 document.getElementById('tpause').addEventListener('click',e=>{const p=document.body.classList.toggle('paused');e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p)});
 document.getElementById('dateline').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 Promise.all([fetch('data/inns.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/towns.json').then(r=>{if(!r.ok)throw r;return r.json()})]).then(([inns,towns])=>{
