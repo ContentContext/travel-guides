@@ -17,9 +17,9 @@
 @font-face{font-family:'Sentient';src:url(fonts/sentient-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Sentient';src:url(fonts/sentient-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Sentient';src:url(fonts/sentient-400i.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Epilogue';src:url(fonts/epilogue-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Epilogue';src:url(fonts/epilogue-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Epilogue';src:url(fonts/epilogue-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;ascent-override:79%;descent-override:16%;line-gap-override:0%}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;ascent-override:79%;descent-override:16%;line-gap-override:0%}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;ascent-override:79%;descent-override:16%;line-gap-override:0%}
 @font-face{font-family:'Melodrama';src:url(fonts/melodrama-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 :root{color-scheme:light dark;
@@ -424,7 +424,7 @@ function plate(i){
  <g fill="var(--w${i.state})" style="mix-blend-mode:multiply">${SHAPE[i.state]||SHAPE.CT}</g>
  <svg x="18" y="10" width="136" height="136" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="url(#cp${i.state})" stroke="var(--ink)" stroke-width="${sc*.9}"/><circle cx="${px}" cy="${py}" r="${sc*5}" fill="var(--red)"/><circle cx="${px}" cy="${py}" r="${sc*11}" fill="none" stroke="var(--red)" stroke-width="${sc*1.2}"/></svg>
  ${stamp}<g transform="translate(178 94)"><circle cx="19" cy="19" r="25" fill="var(--card)" stroke="var(--ink)" stroke-width=".8"/><svg x="1" y="1" width="36" height="36" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
- <text x="10" y="151" font-family="Melodrama" font-style="italic" font-size="22" fill="var(--ink)"${i.town.length>13?` textLength="${Math.min(150,i.town.length*8.6)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(i.town)}</text></svg>`}
+ <text x="12" y="149" font-family="Melodrama" font-style="italic" font-size="14.3" fill="var(--ink)"${i.town.length>21?` textLength="${Math.min(150,i.town.length*5.6)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(i.town)}</text></svg>`}
 function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
 
 /* ---------- state ---------- */
