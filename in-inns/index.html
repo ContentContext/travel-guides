@@ -378,7 +378,7 @@ const FOODI={
  'Fine dining':'<path d="M8.5 5h9c0 5-2 8-4.5 8S8.5 10 8.5 5Z" fill="var(--red)"/><path d="M13 13v7M9 20.5h8" stroke="var(--ink)" stroke-width="1.4"/>',
  'French':'<path d="M6 19L19 6" stroke="var(--ochre)" stroke-width="5" stroke-linecap="round"/><path d="M9 14l2 2M12 11l2 2M15 8l2 2" stroke="var(--ink)" stroke-width="1"/>',
  'New England classic':'<path d="M5 12h16c0 5-3.5 8-8 8s-8-3-8-8Z" fill="var(--blue)"/><path d="M9 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4" fill="none" stroke="var(--ink)" stroke-width="1.2"/>',
- 'Seafood':'<path d="M13 19.5L4.2 12.6C5 7.6 8.6 4.5 13 4.5s8 3.1 8.8 8.1Z" fill="var(--pMA)"/><path d="M13 19.5L7 7.6M13 19.5L10 5.2M13 19.5V4.6M13 19.5L16 5.2M13 19.5L19 7.6M13 19.5L5.2 10" stroke="var(--paper)" stroke-width=".9"/><path d="M13 19.5L20.8 10" stroke="var(--paper)" stroke-width=".9"/><path d="M10.2 19.2h5.6l-1 2.3h-3.6Z" fill="var(--pMA)"/>',
+ 'Seafood':'<path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" fill="var(--card)"/><path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" transform="translate(5.4 11.6) scale(1) translate(-5.4 -11.6)" fill="none" stroke="var(--pMA)" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" transform="translate(5.4 11.6) scale(0.8) translate(-5.4 -11.6)" fill="none" stroke="var(--pMA)" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" transform="translate(5.4 11.6) scale(0.61) translate(-5.4 -11.6)" fill="none" stroke="var(--pMA)" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" transform="translate(5.4 11.6) scale(0.43) translate(-5.4 -11.6)" fill="none" stroke="var(--pMA)" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M5.2 8.6C7.6 4.8 13.4 3.4 18.2 5c4.2 1.4 5.6 6 4.6 10.2c-1.2 4.8-6.2 7.2-11 6.2c-3.4-.7-5.4-3.2-5.9-6.1c-1.6-1.6-1.8-4.4-.7-6.7Z" transform="translate(5.4 11.6) scale(0.27) translate(-5.4 -11.6)" fill="none" stroke="var(--pMA)" stroke-width="2.6" vector-effect="non-scaling-stroke"/>',
  'Tavern fare':'<rect x="7" y="8" width="9" height="12" fill="var(--ochre)"/><rect x="7" y="6" width="9" height="3" fill="var(--card)" stroke="var(--ink)" stroke-width=".9"/><path d="M16 11h2.5v5H16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>',
  'Not recorded':'<path d="M8 13h10" stroke="var(--muted)" stroke-width="2"/>'};
 const picto=t=>`<use href="#pt${Math.max(0,TYPES.indexOf(t))}"/>`;
@@ -431,7 +431,7 @@ const GEO={
    const line1=p.housenumber&&p.street?`${p.housenumber} ${p.street}`:p.street&&p.name!==p.street?(p.name?p.name+', '+p.street:p.street):p.name||p.street||p.city;
    const place=p.city&&p.city!==line1?p.city:(p.county||'');
    const name=[line1,place].filter(Boolean).join(', ')+(st?', '+st:'');
-   return{name,s:st,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]}}).filter(t=>{if(seen.has(t.name))return false;seen.add(t.name);return true}).slice(0,6)},
+   return{name,s:st,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],pr:p.osm_key==='place'?0:p.osm_key==='highway'?2:1}}).sort((a,b)=>a.pr-b.pr).filter(t=>{if(seen.has(t.name))return false;seen.add(t.name);return true}).slice(0,8)},
  async route(a,b){
   if(CFG.ROUTER==='google'&&CFG.GOOGLE_KEY){
    const j=await getJSON('https://routes.googleapis.com/directions/v2:computeRoutes',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':CFG.GOOGLE_KEY,'X-Goog-FieldMask':'routes.duration,routes.distanceMeters,routes.polyline.geoJsonLinestring,routes.legs.steps.staticDuration,routes.legs.steps.polyline.geoJsonLinestring'},body:JSON.stringify({origin:{location:{latLng:{latitude:a.lat,longitude:a.lng}}},destination:{location:{latLng:{latitude:b.lat,longitude:b.lng}}},travelMode:'DRIVE',polylineEncoding:'GEO_JSON_LINESTRING'})});
@@ -473,8 +473,10 @@ function combo(id,key){
   ul.hidden=false;inp.setAttribute('aria-expanded','true');act>=0?inp.setAttribute('aria-activedescendant','o'+id+act):inp.removeAttribute('aria-activedescendant')};
  const search=async()=>{const q=inp.value.trim();if(q.length<3){opts=[];close();return opts}
   const my=++seq;say('Searching…');
-  try{const r=await GEO.search(q);if(my!==seq)return opts;opts=r;act=-1;say(r.length?'':'No address found. Try adding the town and state.',!r.length);show()}
-  catch(e){if(my===seq)say('Address search is not answering right now. Try again in a moment.',true)}
+  const [w0,w1]=q.toLowerCase().split(',').map(x=>x.trim());const loc=w0.length>2?TOWNS.filter(t=>t.n.startsWith(norm(w0))&&(!w1||t.s.toLowerCase().startsWith(w1)||(ABBR[t.s]||'').toLowerCase().startsWith(w1))).sort((a,b)=>(a.n===norm(w0)?0:1)-(b.n===norm(w0)?0:1)||PRI.indexOf(a.s)-PRI.indexOf(b.s)).slice(0,4).map(t=>({name:`${t.name}, ${t.s}`,s:t.s,lat:t.lat,lng:t.lng})):[];
+  if(loc.length&&my===seq){opts=loc;show()}
+  try{const r0=await GEO.search(q),seenN=new Set(loc.map(t=>t.name.toLowerCase())),r=[...loc,...r0.filter(t=>!seenN.has(t.name.toLowerCase())&&!loc.some(l=>Math.abs(l.lat-t.lat)<.02&&Math.abs(l.lng-t.lng)<.02))].slice(0,8);if(my!==seq)return opts;opts=r;act=-1;say(r.length?'':'No address found. Try adding the town and state.',!r.length);show()}
+  catch(e){if(my===seq){if(loc.length){opts=loc;say('');show()}else say('Address search is not answering right now. Try again in a moment.',true)}}
   return opts};
  inp.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,320)});
  inp.addEventListener('focus',()=>{if(opts.length&&inp.value)show()});
