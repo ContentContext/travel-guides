@@ -123,7 +123,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .mapbox svg.drag{cursor:grabbing}
 .mapctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mapctl .zb{display:inline-flex;gap:0}
-.mapctl .zb .chip{width:44px;padding:0;font-size:20px;line-height:1}
+.mapctl .zb .chip{min-width:44px;padding:0 14px;font-size:15px;line-height:1}
+.mapctl [data-zoom]{font-size:20px!important;padding:0!important;width:44px}
 .mapctl .zb .chip:first-child{border-radius:999px 0 0 999px}.mapctl .zb .chip:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
 .mapctl .small{margin-left:auto}
 .tip{position:absolute;z-index:4;pointer-events:none;background:var(--card);border-top:4px solid var(--ink);box-shadow:0 8px 24px #0003;padding:10px 12px;max-width:260px;font-size:13px;line-height:1.4}
@@ -258,9 +259,9 @@ footer a{color:var(--ink)}
 <body>
 <div class="ticker" id="t1"><div class="vp"><div class="tr" aria-hidden="true"></div></div><button class="tp" type="button" id="tpause">Pause</button></div>
 <header class="mast">
- <div class="ear"><span>Vol. I · New England &amp; eastern New York</span><span id="dateline"></span><span id="tally">Historic inns, 100 years or older</span></div>
+ <div class="ear"><span>Vol. I · New England &amp; Eastern New York</span><span id="dateline"></span><span id="tally">Historic inns, 100 years or older</span></div>
  <h1><a href="#halfway">In Inns</a></h1>
- <p class="strap">A register of old inns, and a way to meet halfway at one</p>
+ <p class="strap">A register of old inns. Let’s meet halfway</p>
  <nav aria-label="Sections"><a href="#halfway">Meet halfway</a><a href="#register">The register</a><a href="#notes">Notes</a></nav>
 </header>
 
@@ -302,6 +303,7 @@ footer a{color:var(--ink)}
    <button class="chip" type="button" data-view="trip" aria-pressed="true">Zoom to trip</button>
    <button class="chip" type="button" data-view="whole" aria-pressed="false">Whole region</button>
    <span class="zb"><button class="chip" type="button" data-zoom="1" aria-label="Zoom in">+</button><button class="chip" type="button" data-zoom="-1" aria-label="Zoom out">−</button></span>
+   <span class="zb" role="group" aria-label="Distance units"><button class="chip" type="button" data-unit="mi" aria-pressed="false">Miles</button><button class="chip" type="button" data-unit="km" aria-pressed="false">Km</button></span>
    <span class="small">Drag the map to move around</span>
   </div></div>
  </div>
@@ -359,7 +361,9 @@ function slerp(a,b,t){const p1=a.lat*R,l1=a.lng*R,p2=b.lat*R,l2=b.lng*R;
  if(d<1e-9)return{lat:a.lat,lng:a.lng};const A=Math.sin((1-t)*d)/Math.sin(d),B=Math.sin(t*d)/Math.sin(d);
  const x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
  return{lat:Math.atan2(z,Math.hypot(x,y))/R,lng:Math.atan2(y,x)/R}}
-const mi=n=>n<10?n.toFixed(1)+' mi':Math.round(n)+' mi';
+let UNIT=(()=>{try{return JSON.parse(localStorage.getItem('ininns.unit'))==='km'?'km':'mi'}catch(e){return'mi'}})();const KM=1.609344;
+const mi=n=>{const v=UNIT==='km'?n*KM:n;return(v<10?v.toFixed(1):Math.round(v))+' '+UNIT};
+const dl=r=>UNIT==='km'?`${Math.round(r*KM)} km`:`${r} miles`,dshort=r=>UNIT==='km'?`${Math.round(r*KM)} km`:`${r} mi`;
 const yr=i=>(i.yearApprox?'c. ':'')+i.year;
 const NOW=new Date().getFullYear();
 const store={get(k){try{return JSON.parse(localStorage.getItem('ininns.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('ininns.'+k,JSON.stringify(v))}catch(e){}}};
@@ -560,8 +564,8 @@ function drawMap(){
  const pin=(t,l,c)=>{const [x,y]=P(t.lat,t.lng);return`<rect x="${x-11*k}" y="${y-11*k}" width="${22*k}" height="${22*k}" fill="${c}" stroke="var(--paper)" stroke-width="${1.5*k}"/><text x="${x}" y="${y}" fill="${l==='A'?'var(--paper)':'#fff'}" font-size="${12*k}" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="Epilogue">${l}</text>`};
  if(A)h+=pin(A,'A','var(--ink)');if(B)h+=pin(B,'B','var(--blue)');
  // scale bar
- const sl=[5,10,25,50,100].find(v=>v*U>W*.12)||100,sw=sl*U,sx=x1-sw-16*k,sy=y1-58*k;
- h+=`<g><rect x="${sx}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--ink)"/><rect x="${sx+sw/2}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><text x="${sx}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)">0</text><text x="${sx+sw}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)" text-anchor="end">${sl} miles</text></g>`;
+ const su=UNIT==='km'?1/KM:1,sl=[5,10,25,50,100,200].find(v=>v*su*U>W*.12)||200,sw=sl*su*U,sx=x1-sw-16*k,sy=y1-58*k;
+ h+=`<g><rect x="${sx}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--ink)"/><rect x="${sx+sw/2}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><text x="${sx}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)">0</text><text x="${sx+sw}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)" text-anchor="end">${sl} ${UNIT==='km'?'km':'miles'}</text></g>`;
  svg.innerHTML=h}
 let dragged=false;
 svg.addEventListener('click',e=>{if(dragged)return;const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id)});
@@ -579,7 +583,9 @@ svg.addEventListener('pointerover',e=>{const g=e.target.closest('[data-id]');if(
  tip.hidden=false;const r=mbox.getBoundingClientRect(),gr=g.getBoundingClientRect();let x=gr.left-r.left+gr.width/2+12,y=gr.top-r.top+gr.height/2+12;
  if(x+tip.offsetWidth>r.width-8)x=gr.left-r.left-tip.offsetWidth-8;if(y+tip.offsetHeight>r.height-8)y=gr.top-r.top-tip.offsetHeight-8;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'});
 svg.addEventListener('pointerout',e=>{if(e.target.closest('[data-id]'))hideTip()});
-document.querySelector('.mapctl').addEventListener('click',e=>{const v=e.target.closest('[data-view]'),z=e.target.closest('[data-zoom]');
+const syncUnit=()=>document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===UNIT));syncUnit();
+document.querySelector('.mapctl').addEventListener('click',e=>{const u=e.target.closest('[data-unit]');if(u){UNIT=u.dataset.unit;store.set('unit',UNIT);syncUnit();if(INNS.length){buildRad();render();update()}return}
+ const v=e.target.closest('[data-view]'),z=e.target.closest('[data-zoom]');
  if(v){WHOLE=v.dataset.view==='whole';ZOOM=1;PAN=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===v))}
  if(z){ZOOM=Math.min(12,Math.max(.5,ZOOM*(z.dataset.zoom==='1'?1.6:1/1.6)))}
  if(v||z){hideTip();drawMap()}});
@@ -693,7 +699,8 @@ function buildFilters(){
  document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="stile" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 26 26" aria-hidden="true">${FOODI[f]||FOODI['Not recorded']}</svg><b>${INNS.filter(i=>i.food.includes(f)).length}</b><span>${esc(f)}</span></button>`).join('');
  const ys=INNS.map(i=>i.year),mn=Math.min(...ys),mx=Math.max(...ys);
  for(const id of['y0','y1']){const el=document.getElementById(id);el.min=mn;el.max=mx;el.placeholder=id==='y0'?mn:mx}
- document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
+ buildRad()}
+function buildRad(){document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
 function refresh(){SHOWN=48;showAll=false;render();update()}
 function clearF(){F.q='';F.typ='';F.y0=F.y1=null;F.states.clear();F.foods.clear();F.told=false;
  for(const id of['q','y0','y1'])document.getElementById(id).value='';document.getElementById('typ').value='';document.getElementById('told').checked=false;
