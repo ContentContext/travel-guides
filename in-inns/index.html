@@ -378,7 +378,7 @@ const FOODI={
  'Fine dining':'<path d="M8.5 5h9c0 5-2 8-4.5 8S8.5 10 8.5 5Z" fill="var(--red)"/><path d="M13 13v7M9 20.5h8" stroke="var(--ink)" stroke-width="1.4"/>',
  'French':'<path d="M6 19L19 6" stroke="var(--ochre)" stroke-width="5" stroke-linecap="round"/><path d="M9 14l2 2M12 11l2 2M15 8l2 2" stroke="var(--ink)" stroke-width="1"/>',
  'New England classic':'<path d="M5 12h16c0 5-3.5 8-8 8s-8-3-8-8Z" fill="var(--blue)"/><path d="M9 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4" fill="none" stroke="var(--ink)" stroke-width="1.2"/>',
- 'Seafood':'<path d="M5 13c3-4 8-5 12 0c-4 5-9 4-12 0ZM17 13l4-3.5v7Z" fill="var(--pMA)"/><circle cx="9" cy="12.3" r="1" fill="var(--paper)"/>',
+ 'Seafood':'<path d="M13 19.5L4.2 12.6C5 7.6 8.6 4.5 13 4.5s8 3.1 8.8 8.1Z" fill="var(--pMA)"/><path d="M13 19.5L7 7.6M13 19.5L10 5.2M13 19.5V4.6M13 19.5L16 5.2M13 19.5L19 7.6M13 19.5L5.2 10" stroke="var(--paper)" stroke-width=".9"/><path d="M13 19.5L20.8 10" stroke="var(--paper)" stroke-width=".9"/><path d="M10.2 19.2h5.6l-1 2.3h-3.6Z" fill="var(--pMA)"/>',
  'Tavern fare':'<rect x="7" y="8" width="9" height="12" fill="var(--ochre)"/><rect x="7" y="6" width="9" height="3" fill="var(--card)" stroke="var(--ink)" stroke-width=".9"/><path d="M16 11h2.5v5H16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>',
  'Not recorded':'<path d="M8 13h10" stroke="var(--muted)" stroke-width="2"/>'};
 const picto=t=>`<use href="#pt${Math.max(0,TYPES.indexOf(t))}"/>`;
@@ -401,7 +401,7 @@ function plate(i){
  <g fill="var(--w${i.state})" style="mix-blend-mode:multiply">${SHAPE[i.state]||SHAPE.CT}</g>
  <svg x="18" y="10" width="136" height="136" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="url(#cp${i.state})" stroke="var(--ink)" stroke-width="${sc*.9}"/><circle cx="${px}" cy="${py}" r="${sc*5}" fill="var(--red)"/><circle cx="${px}" cy="${py}" r="${sc*11}" fill="none" stroke="var(--red)" stroke-width="${sc*1.2}"/></svg>
  ${stamp}<g transform="translate(178 94)"><circle cx="19" cy="19" r="25" fill="var(--card)" stroke="var(--ink)" stroke-width=".8"/><svg x="1" y="1" width="36" height="36" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
- <text x="14" y="152" font-family="Epilogue" font-size="10" font-weight="600" fill="var(--ink)">${esc(i.town.toLowerCase())}</text></svg>`}
+ <text x="10" y="151" font-family="Melodrama" font-style="italic" font-size="22" fill="var(--ink)"${i.town.length>13?` textLength="${Math.min(150,i.town.length*8.6)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(i.town)}</text></svg>`}
 function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
 
 /* ---------- state ---------- */
