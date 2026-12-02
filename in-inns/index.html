@@ -38,16 +38,16 @@ h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .small{font-size:14px;color:var(--muted)}
-.label{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.label{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.01em}
 /* tickers */
 .ticker{display:flex;align-items:center;overflow:hidden;background:var(--ink);color:var(--paper);font:600 13px/1 Epilogue,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:38px}
-.ticker.b{background:var(--ochre);color:#161616;border-block:1px solid var(--ink)}
+.ticker.b{}
 .ticker .vp{flex:1;overflow:hidden;min-width:0}
 .ticker .tr{display:flex;width:max-content;animation:tick var(--dur,160s) linear infinite}
 .ticker.b .tr{animation-direction:reverse}
 .ticker .tr span{padding:12px 0;white-space:nowrap}
-.ticker .tr span b{color:var(--ochre);font-weight:600;margin:0 18px}
-.ticker.b .tr span b{color:var(--red)}
+.ticker .tr span b{display:inline-block;width:7px;height:7px;background:var(--ochre);transform:rotate(45deg);margin:0 20px 1px;vertical-align:middle}
+
 .ticker:hover .tr,.paused .ticker .tr{animation-play-state:paused}
 .tp{flex:none;border:0;border-left:1px solid currentColor;background:inherit;color:inherit;font:inherit;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;min-height:38px;cursor:pointer}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -64,18 +64,19 @@ button,input,select{font:inherit;color:inherit}
 /* section heads, index-like */
 .kicker{display:flex;align-items:center;gap:14px;border-top:6px solid var(--ink);padding-top:16px;margin-bottom:clamp(20px,3vw,36px)}
 .kicker span{font-size:14px;font-weight:600}
-.kicker b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/1 Sentient,Georgia,serif}
+.kicker b{display:grid;place-items:center;width:40px;height:40px;margin:4px;background:var(--red);color:#fff;font:700 18px/1 Epilogue,sans-serif;transform:rotate(45deg)}
+.kicker b>span{transform:rotate(-45deg)}
 .kicker b.y{background:var(--blue)}
 .kicker i{flex:1;height:0;border-top:1px dashed var(--rule)}
 .kicker em{font:italic 400 15px Melodrama,Georgia,serif;color:var(--muted)}
 .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
-.lead h2{font:700 clamp(38px,5.4vw,66px)/1 Sentient,Georgia,serif;letter-spacing:-.015em}
+.lead h2{font:700 clamp(40px,5.8vw,72px)/.98 Epilogue,sans-serif;letter-spacing:-.035em}
 .lead p{margin:0;color:var(--muted);max-width:44ch;font-size:18px}
 /* tool */
 .tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .panel{display:grid;gap:28px}
 .field{position:relative}
-.field label{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:2px}
+.field label{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .pin{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--paper);font:600 11px/1 Epilogue,sans-serif;flex:none}
 .pin.b{background:var(--blue);color:#fff}
 .field input{width:100%;height:48px;padding:0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 22px Sentient,Georgia,serif;border-radius:0}
@@ -89,10 +90,11 @@ button,input,select{font:inherit;color:inherit}
 .swap{justify-self:start;border:0;background:none;color:var(--muted);font-size:13px;padding:6px 0;min-height:36px;cursor:pointer}
 .swap:hover{color:var(--ink)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}
+.row label{font-weight:700;color:var(--ink)}
 .split output{font:700 24px/1.2 Sentient,Georgia,serif;color:var(--ink);display:block;margin:6px 0 4px}
 input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .drives{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.drives div{font-size:13px;color:var(--muted)}
+.drives div{font-size:13px;font-weight:700;color:var(--ink)}
 .drives strong{display:block;font:700 32px/1.1 Sentient,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:3px;display:flex;margin-top:10px}.bar i{display:block;height:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -120,12 +122,36 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* results as an index */
 .results{margin-top:clamp(48px,6vw,80px)}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:8px}
-.rhead h3{font:700 clamp(26px,3vw,36px)/1.12 Sentient,Georgia,serif}
+.rhead h3{font:700 clamp(26px,3.2vw,40px)/1.05 Epilogue,sans-serif;letter-spacing:-.03em}
+.resd>summary{list-style:none;cursor:pointer;position:relative;padding-right:56px}
+.resd>summary::-webkit-details-marker{display:none}
+.resd>summary .tog{position:absolute;right:0;top:22px;width:36px;height:36px;background:var(--ink)}
+.resd>summary .tog::before,.resd>summary .tog::after{content:"";position:absolute;left:10px;right:10px;top:17px;height:2px;background:var(--paper)}
+.resd>summary .tog::after{transform:rotate(90deg);transition:transform .2s}
+.resd[open]>summary .tog::after{transform:rotate(0)}
+.resd>summary:hover .tog{background:var(--red)}
+.resd>summary .rhead{padding-right:0}
+.resd:not([open])>summary .rhead{margin-bottom:0}
+.stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.stile{border:0;background:transparent;padding:10px 6px 8px;cursor:pointer;display:grid;justify-items:start;gap:2px;text-align:left;border-top:4px solid var(--rule)}
+.stile svg{width:100%;height:84px}
+.stile b{font-size:26px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stile span{font-size:13px;color:var(--muted)}
+.stile:hover{border-top-color:var(--ink)}
+.stile[aria-pressed=true]{border-top-color:var(--red);background:var(--card)}
+.stile[aria-pressed=true] span{color:var(--ink);font-weight:600}
+.fchip{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 6px}
+.fchip svg{width:26px;height:26px;flex:none}
+.cbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:220px}
+.cbars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cbars i{display:block;background:var(--ochre);min-height:3px}
+.cbars b{font-size:clamp(22px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.cbars span{font-size:13px;margin-top:8px;color:var(--ink)}
 .group h4{font-size:13px;font-weight:600;margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .group h4 i{display:inline-block;width:16px;border-top:1.5px dashed var(--red)}
 .res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:56px}
 .res li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair)}
-.res .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
+.res .n{display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
 .res .n.o{background:var(--muted)}
 .res button{all:unset;cursor:pointer;font:700 20px/1.25 Sentient,Georgia,serif}
 .res button:hover{color:var(--red)}
@@ -150,7 +176,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .centl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:10px}
 .filters{display:grid;gap:22px;margin-bottom:clamp(32px,4vw,48px);padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;align-items:end}
-.f label,.fl{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.f label,.fl{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .f input,.f select{width:100%;height:42px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;padding:0;font-size:16px}
 .years{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;color:var(--muted)}
 .fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -169,7 +195,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .back h3{padding-right:64px}
 .card.lock .back{border-top-color:var(--red)}
 .card.hl .face{outline:2px solid var(--red);outline-offset:6px}
-.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--sea)}
+.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--card)}
 .pic>svg{position:absolute;inset:0;width:100%;height:100%}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:16px 0 0;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -225,7 +251,7 @@ footer a{color:var(--ink)}
 
 <main>
 <section class="band" id="halfway" aria-labelledby="h-half"><div class="wrap">
- <div class="kicker"><b>1</b><span>Meet halfway</span><i></i><em>Plate I · the halfway map</em></div>
+ <div class="kicker"><b><span>1</span></b><span>Meet halfway</span><i></i><em>Plate I · the halfway map</em></div>
  <div class="lead">
   <h2 id="h-half">Find a historic inn halfway between friends</h2>
   <p>Type two addresses. In Inns follows the road between you, finds the point where your drive times are equal, and lists the old inns around it by drive time. Slide the point if one of you is happy to drive further.</p>
@@ -262,7 +288,7 @@ footer a{color:var(--ink)}
 
 <div class="ticker b" id="t2" aria-hidden="true"><div class="vp"><div class="tr"></div></div></div>
 <section class="band reg" id="register" aria-labelledby="h-reg"><div class="wrap">
- <div class="kicker"><b class="y">2</b><span>The register</span><i></i><em>Plate II · every inn, counted</em></div>
+ <div class="kicker"><b class="y"><span>2</span></b><span>The register</span><i></i><em>Plate II · every inn, counted</em></div>
  <div class="lead">
   <h2 id="h-reg">Every inn 100 years or older</h2>
   <p>Taverns, coaching inns, village inns, grand hotels and old houses turned bed-and-breakfasts. Hover over a card to turn it over; click or tap to pin it.</p>
@@ -342,18 +368,29 @@ function patBody(kind,c){switch(kind){
  case 'dash':return`<path d="M1 4.5H6" stroke="${c}" stroke-width="1"/>`;}}
 const patDef=(id,s,sc)=>{const [kind,n]=PK[s];return`<pattern id="${id}" width="${n}" height="${n}" patternUnits="userSpaceOnUse" patternTransform="scale(${sc})">${patBody(kind,`var(--p${s})`)}</pattern>`};
 document.getElementById('defs').innerHTML+=Object.keys(PK).map(s=>{const b=BBOX[s],w=Math.max(b[2]-b[0],b[3]-b[1])*1.28;return patDef('cp'+s,s,w/150*.95)}).join('');
+const FOODI={
+ 'Breakfast only':'<circle cx="13" cy="13" r="7.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="13" cy="13" r="3.4" fill="var(--ochre)"/>',
+ 'Farm-to-table':'<path d="M13 21L9 9h8Z" fill="var(--red)"/><path d="M13 9c-2-3-1-5 0-5c1 0 2 2 0 5ZM13 9c3-2 5-1 5 0s-3 1-5 0ZM13 9c-3-2-5-1-5 0s3 1 5 0Z" fill="var(--pVT)"/>',
+ 'Fine dining':'<path d="M8.5 5h9c0 5-2 8-4.5 8S8.5 10 8.5 5Z" fill="var(--red)"/><path d="M13 13v7M9 20.5h8" stroke="var(--ink)" stroke-width="1.4"/>',
+ 'French':'<path d="M6 19L19 6" stroke="var(--ochre)" stroke-width="5" stroke-linecap="round"/><path d="M9 14l2 2M12 11l2 2M15 8l2 2" stroke="var(--ink)" stroke-width="1"/>',
+ 'New England classic':'<path d="M5 12h16c0 5-3.5 8-8 8s-8-3-8-8Z" fill="var(--blue)"/><path d="M9 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4" fill="none" stroke="var(--ink)" stroke-width="1.2"/>',
+ 'Seafood':'<path d="M5 13c3-4 8-5 12 0c-4 5-9 4-12 0ZM17 13l4-3.5v7Z" fill="var(--pMA)"/><circle cx="9" cy="12.3" r="1" fill="var(--paper)"/>',
+ 'Tavern fare':'<rect x="7" y="8" width="9" height="12" fill="var(--ochre)"/><rect x="7" y="6" width="9" height="3" fill="var(--card)" stroke="var(--ink)" stroke-width=".9"/><path d="M16 11h2.5v5H16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>',
+ 'Not recorded':'<path d="M8 13h10" stroke="var(--muted)" stroke-width="2"/>'};
 const picto=t=>`<use href="#pt${Math.max(0,TYPES.indexOf(t))}"/>`;
 const house='<svg viewBox="0 0 9 11" aria-hidden="true"><path d="M0 11V4L4.5 0L9 4V11Z" fill="currentColor"/></svg>';
 
 /* the card picture: a small atlas plate */
 function plate(i){
- const b=BBOX[i.state],pad=Math.max(b[2]-b[0],b[3]-b[1])*.14,x0=b[0]-pad,y0=b[1]-pad,w=b[2]-b[0]+2*pad,h=b[3]-b[1]+2*pad;
- const [px,py]=P(i.lat,i.lng),s=Math.max(w,h)/90;
- const stamp=`<g transform="translate(166 10)"><rect width="62" height="44" fill="var(--card)"/>${[...Array(11)].map((_,k)=>`<circle cx="${3+k*5.6}" cy="0" r="1.8" fill="var(--sea)"/><circle cx="${3+k*5.6}" cy="44" r="1.8" fill="var(--sea)"/>`).join('')}${[...Array(8)].map((_,k)=>`<circle cx="0" cy="${3+k*5.4}" r="1.8" fill="var(--sea)"/><circle cx="62" cy="${3+k*5.4}" r="1.8" fill="var(--sea)"/>`).join('')}<rect x="4" y="4" width="54" height="36" fill="none" stroke="var(--rule)" stroke-width=".8"/><text x="31" y="26" text-anchor="middle" font-family="Epilogue" font-weight="600" font-size="${i.yearApprox?13:16}" fill="var(--ink)">${yr(i)}</text><text x="31" y="35" text-anchor="middle" font-family="Melodrama" font-style="italic" font-size="8" fill="var(--muted)">built</text></g>`;
- return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="url(#sea)"/>
- <svg x="6" y="8" width="150" height="144" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="var(--w${i.state})"/><path d="${STATES[i.state]}" fill="url(#cp${i.state})" opacity=".55" stroke="var(--ink)" stroke-width="${s*.6}"/><circle cx="${px}" cy="${py}" r="${s*8}" fill="none" stroke="var(--red)" stroke-width="${s*1.1}"/><circle cx="${px}" cy="${py}" r="${s*3.2}" fill="var(--red)"/></svg>
- ${stamp}<g transform="translate(176 92)"><circle cx="21" cy="21" r="29" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><svg x="1" y="1" width="40" height="40" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
- <text x="12" y="150" font-family="Melodrama" font-style="italic" font-size="12" fill="var(--ink)">${esc(i.town)}</text></svg>`}
+ const b=BBOX[i.state],pad=Math.max(b[2]-b[0],b[3]-b[1])*.08,x0=b[0]-pad,y0=b[1]-pad,w=b[2]-b[0]+2*pad,h=b[3]-b[1]+2*pad;
+ const [px,py]=P(i.lat,i.lng),sc=Math.max(w,h)/120;
+ return `<svg viewBox="0 0 240 160" aria-hidden="true">
+ <rect x="62" y="18" width="92" height="92" fill="var(--w${i.state})" style="mix-blend-mode:multiply"/>
+ <svg x="18" y="10" width="136" height="136" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="url(#cp${i.state})" stroke="var(--ink)" stroke-width="${sc*.9}"/><circle cx="${px}" cy="${py}" r="${sc*5}" fill="var(--red)"/><circle cx="${px}" cy="${py}" r="${sc*11}" fill="none" stroke="var(--red)" stroke-width="${sc*1.2}"/></svg>
+ <svg x="190" y="14" width="34" height="34" viewBox="0 0 40 40">${picto(i.typology)}</svg>
+ <text x="226" y="128" text-anchor="end" font-family="Epilogue" font-weight="700" font-size="${i.yearApprox?26:30}" letter-spacing="-1" fill="var(--ink)">${yr(i)}</text>
+ <text x="226" y="145" text-anchor="end" font-family="Epilogue" font-size="9.5" fill="var(--muted)">built</text>
+ <text x="18" y="152" font-family="Epilogue" font-size="10" font-weight="600" fill="var(--ink)">${esc(i.town.toLowerCase())}</text></svg>`}
 function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
 
 /* ---------- state ---------- */
@@ -501,7 +538,8 @@ document.getElementById('whole').addEventListener('click',e=>{WHOLE=!WHOLE;e.tar
 const roMap=new ResizeObserver(()=>drawMap());roMap.observe(svg);
 
 /* ---------- halfway, by road ---------- */
-let showAll=false,ut,busy=0;
+let showAll=false,ut,busy=0,RES_OPEN=store.get('resopen')!==false;
+function finishRes(res,h){const i=h.indexOf('</div>')+6;res.innerHTML=`<details class="resd"${RES_OPEN?' open':''}><summary>${h.slice(0,i)}<span class="tog" aria-hidden="true"></span></summary><div class="resbody">${h.slice(i)}</div></details>`;res.querySelector('details').addEventListener('toggle',e=>{RES_OPEN=e.target.open;store.set('resopen',RES_OPEN)})}
 const TIMES=new Map();
 function update(){clearTimeout(ut);ut=setTimeout(doUpdate,150)}
 const nearestTown=p=>TOWNS.reduce((b,t)=>{const d=hav(p,t);return d<b.d?{t,d}:b},{t:null,d:1e9});
@@ -545,7 +583,7 @@ async function doUpdate(){
  else{const nx=near.slice().sort((a,b)=>(a.tM??a.d*90)-(b.tM??b.d*90)).slice(0,4);h+=nx.length?`<div class="group"><h4><i></i>Nearest inns beyond ${RAD} minutes</h4><ul class="res">${nx.map(n=>item(n,'·',1)).join('')}</ul></div>`:`<p class="small">No inns match your register filters. <button class="link" type="button" data-clear>Clear filters</button></p>`;
   if(nx.length&&RAD<60)h+=`<p class="small">Try a longer drive time, or slide the meeting point towards one of you.</p>`}
  h+=`<p class="small" style="margin-top:22px">Drive times from OpenStreetMap via OSRM, without live traffic. Inns listed from the directory are timed to their town centre.</p>`;
- res.innerHTML=h}
+ finishRes(res,h)}
 async function showRoads(id){
  if(SEL===id){SEL=null;LEGS=null;drawMap();doUpdate();return}
  const i=BYID.get(id);if(!i)return;SEL=id;
@@ -569,14 +607,12 @@ function cardHTML(i){const warn=i.status==='renovating'?'Under renovation':i.src
  </div></article>`}
 function filtered(){const L=INNS.filter(i=>pass(i));const by={old:(a,b)=>a.year-b.year,new:(a,b)=>b.year-a.year,az:(a,b)=>a.name.localeCompare(b.name),st:(a,b)=>ORDER.indexOf(a.state)-ORDER.indexOf(b.state)||a.town.localeCompare(b.town)}[F.sort];return L.sort(by)}
 function renderIso(L){
- const bySt=ORDER.map(s=>[s,L.filter(i=>i.state===s).length]);
- const per=L.length>300?10:L.length>60?5:1;
- const c=[[1600,1699],[1700,1799],[1800,1899],[1900,1926]].map(([a,b])=>[a,L.filter(i=>i.year>=a&&i.year<=b).length]);const tot=L.length||1;
- const cc=['var(--blue)','var(--red)','var(--ochre)','var(--ink)'];
- document.getElementById('iso').innerHTML=`<div><h4>By state · one house = ${per} inn${per>1?'s':''}</h4>${bySt.map(([s,n])=>`<div class="isorow"><span>${s}</span><span class="g" style="color:var(--ink)">${Array(Math.ceil(n/per)).fill(house).join('').replace(/currentColor/g,`var(--w${s})`).replace(/<path /g,'<path stroke="var(--ink)" stroke-width=".6" ')}</span><b>${n}</b></div>`).join('')}</div>
- <div><h4>By century built</h4><div class="cent">${c.map(([a,n],j)=>n?`<div style="flex:${n};background:${cc[j]};color:${j===2?'#161616':'#fff'}">${n>tot*.06?n:''}</div>`:'').join('')}</div>
- <div class="centl">${c.map(([a,n],j)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${cc[j]};margin-right:5px"></i>${a===1900?'1900–1926':a+'s'}: ${n}</span>`).join('')}</div>
- <h4 style="margin-top:28px">Oldest and youngest</h4><p class="small" style="margin:0">${L.length?`${esc(L.reduce((a,b)=>a.year<=b.year?a:b).name)} (${L.reduce((a,b)=>a.year<=b.year?a:b).year}) to ${esc(L.reduce((a,b)=>a.year>=b.year?a:b).name)} (${L.reduce((a,b)=>a.year>=b.year?a:b).year})`:'–'}</p></div>`}
+ const c=[['1600s',1600,1699],['1700s',1700,1799],['1800s',1800,1899],['1900–1926',1900,1926]].map(([l,a,b])=>[l,L.filter(i=>i.year>=a&&i.year<=b).length]);
+ const mx=Math.max(1,...c.map(x=>x[1]));
+ const old=L.length?L.reduce((a,b)=>a.year<=b.year?a:b):null,yng=L.length?L.reduce((a,b)=>a.year>=b.year?a:b):null;
+ document.getElementById('iso').innerHTML=`<div><h4>Inns by century built</h4><div class="cbars">${c.map(([l,n])=>`<div><b>${n}</b><i style="height:${Math.max(1,n/mx*100)*.72}%"></i><span>${l}</span></div>`).join('')}</div></div>
+ <div><h4>Oldest and youngest</h4><p style="margin:0;font-size:15px">${old?`<b>${esc(old.name)}</b>, ${esc(old.town)}, ${yr(old)}<br><b>${esc(yng.name)}</b>, ${esc(yng.town)}, ${yr(yng)}`:'–'}</p>
+ <h4 style="margin-top:28px">In the register</h4><p style="margin:0;font:700 clamp(40px,5vw,64px)/1 Epilogue,sans-serif;letter-spacing:-.04em">${L.length.toLocaleString('en-US')}</p><p class="small" style="margin:4px 0 0">inns match your filters, ${L.filter(i=>i.src==='curated').length} with written stories</p></div>`}
 function render(){const L=filtered();
  document.getElementById('count').textContent=`Showing ${Math.min(L.length,VIEW==='cards'?SHOWN:L.length).toLocaleString('en-US')} of ${L.length.toLocaleString('en-US')} matching · ${INNS.length.toLocaleString('en-US')} in the register`;
  renderIso(L);
@@ -601,9 +637,10 @@ function openCard(id){const i=BYID.get(id);if(!i)return;
 
 function buildFilters(){
  document.getElementById('typ').innerHTML+=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
- document.getElementById('states').innerHTML=ORDER.map(s=>`<button type="button" class="chip" aria-pressed="false" data-st="${s}"><span class="sw" style="background:var(--w${s});box-shadow:0 0 0 2px var(--p${s})"></span>${ABBR[s]} <span class="small">${INNS.filter(i=>i.state===s).length}</span></button>`).join('');
+ document.getElementById('states').className='stiles';
+ document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06;return`<button type="button" class="stile" aria-pressed="false" data-st="${s}"><svg viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--w${s})"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/110}"/></svg><b>${INNS.filter(i=>i.state===s).length}</b><span>${ABBR[s]}</span></button>`}).join('');
  const foods=[...new Set(INNS.flatMap(i=>i.food))].sort((a,b)=>(a==='Not recorded')-(b==='Not recorded')||a.localeCompare(b));
- document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="chip" aria-pressed="false" data-fd="${esc(f)}">${esc(f)}</button>`).join('');
+ document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="chip fchip" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--paper)"/>${FOODI[f]||FOODI['Not recorded']}</svg>${esc(f)}</button>`).join('');
  const ys=INNS.map(i=>i.year),mn=Math.min(...ys),mx=Math.max(...ys);
  for(const id of['y0','y1']){const el=document.getElementById(id);el.min=mn;el.max=mx;el.placeholder=id==='y0'?mn:mx}
  document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
@@ -639,9 +676,9 @@ Promise.all([fetch('data/inns.json').then(r=>{if(!r.ok)throw r;return r.json()})
  const st=store.get('t');if(typeof st==='number'&&st>=10&&st<=90){T=st;document.getElementById('t').value=T}
  cA.fill(A);cB.fill(B);render();update();
  const cur=INNS.filter(i=>i.src==='curated').sort((a,b)=>a.year-b.year);
- const t1=cur.map(i=>`<span>${esc(i.name)} · ${esc(i.town)} · ${yr(i)}<b>✦</b></span>`).join('');
+ const t1=cur.map(i=>`<span>${esc(i.name)} · ${esc(i.town)} · ${yr(i)}<b></b></span>`).join('');
  document.querySelector('#t1 .tr').innerHTML=t1+t1;
- const t2=ORDER.map(s=>`<span>${ABBR[s]} · ${INNS.filter(i=>i.state===s).length} inns<b>●</b></span>`).join('')+`<span>Oldest: ${esc(INNS.reduce((a,b)=>a.year<=b.year?a:b).name)}, ${INNS.reduce((a,b)=>a.year<=b.year?a:b).year}<b>●</b></span><span>${INNS.length.toLocaleString('en-US')} inns, 100 years or older<b>●</b></span>`;
+ const t2=ORDER.map(s=>`<span>${ABBR[s]} · ${INNS.filter(i=>i.state===s).length} inns<b></b></span>`).join('')+`<span>Oldest: ${esc(INNS.reduce((a,b)=>a.year<=b.year?a:b).name)}, ${INNS.reduce((a,b)=>a.year<=b.year?a:b).year}<b></b></span><span>${INNS.length.toLocaleString('en-US')} inns, 100 years or older<b></b></span>`;
  document.querySelector('#t2 .tr').innerHTML=(t2+t2+t2+t2);
  requestAnimationFrame(()=>{for(const [id,pxs] of [['t1',22],['t2',30]]){const tr=document.querySelector('#'+id+' .tr');tr.style.setProperty('--dur',Math.round(tr.scrollWidth/2/pxs)+'s')}});
 }).catch(()=>{out.innerHTML='<div class="empty">The register could not be loaded. Please reload the page.</div>';document.getElementById('legend').textContent='Map data could not be loaded.'});
