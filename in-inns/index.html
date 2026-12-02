@@ -117,7 +117,20 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .dot.c{opacity:.7}
 .dot.in{fill:var(--red);opacity:.9;cursor:pointer}
 .legend{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none}
-.mapbtn{position:absolute;right:14px;top:14px;z-index:2;background:var(--card)}
+.mapcol{display:grid;gap:14px}
+.mapbox{user-select:none;-webkit-user-select:none}
+.mapbox svg{touch-action:none;cursor:grab}
+.mapbox svg.drag{cursor:grabbing}
+.mapctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mapctl .zb{display:inline-flex;gap:0}
+.mapctl .zb .chip{width:44px;padding:0;font-size:20px;line-height:1}
+.mapctl .zb .chip:first-child{border-radius:999px 0 0 999px}.mapctl .zb .chip:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
+.mapctl .small{margin-left:auto}
+.tip{position:absolute;z-index:4;pointer-events:none;background:var(--card);border-top:4px solid var(--ink);box-shadow:0 8px 24px #0003;padding:10px 12px;max-width:260px;font-size:13px;line-height:1.4}
+.tip b{display:block;font:700 16px/1.2 Sentient,Georgia,serif;margin-bottom:2px}
+.tip span{color:var(--muted)}
+.dot,.hit rect{pointer-events:all;stroke:transparent;stroke-width:10px;vector-effect:non-scaling-stroke}
+.dot:hover{opacity:1;fill:var(--red)}
 .cart{position:absolute;left:14px;top:14px;pointer-events:none;max-width:60%;background:color-mix(in srgb,var(--card) 88%,transparent);padding:10px 14px}
 .cart b{display:block;font:700 19px/1.15 Sentient,Georgia,serif}
 .cart span{font:italic 400 14px Melodrama,Georgia,serif;color:var(--muted)}
@@ -237,7 +250,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer b{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
 footer .wm{font:400 44px/1 Kihim,Georgia,serif;color:var(--ink)}
 footer a{color:var(--ink)}
-@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.mapbox{order:-1;max-height:none}}
+@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.mapcol{order:-1}.mapbox{max-height:none}.mapctl .small{display:none}}
 @media(max-width:600px){.idx .hide{display:none}.cart{max-width:calc(100% - 150px)}.cart b{font-size:15px}.mast .ear span:nth-child(2),.mast .ear span:nth-child(3){display:none}.mast .ear{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
@@ -279,12 +292,18 @@ footer a{color:var(--ink)}
    <div><div class="label" id="radLbl" style="margin-bottom:10px">Drive time from the meeting point</div><div class="chips" role="group" aria-labelledby="radLbl" id="rad"></div></div>
    <p class="small" style="margin:0"><span id="fNote"></span></p>
   </div>
-  <div class="mapbox">
+  <div class="mapcol"><div class="mapbox">
    <svg id="map" role="img" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns"></svg>
    <div class="cart" id="cart"><b>The halfway map</b><span>Each dot an inn of 100 years or more</span></div>
-   <button class="chip mapbtn" id="whole" type="button">Whole region</button>
    <div class="legend" id="legend" aria-live="polite"></div>
+   <div class="tip" id="tip" role="status" hidden></div>
   </div>
+  <div class="mapctl" role="group" aria-label="Map view">
+   <button class="chip" type="button" data-view="trip" aria-pressed="true">Zoom to trip</button>
+   <button class="chip" type="button" data-view="whole" aria-pressed="false">Whole region</button>
+   <span class="zb"><button class="chip" type="button" data-zoom="1" aria-label="Zoom in">+</button><button class="chip" type="button" data-zoom="-1" aria-label="Zoom out">−</button></span>
+   <span class="small">Drag the map to move around</span>
+  </div></div>
  </div>
  <div class="results" id="results" aria-live="polite"></div>
 </div></div></section>
@@ -486,7 +505,7 @@ function combo(id,key){
  ul.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(opts[[...ul.children].indexOf(li)])}});
  return{fill(t){inp.value=t?t.name:''}}}
 let cA,cB;
-function set(k,t){if(k==='A')A=t;else B=t;store.set(k,t?{name:t.name,s:t.s,lat:t.lat,lng:t.lng}:null);LEGS=null;SEL=null;update()}
+function set(k,t){ZOOM=1;PAN=[0,0];if(k==='A')A=t;else B=t;store.set(k,t?{name:t.name,s:t.s,lat:t.lat,lng:t.lng}:null);LEGS=null;SEL=null;update()}
 
 /* ---------- filters ---------- */
 function pass(i,skipState){if(F.q){const s=norm(F.q);if(!i._s.includes(s))return false}
@@ -498,7 +517,7 @@ const activeCount=()=>(F.q?1:0)+(F.typ?1:0)+(F.y0!=null||F.y1!=null?1:0)+(F.food
 const svg=document.getElementById('map');
 const BASE={x0:-6,y0:-6,x1:722,y1:740};
 const LBL=[['VT',44.2,-72.72],['NH',43.75,-71.58],['ME',45.45,-69.25],['MA',42.43,-72.15],['CT',41.62,-72.72],['RI',41.25,-71.25],['NY',43.25,-74.9],['NJ',40.6,-74.5],['PA',41.35,-76.0]];
-let mid=null,midIdx=0,town=null,near=[],WITHIN=[],WHOLE=false,RT=null,LEGS=null,SEL=null,ROUTED=false;
+let ZOOM=1,PAN=[0,0],VB=null,mid=null,midIdx=0,town=null,near=[],WITHIN=[],WHOLE=false,RT=null,LEGS=null,SEL=null,ROUTED=false;
 function arrow(from,to,col,k){const [x1,y1]=P(from.lat,from.lng),[x2,y2]=P(to.lat,to.lng),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<1)return'';
  const ux=dx/L,uy=dy/L,end=Math.max(0,L-14*k),ex=x1+ux*end,ey=y1+uy*end,hw=5.5*k,hl=11*k;
  return`<path d="M${x1} ${y1}L${ex} ${ey}" stroke="${col}" stroke-width="${3*k}" stroke-linecap="butt"/><path d="M${ex+uy*hw} ${ey-ux*hw}L${ex+ux*hl} ${ey+uy*hl}L${ex-uy*hw} ${ey+ux*hw}Z" fill="${col}"/>`}
@@ -509,7 +528,7 @@ function drawMap(){
   x0=Math.min(...pts.map(p=>p[0]))-60;x1=Math.max(...pts.map(p=>p[0]))+60;y0=Math.min(...pts.map(p=>p[1]))-70;y1=Math.max(...pts.map(p=>p[1]))+60}
  else for(const [x,y] of pts){x0=Math.min(x0,x-40);y0=Math.min(y0,y-40);x1=Math.max(x1,x+40);y1=Math.max(y1,y+40)}
  const cw=svg.clientWidth||600,ch=svg.clientHeight||600,ar=cw/ch;let W=Math.max(x1-x0,240),H=Math.max(y1-y0,240);
- const cx=(x0+x1)/2,cy=(y0+y1)/2;if(W/H<ar)W=H*ar;else H=W/ar;x0=cx-W/2;y0=cy-H/2;x1=x0+W;y1=y0+H;
+ let cx=(x0+x1)/2+PAN[0],cy=(y0+y1)/2+PAN[1];if(W/H<ar)W=H*ar;else H=W/ar;W/=ZOOM;H/=ZOOM;x0=cx-W/2;y0=cy-H/2;x1=x0+W;y1=y0+H;VB={x0,y0,W,H};
  svg.setAttribute('viewBox',`${x0} ${y0} ${W} ${H}`);const k=W/cw;
  let h=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#sea)"/>`;
  h+=`<defs>${Object.keys(PK).map(s=>patDef('mp'+s,s,k)).join('')}</defs>`;
@@ -540,14 +559,31 @@ function drawMap(){
  if(mid){const [mx,my]=P(mid.lat,mid.lng),s=10*k;h+=`<circle cx="${mx}" cy="${my}" r="${s}" fill="var(--ochre)" stroke="var(--ink)" stroke-width="${1.5*k}"/><circle cx="${mx}" cy="${my}" r="${s*.35}" fill="var(--ink)"/>`}
  const pin=(t,l,c)=>{const [x,y]=P(t.lat,t.lng);return`<rect x="${x-11*k}" y="${y-11*k}" width="${22*k}" height="${22*k}" fill="${c}" stroke="var(--paper)" stroke-width="${1.5*k}"/><text x="${x}" y="${y}" fill="${l==='A'?'var(--paper)':'#fff'}" font-size="${12*k}" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="Epilogue">${l}</text>`};
  if(A)h+=pin(A,'A','var(--ink)');if(B)h+=pin(B,'B','var(--blue)');
- // compass and scale
- const cpx=x1-34*k,cpy=y0+70*k,r=20*k;
- h+=`<g><circle cx="${cpx}" cy="${cpy}" r="${r}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><path d="M${cpx} ${cpy-r*1.25}L${cpx+r*.28} ${cpy}L${cpx} ${cpy+r*1.25}L${cpx-r*.28} ${cpy}Z" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><path d="M${cpx} ${cpy-r*1.25}L${cpx+r*.28} ${cpy}L${cpx-r*.28} ${cpy}Z" fill="var(--red)"/><text x="${cpx}" y="${cpy-r*1.4}" text-anchor="middle" font-size="${11*k}" font-weight="600" font-family="Epilogue" fill="var(--ink)">N</text></g>`;
+ // scale bar
  const sl=[5,10,25,50,100].find(v=>v*U>W*.12)||100,sw=sl*U,sx=x1-sw-16*k,sy=y1-58*k;
  h+=`<g><rect x="${sx}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--ink)"/><rect x="${sx+sw/2}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><text x="${sx}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)">0</text><text x="${sx+sw}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)" text-anchor="end">${sl} miles</text></g>`;
  svg.innerHTML=h}
-svg.addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id)});
-document.getElementById('whole').addEventListener('click',e=>{WHOLE=!WHOLE;e.target.textContent=WHOLE?'Zoom to trip':'Whole region';drawMap()});
+let dragged=false;
+svg.addEventListener('click',e=>{if(dragged)return;const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id)});
+{let st=null;
+ svg.addEventListener('pointerdown',e=>{if(!VB)return;st={x:e.clientX,y:e.clientY,p:[...PAN]};dragged=false});
+ svg.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!dragged&&Math.hypot(dx,dy)<4)return;
+  if(!dragged){dragged=true;svg.classList.add('drag');try{svg.setPointerCapture(e.pointerId)}catch(_){}}const k=VB.W/svg.clientWidth;PAN=[st.p[0]-dx*k,st.p[1]-dy*k];hideTip();drawMap()});
+ const end=()=>{st=null;svg.classList.remove('drag');setTimeout(()=>{dragged=false},0)};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+const tip=document.getElementById('tip'),mbox=document.querySelector('.mapbox');
+function hideTip(){tip.hidden=true}
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('[data-id]');if(!g||dragged)return;const i=BYID.get(g.dataset.id);if(!i)return;
+ const tt=typeof TIMES!=='undefined'?TIMES.get(i.id):null;
+ tip.innerHTML=`<b>${esc(i.name)}</b>${esc(i.town)}, ${esc(ABBR[i.state])}<br><span>${esc(i.typology)} · built ${yr(i)}${i.src==='listed'?' · listed':''}</span>${tt?`<br>A ${fmtT(tt.a)} · B ${fmtT(tt.b)}`:''}<br><span>Click to open its card</span>`;
+ tip.hidden=false;const r=mbox.getBoundingClientRect(),gr=g.getBoundingClientRect();let x=gr.left-r.left+gr.width/2+12,y=gr.top-r.top+gr.height/2+12;
+ if(x+tip.offsetWidth>r.width-8)x=gr.left-r.left-tip.offsetWidth-8;if(y+tip.offsetHeight>r.height-8)y=gr.top-r.top-tip.offsetHeight-8;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'});
+svg.addEventListener('pointerout',e=>{if(e.target.closest('[data-id]'))hideTip()});
+document.querySelector('.mapctl').addEventListener('click',e=>{const v=e.target.closest('[data-view]'),z=e.target.closest('[data-zoom]');
+ if(v){WHOLE=v.dataset.view==='whole';ZOOM=1;PAN=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===v))}
+ if(z){ZOOM=Math.min(12,Math.max(.5,ZOOM*(z.dataset.zoom==='1'?1.6:1/1.6)))}
+ if(v||z){hideTip();drawMap()}});
+
 const roMap=new ResizeObserver(()=>drawMap());roMap.observe(svg);
 
 /* ---------- halfway, by road ---------- */
