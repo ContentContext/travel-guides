@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Inns</title>
+<meta name="description" content="Find a historic inn halfway between friends, by drive time, across New England and eastern New York.">
+<link rel="preconnect" href="https://photon.komoot.io"><link rel="preconnect" href="https://router.project-osrm.org">
+<style>
+/* VOICE: a mid-century geographic atlas: plain, confident, generous with diagrams; never quaint.
+   IDEA: the page behaves like a plate from Herbert Bayer's World Geo-Graphic Atlas laid over a hand-coloured colonial map of New England.
+   PICTURE: a hand-washed map (each state its own colonial wash, hatched sea, graticule, compass, scale) with two bold arrows meeting at the halfway point; each card is a small atlas plate with a locator map, a pictogram and a postage-stamp date.
+   COLOUR and TYPE: atlas paper, black ink, Bayer vermilion, ochre and ultramarine; colonial washes for the states. Kihim wordmark, Sentient inn names, Epilogue for text and map lettering, Melodrama for water and captions.
+   LAYOUT: wordmark rule, the map plate and its controls, the results, then the register with its isotype diagrams, filters and plates. */
+@font-face{font-family:'Kihim';src:url(fonts/kihim-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Sentient';src:url(fonts/sentient-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Sentient';src:url(fonts/sentient-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Sentient';src:url(fonts/sentient-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Sentient';src:url(fonts/sentient-400i.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Epilogue';src:url(fonts/epilogue-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Melodrama';src:url(fonts/melodrama-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+:root{color-scheme:light dark;
+--paper:light-dark(#FEFAE2,#15161A);--ink:light-dark(#1A1A1A,#EDE7DB);--muted:light-dark(#6B665D,#A39D92);--rule:light-dark(#DDD6B8,#33373E);--hair:light-dark(#EEE8CC,#25282E);
+--card:light-dark(#FFFEF5,#1B1D22);--red:light-dark(#D4402A,#F0664E);--ochre:light-dark(#DFA12A,#E8B24A);--blue:light-dark(#21508F,#86A9DE);
+--sea:light-dark(#DCE9EE,#0F1820);--hatch:light-dark(#B5C8CB,#26394A);
+--wCT:light-dark(#F4DF8C,#5E5532);--wMA:light-dark(#F4BFB0,#5E3A35);--wRI:light-dark(#F7C992,#5F4630);--wVT:light-dark(#CFE0A6,#3F4A30);
+--wNH:light-dark(#D9CFEE,#423D55);--wME:light-dark(#BFE0D8,#2F4744);--wNY:light-dark(#E6D9BA,#3A3830);
+--pCT:light-dark(#6A47A6,#B9A2E8);--pMA:light-dark(#1E8278,#6FD0C4);--pRI:light-dark(#2552A8,#8BB0F0);--pVT:light-dark(#C23B72,#F07CAA);--pNH:light-dark(#9A8614,#D9C55A);--pME:light-dark(#D9573D,#F28B72);--pNY:light-dark(#2D4A73,#9DB7DD);--wNJ:light-dark(#EFEAE0,#22272D);--wPA:light-dark(#EFEAE0,#22272D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Epilogue,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}
+.band{padding:clamp(44px,6vw,88px) max(5vw,20px)}
+.wrap{max-width:1200px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.small{font-size:14px;color:var(--muted)}
+.label{font-size:13px;color:var(--muted);letter-spacing:.02em}
+/* tickers */
+.ticker{display:flex;align-items:center;overflow:hidden;background:var(--ink);color:var(--paper);font:600 13px/1 Epilogue,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:38px}
+.ticker.b{background:var(--ochre);color:#161616;border-block:1px solid var(--ink)}
+.ticker .vp{flex:1;overflow:hidden;min-width:0}
+.ticker .tr{display:flex;width:max-content;animation:tick var(--dur,160s) linear infinite}
+.ticker.b .tr{animation-direction:reverse}
+.ticker .tr span{padding:12px 0;white-space:nowrap}
+.ticker .tr span b{color:var(--ochre);font-weight:600;margin:0 18px}
+.ticker.b .tr span b{color:var(--red)}
+.ticker:hover .tr,.paused .ticker .tr{animation-play-state:paused}
+.tp{flex:none;border:0;border-left:1px solid currentColor;background:inherit;color:inherit;font:inherit;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;min-height:38px;cursor:pointer}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .tr{animation:none}}
+/* masthead */
+.mast{padding:28px max(5vw,20px) 0;max-width:1200px;margin:0 auto;text-align:center}
+.mast .ear{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+.mast h1{font:400 clamp(64px,13vw,168px)/.9 Kihim,Georgia,serif;margin:22px 0 14px;letter-spacing:-.01em}
+.mast h1 a{color:var(--ink);text-decoration:none}
+.mast .strap{font:italic 400 clamp(17px,2vw,21px)/1.3 Melodrama,Georgia,serif;color:var(--muted);margin:0 0 20px}
+.mast nav{display:flex;justify-content:center;gap:clamp(14px,4vw,44px);border-top:5px double var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;flex-wrap:wrap}
+.mast nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mast nav a:hover{color:var(--red)}
+/* section heads, index-like */
+.kicker{display:flex;align-items:center;gap:14px;border-top:6px solid var(--ink);padding-top:16px;margin-bottom:clamp(20px,3vw,36px)}
+.kicker span{font-size:14px;font-weight:600}
+.kicker b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/1 Sentient,Georgia,serif}
+.kicker b.y{background:var(--blue)}
+.kicker i{flex:1;height:0;border-top:1px dashed var(--rule)}
+.kicker em{font:italic 400 15px Melodrama,Georgia,serif;color:var(--muted)}
+.lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.lead h2{font:700 clamp(38px,5.4vw,66px)/1 Sentient,Georgia,serif;letter-spacing:-.015em}
+.lead p{margin:0;color:var(--muted);max-width:44ch;font-size:18px}
+/* tool */
+.tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.panel{display:grid;gap:28px}
+.field{position:relative}
+.field label{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:2px}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--paper);font:600 11px/1 Epilogue,sans-serif;flex:none}
+.pin.b{background:var(--blue);color:#fff}
+.field input{width:100%;height:48px;padding:0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 22px Sentient,Georgia,serif;border-radius:0}
+.field input:focus{outline:none;border-bottom:2px solid var(--red)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}.hint.err{color:var(--red)}
+.sug{position:absolute;left:0;right:0;top:calc(100% - 18px);z-index:6;margin:0;padding:4px 0;list-style:none;background:var(--card);border:1px solid var(--rule);box-shadow:0 12px 32px #0002}
+.sug li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sug li[aria-selected=true],.sug li:hover{background:var(--hair)}
+.sug small{color:var(--muted)}
+.who{display:grid;gap:8px}
+.swap{justify-self:start;border:0;background:none;color:var(--muted);font-size:13px;padding:6px 0;min-height:36px;cursor:pointer}
+.swap:hover{color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}
+.split output{font:700 24px/1.2 Sentient,Georgia,serif;color:var(--ink);display:block;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.drives{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.drives div{font-size:13px;color:var(--muted)}
+.drives strong{display:block;font:700 32px/1.1 Sentient,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:3px;display:flex;margin-top:10px}.bar i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:transparent;padding:0 13px;min-height:38px;cursor:pointer;font-size:14px;white-space:nowrap;border-radius:999px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .sw{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;vertical-align:0}
+.mapbox{position:relative;background:var(--sea);overflow:hidden;aspect-ratio:1/1;max-height:78vh;min-height:340px;width:100%}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.st{stroke:var(--ink);stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.edge{fill:none;stroke-linejoin:round;opacity:.7}
+.lbl{font-family:Epilogue,sans-serif;font-weight:500;letter-spacing:.22em;fill:var(--ink);opacity:.45;text-transform:uppercase;pointer-events:none}
+.ocean{font-family:Melodrama,Georgia,serif;font-style:italic;fill:var(--blue);opacity:.8;pointer-events:none}
+.grat{stroke:var(--ink);opacity:.1;vector-effect:non-scaling-stroke}
+.gl{font-family:Epilogue,sans-serif;fill:var(--muted)}
+.ring{fill:none;stroke:var(--red);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.dot{fill:var(--ink);opacity:.28}
+.dot.c{opacity:.7}
+.dot.in{fill:var(--red);opacity:.9;cursor:pointer}
+.legend{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none}
+.mapbtn{position:absolute;right:14px;top:14px;z-index:2;background:var(--card)}
+.cart{position:absolute;left:14px;top:14px;pointer-events:none;max-width:60%;background:color-mix(in srgb,var(--card) 88%,transparent);padding:10px 14px}
+.cart b{display:block;font:700 19px/1.15 Sentient,Georgia,serif}
+.cart span{font:italic 400 14px Melodrama,Georgia,serif;color:var(--muted)}
+/* results as an index */
+.results{margin-top:clamp(48px,6vw,80px)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:8px}
+.rhead h3{font:700 clamp(26px,3vw,36px)/1.12 Sentient,Georgia,serif}
+.group h4{font-size:13px;font-weight:600;margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
+.group h4 i{display:inline-block;width:16px;border-top:1.5px dashed var(--red)}
+.res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:56px}
+.res li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair)}
+.res .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
+.res .n.o{background:var(--muted)}
+.res button{all:unset;cursor:pointer;font:700 20px/1.25 Sentient,Georgia,serif}
+.res button:hover{color:var(--red)}
+.res button:focus-visible{outline:2px solid var(--red)}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.res .d{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.res .d small{display:block;color:var(--muted);font-size:12px}
+.res button.roads{font:500 13px/1.4 Epilogue,sans-serif;color:var(--red);padding-top:6px;text-decoration:underline;text-underline-offset:3px}
+.res li.sel{background:var(--hair)}
+.results{transition:opacity .2s}
+.more{margin-top:20px}
+/* register */
+.reg{}
+.iso{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;margin-bottom:clamp(40px,5vw,64px)}
+.iso h4{font-size:13px;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.isorow{display:grid;grid-template-columns:2.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;margin-bottom:6px;color:var(--muted)}
+.isorow .g{display:flex;flex-wrap:wrap;gap:3px}
+.isorow .g svg{width:12px;height:15px}
+.isorow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink)}
+.cent{display:flex;height:34px}
+.cent div{display:grid;place-items:center;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap}
+.centl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:10px}
+.filters{display:grid;gap:22px;margin-bottom:clamp(32px,4vw,48px);padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;align-items:end}
+.f label,.fl{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.f input,.f select{width:100%;height:42px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;padding:0;font-size:16px}
+.years{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;color:var(--muted)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fbar output{font-variant-numeric:tabular-nums;font-size:14px}
+.link{border:0;background:none;color:var(--red);cursor:pointer;padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;min-height:38px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+.views{display:flex;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px)}
+.card{perspective:1400px;display:grid;cursor:pointer;outline-offset:4px}
+.inner{display:grid;position:relative;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+@media (hover:hover){.card:not(.nohover):hover .inner{transform:rotateY(180deg)}}
+.card.lock .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);display:flex;flex-direction:column;border-top:7px solid var(--ink)}
+.back{transform:rotateY(180deg);padding:20px 22px 16px;overflow:auto;position:absolute;inset:0;background:var(--card);border-top:7px solid var(--ink)}
+.back h3{padding-right:64px}
+.card.lock .back{border-top-color:var(--red)}
+.card.hl .face{outline:2px solid var(--red);outline-offset:6px}
+.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--sea)}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px 0 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3,.back h3{font:700 24px/1.12 Sentient,Georgia,serif}
+.where{font-size:14px;color:var(--muted)}
+.tags{font-size:13px;color:var(--muted);margin-top:4px}
+.tags .warn{color:var(--red)}
+.age{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}
+.age .m{display:flex;gap:2px}.age .m i{display:block;width:3px;height:10px;background:var(--ink);opacity:.75}.age .m i.h{height:5px;align-self:end}
+.back p{margin:12px 0;font-size:15px;line-height:1.55}
+.back ul{margin:0 0 10px;padding-left:16px;font-size:14px;line-height:1.5}.back li{margin-bottom:6px}
+.back h4{font-size:12px;font-weight:600;margin:16px 0 8px;color:var(--muted)}
+.back .src{margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);font-size:12px;color:var(--muted)}
+.pinned{position:absolute;right:16px;top:18px;color:var(--red);font-size:12px;font-weight:600;display:none}
+.card.lock .pinned{display:block}
+.empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid var(--rule)}
+.pager{display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)}
+.btn{border:1px solid var(--ink);background:transparent;color:var(--ink);min-height:46px;padding:0 26px;cursor:pointer;font-size:15px;border-radius:999px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.o{}
+.picked{margin-bottom:48px}
+.picked:empty{display:none}
+.picked .lab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted);border-top:1px solid var(--ink);padding-top:10px}
+.picked .card{max-width:360px}
+table.idx{width:100%;border-collapse:collapse;font-size:14px}
+.idx th{text-align:left;font-weight:500;font-size:13px;color:var(--muted);border-bottom:1px solid var(--ink);padding:0}
+.idx th button{all:unset;cursor:pointer;display:block;padding:10px 12px 10px 0}
+.idx th button:focus-visible{outline:2px solid var(--red)}
+.idx td{padding:12px 12px 12px 0;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.idx td.y,.idx th.y button{text-align:right;font-variant-numeric:tabular-nums}
+.idx td button{all:unset;cursor:pointer;font-family:Sentient,Georgia,serif;font-weight:700;font-size:17px}
+.idx td button:hover{color:var(--red)}
+.idx tr:hover td{background:var(--hair)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--ink);font-size:14px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px}
+footer b{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
+footer .wm{font:400 44px/1 Kihim,Georgia,serif;color:var(--ink)}
+footer a{color:var(--ink)}
+@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.mapbox{order:-1;max-height:none}}
+@media(max-width:600px){.idx .hide{display:none}.cart{max-width:calc(100% - 150px)}.cart b{font-size:15px}.mast .ear span:nth-child(2),.mast .ear span:nth-child(3){display:none}.mast .ear{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<div class="ticker" id="t1"><div class="vp"><div class="tr" aria-hidden="true"></div></div><button class="tp" type="button" id="tpause">Pause</button></div>
+<header class="mast">
+ <div class="ear"><span>Vol. I · New England &amp; eastern New York</span><span id="dateline"></span><span id="tally">Historic inns, 100 years or older</span></div>
+ <h1><a href="#halfway">In Inns</a></h1>
+ <p class="strap">A register of old inns, and a way to meet halfway at one</p>
+ <nav aria-label="Sections"><a href="#halfway">Meet halfway</a><a href="#register">The register</a><a href="#notes">Notes</a></nav>
+</header>
+
+<main>
+<section class="band" id="halfway" aria-labelledby="h-half"><div class="wrap">
+ <div class="kicker"><b>1</b><span>Meet halfway</span><i></i><em>Plate I · the halfway map</em></div>
+ <div class="lead">
+  <h2 id="h-half">Find a historic inn halfway between friends</h2>
+  <p>Type two addresses. In Inns follows the road between you, finds the point where your drive times are equal, and lists the old inns around it by drive time. Slide the point if one of you is happy to drive further.</p>
+ </div>
+ <div class="tool">
+  <div class="panel"><div class="who">
+   <div class="field"><label for="inA"><span class="pin">A</span>First starting point</label>
+    <input id="inA" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugA" placeholder="Any address, e.g. 25 Main St, Boston">
+    <ul class="sug" id="sugA" role="listbox" hidden></ul><div class="hint" id="hA" aria-live="polite"></div></div>
+   <button class="swap" id="swap" type="button">⇅ Swap A and B</button>
+   <div class="field"><label for="inB"><span class="pin b">B</span>Second starting point</label>
+    <input id="inB" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugB" placeholder="Any address, e.g. Albany, NY">
+    <ul class="sug" id="sugB" role="listbox" hidden></ul><div class="hint" id="hB" aria-live="polite"></div></div></div>
+   <div class="split">
+    <div class="row"><label for="t">Meeting point</label><button class="link" id="even" type="button" style="padding:0">Reset to halfway</button></div>
+    <output id="tOut" for="t">Halfway</output>
+    <input type="range" id="t" min="10" max="90" step="5" value="50">
+    <div class="row"><span>Closer to A</span><span>Closer to B</span></div>
+    <div class="drives"><div>A travels<strong id="dA">–</strong></div><div>B travels<strong id="dB">–</strong></div></div>
+    <div class="bar" aria-hidden="true"><i id="barA" style="background:var(--ink)"></i><i id="barB" style="background:var(--blue)"></i></div>
+   </div>
+   <div><div class="label" id="radLbl" style="margin-bottom:10px">Drive time from the meeting point</div><div class="chips" role="group" aria-labelledby="radLbl" id="rad"></div></div>
+   <p class="small" style="margin:0"><span id="fNote"></span></p>
+  </div>
+  <div class="mapbox">
+   <svg id="map" role="img" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns"></svg>
+   <div class="cart" id="cart"><b>The halfway map</b><span>Each dot an inn of 100 years or more</span></div>
+   <button class="chip mapbtn" id="whole" type="button">Whole region</button>
+   <div class="legend" id="legend" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="results" id="results" aria-live="polite"></div>
+</div></section>
+
+<div class="ticker b" id="t2" aria-hidden="true"><div class="vp"><div class="tr"></div></div></div>
+<section class="band reg" id="register" aria-labelledby="h-reg"><div class="wrap">
+ <div class="kicker"><b class="y">2</b><span>The register</span><i></i><em>Plate II · every inn, counted</em></div>
+ <div class="lead">
+  <h2 id="h-reg">Every inn 100 years or older</h2>
+  <p>Taverns, coaching inns, village inns, grand hotels and old houses turned bed-and-breakfasts. Hover over a card to turn it over; click or tap to pin it.</p>
+ </div>
+ <div class="iso" id="iso" aria-live="polite"></div>
+ <form class="filters" id="filters" onsubmit="return false">
+  <div class="frow">
+   <div class="f"><label for="q">Search</label><input id="q" type="search" placeholder="Inn or town"></div>
+   <div class="f"><label for="typ">Typology</label><select id="typ"><option value="">All typologies</option></select></div>
+   <div class="f"><span class="fl" id="yrL">Year built</span><div class="years" role="group" aria-labelledby="yrL"><input id="y0" type="number" inputmode="numeric" aria-label="From year"><span>to</span><input id="y1" type="number" inputmode="numeric" aria-label="To year"></div></div>
+   <div class="f"><label for="sort">Sort</label><select id="sort"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">Name A–Z</option><option value="st">By state and town</option></select></div>
+  </div>
+  <div><span class="fl" id="stL">State</span><div class="chips" id="states" role="group" aria-labelledby="stL"></div></div>
+  <div><span class="fl" id="fdL">Food</span><div class="chips" id="foods" role="group" aria-labelledby="fdL"></div></div>
+  <label class="check"><input type="checkbox" id="told"> Only inns with written stories</label>
+  <div class="fbar"><output id="count" aria-live="polite"></output>
+   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="views" role="group" aria-label="View"><button class="chip" type="button" data-v="cards" aria-pressed="true">Cards</button><button class="chip" type="button" data-v="index" aria-pressed="false">Index</button></div><button class="link" id="clear" type="button">Clear filters</button></div></div>
+ </form>
+ <div class="picked" id="picked"></div>
+ <div id="out"><div class="empty">Opening the register…</div></div>
+</div></section>
+</main>
+
+<footer class="band" id="notes"><div class="wrap cols">
+ <div><div class="wm">In Inns</div><p>For friends who would rather meet by a fire than at a service station.</p></div>
+ <div><b>About the register</b><p>Inns with written stories were researched from the inns' own histories and public sources, December 2026. All other entries come from the <a href="https://iloveinns.com/historic_inns.php?st=VT">iloveinns.com historic inns index</a> and give the build year that index states; they may have changed hands, changed name or closed. “100 years or older” means built in 1926 or earlier. Dots for listed inns sit at the centre of their town.</p></div>
+ <div><b>About the map</b><p>Addresses are found with Photon and drive routes and times come from OSRM, both built on OpenStreetMap data (© OpenStreetMap contributors). The meeting point is the spot on the road where both drives take the same time; times do not include live traffic. Town names: GeoNames (CC BY 4.0). State outlines: US Census (us-atlas). Design after Herbert Bayer's World Geo-Graphic Atlas (1953) and colonial hand-coloured maps. Type: Kihim, Sentient, Epilogue, Melodrama (Fontshare).</p></div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+{
+const STATES={"ME":"M596.9 340.7L600.6 340.1L598.7 343.1L596.9 340.7ZM587.5 344L589.4 336.9L590.9 339.8L595.9 344.5L592 348.4L590.7 345.5L587.5 344ZM585.5 325.5L586.2 321.9L589.1 328L585.5 325.5ZM562.8 336.4L566.5 336.2L567.2 339.7L562.8 336.4ZM557.6 374.7L559.7 371.5L559.9 377.9L557.6 374.7ZM555.3 348.7L557.3 345.2L563.8 341.3L566.7 345.6L564.4 346.3L568 353L565.1 356.4L560.5 357.5L557.3 355.4L558.6 353.3L557.9 349L555.3 348.7ZM553.7 334.8L557.1 329L557.6 323.5L559.9 321.3L561.5 323.6L559.2 326.6L559.4 329.7L557.3 335.7L554.7 338.2L553.7 334.8ZM427.7 454.1L418.6 447.1L418.6 441.2L420.1 437.6L409.5 426.6L407.1 422L409.2 413.3L408.2 412.5L409.7 404.9L408.2 402.9L406.9 376.1L406.9 368.4L404 294.4L400.1 229.4L405.6 228.1L405.6 225.3L412.1 228.8L411.8 232.1L413.6 235.8L416.5 237.1L419.9 229.8L420.4 222.4L418.8 220L422 216.9L424 217.1L427.2 220.9L432.6 221.7L432.9 218.3L426.6 211.2L426.4 208.5L432.1 199.3L435.8 196.9L438.6 193.2L440.7 193.3L444.6 189.8L450.9 186.5L448.5 180.4L454 174.8L460 170.9L461.3 166.1L459.4 163.7L455.8 163.7L455.8 158L458.4 154.8L456.3 153.6L460.2 149.2L461.5 145.2L457.6 141.4L461.8 131.6L463.9 130L463.6 126.8L468 124.1L471.7 119L474.5 118.3L479 90.5L534.9 14L538.3 14.3L545.4 17.6L548.2 17.2L547.4 22.2L547.7 34.3L548.7 35.9L558.4 42.1L564.9 38.4L571.7 35.9L578.9 35.7L581.8 31.2L589.6 30.3L596.1 31.3L596.1 26L600.3 24L606.8 24.5L612.8 27.6L613.8 30.4L622.4 36.2L631.8 47.5L631.8 48.8L639.1 53.2L639.1 100L639.9 159.6L639.6 165.7L642 168.2L638.1 171.6L641.7 177.6L637.8 180.5L638.1 192.2L644 193.8L644.8 192L647.4 196.9L652.4 199.3L660.2 201.3L663.8 199.7L665.9 205L666.2 209.8L662.8 209.1L659.9 211L661.7 216.9L665.9 222.3L663.6 228.6L661 232.1L666.9 242L666.9 244L671.6 247.5L675 245L675.3 241.1L680 243.7L684.9 243.9L688.3 248.7L689.9 253.1L687.8 254.3L690.4 257.1L693.5 265.5L697.4 268.8L697.7 278.9L694.5 283.2L691.9 283L690.9 285.8L682.6 295.5L676.3 297.6L677.4 299.5L673.5 300.2L675 296.6L674 289.3L666.9 291.9L670.1 296.8L666.9 300.5L664.1 299.4L660.7 304.4L657.3 302.9L654.7 303.9L655.2 306.9L659.4 310.3L653.7 315.2L650.3 311.3L648.7 306.4L645.3 307.2L644.6 310.5L642.5 310.3L640.7 305.2L638.8 310.5L636.5 311.7L634.4 318.1L632.6 316.4L631 320.6L630 317L624.8 321.3L623.5 319L620.3 326.9L616.2 323.6L616.2 320.5L613.6 322.3L610.7 321.5L611.2 327.2L607.1 333.3L609.9 336.1L600.8 337.5L594.8 334.7L590.7 325.5L592.2 323.1L598 320.7L595.6 316.9L592.2 319.9L592.7 316.1L590.1 316.3L590.4 322.2L589.1 322.2L589.1 316.7L582.9 321.5L584.2 324.5L582.6 328.2L586.2 334L585.5 337.8L579.5 344.4L581.8 345.4L578.7 348L581.6 352.9L580.3 358.8L576.1 359.6L575.3 352.3L576.9 352L576.1 347.3L571.7 343.4L570.6 337.9L574.5 333.5L569.6 330.1L571.1 327.9L568.5 327L563.8 328.8L564.1 319.1L567 315.3L567.2 311L565.4 309.8L563.6 313.8L559.9 317.2L557.1 314.4L555.3 317.1L551.4 317.5L555 324.4L554.2 328.5L551.1 330.5L548.5 336.6L547.4 342.8L544.1 349.5L549 352.1L545.6 354.5L548.2 359.4L545.6 362.7L538.6 362.3L535.2 368.5L531.3 368.6L530.8 373.6L527.9 374.3L527.9 369.9L529.7 366.7L527.4 365.4L526.6 368L523.5 369.1L524.8 363.5L520.1 364.3L520.4 368.8L516.2 371.9L514.9 376.2L511.8 371.8L511.3 375.9L507.4 378.6L504.2 376.4L503.4 382.1L500.1 377.7L496.7 385.6L490.7 387.9L489.4 389.5L488.1 382.4L483.9 382L480 385.6L478.7 388.9L473.5 388.6L471.7 392.8L466.5 392.5L463.9 396.7L463.1 401L464.4 403.5L462.3 406.2L458.9 403.7L453.2 406.4L450.9 410.3L452.4 416.1L450.3 419.8L447.7 421.1L448.5 423.9L444.9 426L441.2 425.6L438.6 427.8L435.8 436.2L437.1 437.8L433.4 444.7L433.7 446.6L430 452.9L427.7 454.1Z","MA":"M458.7 629L462 631L469.6 630.6L474.3 629.1L477.4 623.1L481.6 632.1L481.3 634.7L478.7 636.1L470.1 635.7L459.4 630.6L458.7 629ZM418.3 624.7L423 624.7L427.9 616.9L435 611.8L437.8 613.1L439.7 619.1L443.6 621.4L446.2 618L445.9 625.2L435.2 625.1L427.2 625.9L422.5 629.9L418.3 624.7ZM242 485.4L300.4 487.3L352.2 489.3L385 490.3L387.6 486.4L393.1 486.3L392.8 480.9L396.7 477.9L401.6 479.4L404 474.1L413.4 471.3L417.3 473.9L419.3 472.8L419.9 479L422.2 490.7L428.7 494.7L431.8 491.1L435.5 494L431.3 501.7L425.3 502.3L415.4 505.3L418.6 509.6L413.9 513.9L412.1 513.2L410.8 518.2L409.7 514.7L406.9 519.3L409.7 525.6L406.3 524.8L405 527.2L407.1 529.4L405.8 531.7L409.5 532.9L411 529.8L414.7 529.1L417 533.2L423.3 535.6L426.4 539.2L426.9 543.1L432.4 551.1L432.1 555.4L430.3 558.8L427.2 559.2L427.9 561.3L433.4 565.6L436.5 565L438.6 567L440.7 574.2L439.4 578.4L442.8 582.6L448.8 585.6L457.6 586.6L460 588.6L464.9 584.8L469.9 584.1L476.9 581.3L478.5 579.1L478.2 572.3L476.6 567.1L473.2 569.8L473.2 561.4L471.9 556.7L468 553.8L465.7 554.4L464.4 557.7L461.5 552.7L464.9 551.7L470.4 553.3L476.4 558.3L481.1 568.8L483.4 579.1L483.9 590.8L480 601.9L479.5 605.7L477.7 604.9L480.8 595.3L479 593.3L472.2 593.7L461 597.2L453.2 596.5L451.4 598.9L446.9 599.5L443 604.8L434.4 605.7L425.6 611.4L421.4 615.4L416 617.8L410 619.1L411.5 616.8L420.7 613.9L424.8 609.9L431.1 605.7L432.4 602.2L431.8 592.2L433.4 588.7L426.6 586.4L426.6 591.5L424.8 590.3L423.8 594.6L420.1 594.3L420.7 597.1L412.6 598L410.8 602.2L411.3 606L409.7 608.5L403.2 610.5L400.1 609L397.5 610.2L396.7 594L392 592.5L389.9 588.9L387.3 584.8L382.4 582L381.1 577.2L381.6 570.2L378.5 570.7L378.5 558.1L348.3 559.2L348 557.7L295.4 556.5L289.7 556.9L278.8 556.4L278 559.7L274.3 560.2L274.6 556.4L260.5 556.1L229.8 554.9L225.9 555L224.3 551.4L233.2 517.5L242 485.4Z","NJ":"M75.4 797L79.1 791.4L81.4 788.7L82.7 783.4L85.8 779.8L90.3 776L100.2 773.9L106.7 770L106.7 764.1L110.8 761.9L112.6 759.1L121.5 752.9L126.2 751.6L129.3 747.3L131.9 747.9L136.3 744.6L132.7 738.5L127.5 735L125.7 730.5L120.2 725.9L118.4 720L111.9 718.4L110.8 714.5L111.3 706.4L108.7 703.2L104.3 703.6L102 702.4L101.5 695.3L103.3 692.7L101.2 690.8L103.5 682.2L106.4 682.7L112.4 672.9L106.1 662.6L109.5 658.5L114.2 656L118.4 651.2L117.3 649.1L121.8 646.1L124.6 641.9L128.3 631.3L134 625.4L138.2 624.2L161.1 639.1L195.4 660.2L196.2 661.9L191 677.9L187.9 683.5L186.8 689.1L185.3 691L183.5 693.9L173.8 696.9L172.8 704.1L170.4 705.5L169.7 709.8L169.7 713.5L174.6 715.9L178.8 714.4L185 718.1L188.7 718.9L189.7 715.1L190.8 722.9L190 732L186.3 747.7L182.9 768.9L181.6 783.8L171.2 804.5L168.4 808.6L166 809.4L166.8 812.1L164.2 816.8L159 822.2L158.7 823.9L150.7 828.6L142.3 837.9L136.9 848L131.1 860.8L125.9 866L121 867.2L118.1 866L119.7 858.4L123.6 850.1L124.4 844.2L118.9 841L114.2 840.6L112.6 838.5L108 838.7L106.1 841.8L103.8 839.8L103.3 835.7L98.6 832.6L97.8 830L95.2 831L91.3 825.2L89.5 825.9L84.8 820.9L82.2 816.1L77.2 813.9L78.8 801.9L75.7 799.4L75.4 797Z","PA":"M-284.4 562.2L-271.9 557L-260.2 550.6L-257.8 548.6L-255.2 543.4L-251.9 543.1L-251.1 545.5L-241.7 539.4L-229.5 533L-229.5 560L-229.2 560.2L-164.9 560.2L-144.8 560L-101.4 560.2L-38.1 560.1L-10.8 559.8L18.1 560.2L62.1 560.2L90 560.1L93.6 565.1L94.9 564.8L97 573.4L100.9 573L108 576L110.6 580.2L108.5 582.9L112.1 584.7L112.6 598.4L110.6 599.4L117.1 609.1L117.3 612L120.2 611.6L124.1 614.4L123.6 616L130.1 615.7L130.9 617.6L135 616.9L134.8 619.5L138.2 624.2L134 625.4L128.3 631.3L124.6 641.9L121.8 646.1L117.3 649.1L118.4 651.2L114.2 656L109.5 658.5L106.1 662.6L112.4 672.9L106.4 682.7L103.5 682.2L101.2 690.8L103.3 692.7L101.5 695.3L102 702.4L104.3 703.6L108.7 703.2L111.3 706.4L110.8 714.5L111.9 718.4L118.4 720L120.2 725.9L125.7 730.5L127.5 735L132.7 738.5L136.3 744.6L131.9 747.9L129.3 747.3L126.2 751.6L121.5 752.9L112.6 759.1L110.8 761.9L106.7 764.1L106.7 770L100.2 773.9L90.3 776L85.8 779.8L79.8 776.6L74.1 776.1L67.9 777.8L64 780.8L58.8 787.8L2.3 787.9L-28.5 788L-67.8 788L-129.2 787.7L-208.6 787.9L-252.1 787.9L-284.4 787.9L-284.4 696.1L-284.4 562.2Z","CT":"M225.9 555L229.8 554.9L260.5 556.1L274.6 556.4L274.3 560.2L278 559.7L278.8 556.4L289.7 556.9L295.4 556.5L348 557.7L348.3 559.2L348.3 568.4L349.1 587.5L349.1 600.4L348.3 618.3L345.1 619L345.9 625.5L343.8 628L342 626.4L337.6 626.2L332.1 628.3L327.4 628L324.1 630.1L319.9 627.7L318.3 630.9L305.6 633.9L304.8 632.1L300.9 632.1L293.9 635L292.3 633.2L285.5 633.1L283.7 635.3L279 633.3L268.6 635.7L267.8 630.5L265.5 632L260.5 639L257.4 639L251.7 645.3L248.3 643.3L242 648.3L240.2 647.2L234.2 649.6L235.5 651.5L232.9 654.2L225.4 655.2L219.7 659.8L217.3 658.5L213.4 661.5L213.7 658.7L208.5 649.9L226.2 638.8L221.2 630.4L222.3 616.6L223.6 591.2L225.9 555Z","NH":"M369.9 258.6L370.7 252.8L375.3 247.3L374.6 246L377.4 239.6L374 236.5L378.7 235.6L379.8 233.4L385.5 229.8L389.4 235L396.7 235.4L400.1 229.4L404 294.4L406.9 368.4L406.9 376.1L408.2 402.9L409.7 404.9L408.2 412.5L409.2 413.3L407.1 422L409.5 426.6L420.1 437.6L418.6 441.2L418.6 447.1L427.7 454.1L419.9 469L419.3 472.8L417.3 473.9L413.4 471.3L404 474.1L401.6 479.4L396.7 477.9L392.8 480.9L393.1 486.3L387.6 486.4L385 490.3L352.2 489.3L300.4 487.3L298 482.7L296.5 483.6L293.3 474.8L295.7 468.6L295.9 463.7L299.3 462.8L301.4 459L299.8 454.5L302.2 451.7L300.9 446.1L301.9 434.2L305.1 428.7L303.5 423.6L306.1 412L304.8 409L306.1 402.6L310 399.8L311.6 390.4L313.9 386.6L318.9 382.9L320.4 379.1L320.2 373.6L325.1 367.9L325.1 360.6L328.2 356.8L331.3 350.9L331.3 346.8L328.7 341L330.3 336.1L328.7 333.2L331.3 327.9L340.5 325.2L343.1 326.3L347.2 324.5L348.5 320L354.8 318.8L358.4 315.5L360.2 311.6L364.4 309.7L362.9 304.7L365.7 303.5L366.2 297.3L363.6 294L360.8 285.3L364.7 280.8L365.7 275.3L370.4 268.8L367 261.2L369.9 258.6Z","NY":"M331.1 634.5L331.9 632.9L338.9 631L333.4 634.7L331.1 634.5ZM323.3 650.2L324.6 648.5L327.4 649.8L327.4 654.1L325.9 651.1L323.3 650.2ZM318.1 641.7L322.2 640.3L319.1 644L318.1 641.7ZM183.5 693.9L184.8 699.7L182.4 703L172.5 709.7L169.7 709.8L170.4 705.5L172.8 704.1L173.8 696.9L183.5 693.9ZM16.3 372.5L20.5 368.2L19.2 372.1L16.3 372.5ZM10.6 370.9L13.7 367.5L16.1 367.9L10.6 370.9ZM-229.5 533L-220.9 528.5L-207.1 518.9L-199.5 511.1L-191.7 506.8L-184.9 504.7L-182.1 498.6L-178.7 495.5L-177.7 491.1L-168.3 486.3L-163.3 481.6L-164.4 474.8L-167.8 471.3L-167.2 467.6L-169.1 464.5L-175 461.4L-174.8 453.5L-179.5 452.3L-177.1 445.6L-178.4 434.9L-179.2 433.8L-171.9 431.9L-162 428.3L-147.5 424.2L-137 422.5L-128.4 422.4L-118.6 423.1L-109.2 422.4L-86.8 426.1L-80.8 427.7L-76.9 431.7L-70.9 435.7L-67.8 436.5L-57.4 432.3L-48.3 432.2L-37.1 431.2L-31.6 432.8L-25.6 432.9L-22 430.8L-14.1 429.1L-9.5 425.6L-7.1 425.5L-2.2 418.7L5.6 413.2L8.2 412.5L13.2 407.8L16.8 407.4L22 408.7L26.5 407.1L28.8 402.5L29.3 395L27 379.6L21.8 376.1L24.6 371.8L28.3 370.9L28.8 373.7L34.3 370.2L33.5 366.5L28.6 362.5L22.8 363.8L24.1 361.3L20.2 356.9L16.3 356.8L16.6 349.9L20.7 340.1L25.7 339.6L31.7 336L31.7 331.9L36.4 330L43.4 325.3L45.7 325.7L49.9 323.2L56.4 316.8L57.5 312.8L60.6 308.4L71.3 298.1L79.3 289.5L93.9 277.3L93.6 276.3L111.3 267L118.1 261.6L122.8 261.6L128.5 258.4L135.6 260.9L140.5 260.1L164.2 260.8L178 260.9L205.9 259.7L212.1 259.7L236.3 258.9L236.6 268.2L234.8 270.8L233.7 276.2L237.1 281.1L234.5 285.9L234 293.8L232.9 296.4L234 302.4L238.9 310L240 315.9L236.8 322.8L238.7 332.6L237.6 335.7L232.7 341.1L231.4 348.7L229.3 355.5L231.6 357.8L231.4 366.7L234 372.4L232.7 377.9L235.8 382.8L231.6 391.2L229.8 401L232.4 403.2L234.2 397.5L239.2 397.5L239.7 402.1L243.1 404.6L242.6 434L241 470.3L241 476.7L240 479.8L242 485.4L233.2 517.5L224.3 551.4L225.9 555L223.6 591.2L222.3 616.6L221.2 630.4L226.2 638.8L208.5 649.9L213.7 658.7L213.4 661.5L211.6 665.1L206.1 668.7L205.6 675.5L202.2 675.4L204.6 680.5L209.2 673L212.1 674.3L214.7 670.7L220.2 668.4L224.9 668.2L225.9 665.4L231.6 668L232.2 664.4L234.5 666.8L239.7 667.5L244.4 669.5L250.4 667.1L250.9 663.4L255.3 662.7L257.9 663.8L277.5 663.5L287.6 661.8L291.3 660.2L299.1 654.8L301.4 651.4L304.5 650.3L307.9 646L313.4 644.2L316.5 644.3L311.8 648.8L309.5 649.3L313.4 652L314.7 655.8L319.1 656.8L322 654.6L326.1 660.8L330 659.4L336 655.2L336.6 652.8L341 651.9L344.1 652.9L342.8 654.7L325.4 662.8L305.1 673.4L292 678.7L270.9 686.7L257.1 693.4L246 696.9L238.9 697.9L237.4 696.7L220.7 701.8L204.8 701L192.8 705.7L193.6 702.4L187.6 702.6L188.4 700.4L185.5 697.1L187.4 694.1L185.3 691L186.8 689.1L187.9 683.5L191 677.9L196.2 661.9L195.4 660.2L161.1 639.1L138.2 624.2L134.8 619.5L135 616.9L130.9 617.6L130.1 615.7L123.6 616L124.1 614.4L120.2 611.6L117.3 612L117.1 609.1L110.6 599.4L112.6 598.4L112.1 584.7L108.5 582.9L110.6 580.2L108 576L100.9 573L97 573.4L94.9 564.8L93.6 565.1L90 560.1L62.1 560.2L18.1 560.2L-10.8 559.8L-38.1 560.1L-101.4 560.2L-144.8 560L-164.9 560.2L-229.2 560.2L-229.5 560L-229.5 533Z","VT":"M236.3 258.9L254.8 258.4L284.7 258.4L295.2 259.2L311.3 259.7L326.1 259.5L369.9 258.6L367 261.2L370.4 268.8L365.7 275.3L364.7 280.8L360.8 285.3L363.6 294L366.2 297.3L365.7 303.5L362.9 304.7L364.4 309.7L360.2 311.6L358.4 315.5L354.8 318.8L348.5 320L347.2 324.5L343.1 326.3L340.5 325.2L331.3 327.9L328.7 333.2L330.3 336.1L328.7 341L331.3 346.8L331.3 350.9L328.2 356.8L325.1 360.6L325.1 367.9L320.2 373.6L320.4 379.1L318.9 382.9L313.9 386.6L311.6 390.4L310 399.8L306.1 402.6L304.8 409L306.1 412L303.5 423.6L305.1 428.7L301.9 434.2L300.9 446.1L302.2 451.7L299.8 454.5L301.4 459L299.3 462.8L295.9 463.7L295.7 468.6L293.3 474.8L296.5 483.6L298 482.7L300.4 487.3L242 485.4L240 479.8L241 476.7L241 470.3L242.6 434L243.1 404.6L239.7 402.1L239.2 397.5L234.2 397.5L232.4 403.2L229.8 401L231.6 391.2L235.8 382.8L232.7 377.9L234 372.4L231.4 366.7L231.6 357.8L229.3 355.5L231.4 348.7L232.7 341.1L237.6 335.7L238.7 332.6L236.8 322.8L240 315.9L238.9 310L234 302.4L232.9 296.4L234 293.8L234.5 285.9L237.1 281.1L233.7 276.2L234.8 270.8L236.6 268.2L236.3 258.9Z","RI":"M392 592.5L396.7 594L397.5 610.2L392.3 614.2L390.7 605.4L391.2 599.9L388.6 598L389.1 611.7L384.7 611.5L384.2 614.5L381.6 615.1L381.3 610.4L385.5 602.2L387.6 596.4L392 592.5ZM379.8 593.9L381.1 593.3L383.9 597.8L382.6 598.4L379.8 593.9ZM377.2 613.9L378.7 609.5L377.7 607.6L379 602.7L380 604.4L380 611.7L377.2 613.9ZM361.8 644L364.7 637.1L366 638.3L366.2 644.9L361.8 644ZM343.8 628L345.9 625.5L345.1 619L348.3 618.3L349.1 600.4L349.1 587.5L348.3 568.4L348.3 559.2L378.5 558.1L378.5 570.7L381.6 570.2L381.1 577.2L382.4 582L387.3 584.8L389.9 588.9L389.1 592.8L385.5 596.3L383.9 592.7L385 589.7L380 585.1L378 581.6L379.3 592.7L373.5 591.2L376.7 594.6L376.9 601L373.8 602L375.9 606.5L375.9 612.7L373.3 616.6L371.2 622.9L368.1 622.3L361 623.9L354 626.8L344.1 629.4L343.8 628Z"},BBOX={"ME": [400.1, 14.0, 697.7, 454.1], "MA": [224.3, 471.3, 483.9, 636.1], "NJ": [75.4, 624.2, 196.2, 867.2], "PA": [-284.4, 533.0, 138.2, 788.0], "CT": [208.5, 554.9, 349.1, 661.5], "NH": [293.3, 229.4, 427.7, 490.3], "NY": [-229.5, 258.4, 344.1, 709.8], "VT": [229.3, 258.4, 370.4, 487.3], "RI": [343.8, 558.1, 397.5, 644.9]};
+const K=Math.cos(43.5*Math.PI/180),L0=-76.6,LA1=47.6,S=100,U=100/69;
+const P=(lat,lng)=>[(lng-L0)*K*S,(LA1-lat)*S];
+const ABBR={CT:'Connecticut',RI:'Rhode Island',MA:'Massachusetts',VT:'Vermont',NH:'New Hampshire',ME:'Maine',NY:'New York',NJ:'New Jersey',PA:'Pennsylvania'};
+const ORDER=['ME','NH','VT','MA','RI','CT','NY'];
+const PRI=['MA','CT','RI','NH','VT','ME','NY','NJ','PA'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=Math.PI/180;
+const hav=(a,b)=>{const x=Math.sin((b.lat-a.lat)*R/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin((b.lng-a.lng)*R/2)**2;return 2*3958.8*Math.asin(Math.min(1,Math.sqrt(x)))};
+function slerp(a,b,t){const p1=a.lat*R,l1=a.lng*R,p2=b.lat*R,l2=b.lng*R;
+ const d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2));
+ if(d<1e-9)return{lat:a.lat,lng:a.lng};const A=Math.sin((1-t)*d)/Math.sin(d),B=Math.sin(t*d)/Math.sin(d);
+ const x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
+ return{lat:Math.atan2(z,Math.hypot(x,y))/R,lng:Math.atan2(y,x)/R}}
+const mi=n=>n<10?n.toFixed(1)+' mi':Math.round(n)+' mi';
+const yr=i=>(i.yearApprox?'c. ':'')+i.year;
+const NOW=new Date().getFullYear();
+const store={get(k){try{return JSON.parse(localStorage.getItem('ininns.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('ininns.'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- pictograms (Bayer-style, flat) ---------- */
+const PICTO={
+ 'Colonial tavern':'<path d="M4 34V20L16 9L36 24V34Z" fill="var(--ink)"/><rect x="14" y="5" width="4" height="7" fill="var(--ink)"/><rect x="13" y="26" width="5" height="8" fill="var(--red)"/><path d="M36 14h-6" stroke="var(--ink)" stroke-width="1.6"/><rect x="29" y="15" width="7" height="6" fill="var(--ochre)"/>',
+ 'Stagecoach inn':'<rect x="3" y="16" width="34" height="18" fill="var(--ink)"/><path d="M1 17L8 9H32L39 17Z" fill="var(--ink)"/><circle cx="12" cy="34" r="5" fill="var(--paper)" stroke="var(--red)" stroke-width="2.4"/><circle cx="28" cy="34" r="5" fill="var(--paper)" stroke="var(--red)" stroke-width="2.4"/>',
+ 'Village inn':'<path d="M6 34V17L20 6L34 17V34Z" fill="var(--ink)"/><rect x="16" y="24" width="8" height="10" fill="var(--red)"/><path d="M16 24A4 4 0 0 1 24 24Z" fill="var(--ochre)"/><rect x="9" y="19" width="4" height="4" fill="var(--paper)"/><rect x="27" y="19" width="4" height="4" fill="var(--paper)"/>',
+ 'Country inn':'<path d="M3 34V20L15 10L27 20V34Z" fill="var(--ink)"/><rect x="12" y="26" width="6" height="8" fill="var(--red)"/><rect x="31" y="24" width="2" height="10" fill="var(--ink)"/><circle cx="32" cy="20" r="6" fill="var(--ochre)"/>',
+ 'Bed & breakfast':'<path d="M5 34V19L18 9L31 19V34Z" fill="var(--ink)"/><rect x="11" y="25" width="14" height="5" fill="var(--paper)"/><rect x="11" y="23" width="4" height="3" fill="var(--paper)"/><circle cx="32" cy="9" r="5" fill="var(--red)"/>',
+ 'Seaside inn':'<path d="M6 26V15L14 7L22 15L30 9L36 15V26Z" fill="var(--ink)"/><rect x="12" y="19" width="5" height="7" fill="var(--red)"/><path d="M2 31q4-3 8 0t8 0t8 0t8 0t8 0M2 37q4-3 8 0t8 0t8 0t8 0t8 0" fill="none" stroke="var(--blue)" stroke-width="2"/>',
+ 'Grand resort':'<rect x="2" y="18" width="36" height="16" fill="var(--ink)"/><rect x="16" y="8" width="8" height="12" fill="var(--ink)"/><path d="M20 8V1" stroke="var(--ink)" stroke-width="1.4"/><path d="M20 1h7l-2 2l2 2h-7" fill="var(--red)"/><g fill="var(--paper)"><rect x="5" y="22" width="3" height="3"/><rect x="11" y="22" width="3" height="3"/><rect x="26" y="22" width="3" height="3"/><rect x="32" y="22" width="3" height="3"/><rect x="5" y="28" width="3" height="3"/><rect x="32" y="28" width="3" height="3"/></g><rect x="17" y="27" width="6" height="7" fill="var(--red)"/>',
+ 'Country estate':'<rect x="5" y="12" width="9" height="22" fill="var(--ink)"/><path d="M3 13L9.5 3L16 13Z" fill="var(--red)"/><path d="M14 34V20L25 13L36 20V34Z" fill="var(--ink)"/><rect x="22" y="26" width="6" height="8" fill="var(--ochre)"/>',
+ 'Town hotel':'<rect x="9" y="4" width="22" height="30" fill="var(--ink)"/><g fill="var(--paper)"><rect x="12" y="8" width="3" height="3"/><rect x="18.5" y="8" width="3" height="3"/><rect x="25" y="8" width="3" height="3"/><rect x="12" y="14" width="3" height="3"/><rect x="18.5" y="14" width="3" height="3"/><rect x="25" y="14" width="3" height="3"/><rect x="12" y="20" width="3" height="3"/><rect x="25" y="20" width="3" height="3"/></g><rect x="17" y="26" width="6" height="8" fill="var(--red)"/>'
+};
+const TYPES=Object.keys(PICTO);
+document.getElementById('defs').innerHTML=TYPES.map((t,i)=>`<symbol id="pt${i}" viewBox="0 0 40 40">${PICTO[t]}</symbol>`).join('')+
+ Object.entries(STATES).map(([s,d])=>`<symbol id="S${s}" viewBox="${BBOX[s].join(' ')}"><path d="${d}"/></symbol>`).join('')+
+ `<pattern id="sea" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6" stroke="var(--hatch)" stroke-width=".7"/></pattern>`;
+const PK={ME:['dots',8],NH:['diag',7],VT:['cross',8],MA:['vert',6],RI:['rings',9],CT:['diag2',7],NY:['dash',9]};
+function patBody(kind,c){switch(kind){
+ case 'dots':return`<circle cx="4" cy="4" r="1.2" fill="${c}"/>`;
+ case 'diag':return`<path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="${c}" stroke-width=".8"/>`;
+ case 'diag2':return`<path d="M-1 6L1 8M0 0L7 7M6 -1L8 1" stroke="${c}" stroke-width=".8"/>`;
+ case 'cross':return`<path d="M0 4H8M4 0V8" stroke="${c}" stroke-width=".5"/>`;
+ case 'vert':return`<path d="M3 0V6" stroke="${c}" stroke-width=".8"/>`;
+ case 'rings':return`<circle cx="4.5" cy="4.5" r="2" fill="none" stroke="${c}" stroke-width=".7"/>`;
+ case 'dash':return`<path d="M1 4.5H6" stroke="${c}" stroke-width="1"/>`;}}
+const patDef=(id,s,sc)=>{const [kind,n]=PK[s];return`<pattern id="${id}" width="${n}" height="${n}" patternUnits="userSpaceOnUse" patternTransform="scale(${sc})">${patBody(kind,`var(--p${s})`)}</pattern>`};
+document.getElementById('defs').innerHTML+=Object.keys(PK).map(s=>{const b=BBOX[s],w=Math.max(b[2]-b[0],b[3]-b[1])*1.28;return patDef('cp'+s,s,w/150*.95)}).join('');
+const picto=t=>`<use href="#pt${Math.max(0,TYPES.indexOf(t))}"/>`;
+const house='<svg viewBox="0 0 9 11" aria-hidden="true"><path d="M0 11V4L4.5 0L9 4V11Z" fill="currentColor"/></svg>';
+
+/* the card picture: a small atlas plate */
+function plate(i){
+ const b=BBOX[i.state],pad=Math.max(b[2]-b[0],b[3]-b[1])*.14,x0=b[0]-pad,y0=b[1]-pad,w=b[2]-b[0]+2*pad,h=b[3]-b[1]+2*pad;
+ const [px,py]=P(i.lat,i.lng),s=Math.max(w,h)/90;
+ const stamp=`<g transform="translate(166 10)"><rect width="62" height="44" fill="var(--card)"/>${[...Array(11)].map((_,k)=>`<circle cx="${3+k*5.6}" cy="0" r="1.8" fill="var(--sea)"/><circle cx="${3+k*5.6}" cy="44" r="1.8" fill="var(--sea)"/>`).join('')}${[...Array(8)].map((_,k)=>`<circle cx="0" cy="${3+k*5.4}" r="1.8" fill="var(--sea)"/><circle cx="62" cy="${3+k*5.4}" r="1.8" fill="var(--sea)"/>`).join('')}<rect x="4" y="4" width="54" height="36" fill="none" stroke="var(--rule)" stroke-width=".8"/><text x="31" y="26" text-anchor="middle" font-family="Epilogue" font-weight="600" font-size="${i.yearApprox?13:16}" fill="var(--ink)">${yr(i)}</text><text x="31" y="35" text-anchor="middle" font-family="Melodrama" font-style="italic" font-size="8" fill="var(--muted)">built</text></g>`;
+ return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="url(#sea)"/>
+ <svg x="6" y="8" width="150" height="144" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="var(--w${i.state})"/><path d="${STATES[i.state]}" fill="url(#cp${i.state})" opacity=".55" stroke="var(--ink)" stroke-width="${s*.6}"/><circle cx="${px}" cy="${py}" r="${s*8}" fill="none" stroke="var(--red)" stroke-width="${s*1.1}"/><circle cx="${px}" cy="${py}" r="${s*3.2}" fill="var(--red)"/></svg>
+ ${stamp}<g transform="translate(176 92)"><circle cx="21" cy="21" r="29" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><svg x="1" y="1" width="40" height="40" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
+ <text x="12" y="150" font-family="Melodrama" font-style="italic" font-size="12" fill="var(--ink)">${esc(i.town)}</text></svg>`}
+function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
+
+/* ---------- state ---------- */
+let INNS=[],TOWNS=[],BYID=new Map();
+const F={q:'',typ:'',y0:null,y1:null,states:new Set(),foods:new Set(),sort:'old',told:false};
+let A=null,B=null,T=50,RAD=store.get('radm')||45,VIEW='cards',SHOWN=48,IDXSORT={k:'year',d:1};
+const RADS=[15,30,45,60];
+/* ---------- places and roads ----------
+   Address search: Photon (OpenStreetMap, komoot). Driving routes and times: OSRM.
+   Set ROUTER below to 'google' and add a key to switch to Google Maps Platform (Places + Routes APIs). */
+const CFG=Object.assign({ROUTER:'osm',GOOGLE_KEY:'',PHOTON:'https://photon.komoot.io',OSRM:'https://router.project-osrm.org'},window.ININNS_CONFIG||{});
+const STN={alabama:'AL',connecticut:'CT',maine:'ME',massachusetts:'MA','new hampshire':'NH','rhode island':'RI',vermont:'VT','new york':'NY','new jersey':'NJ',pennsylvania:'PA',delaware:'DE',maryland:'MD',quebec:'QC',ontario:'ON','new brunswick':'NB','district of columbia':'DC',virginia:'VA'};
+const stAb=s=>!s?'':s.length<=3?s.toUpperCase():(STN[s.toLowerCase()]||s);
+const fmtT=sec=>{if(sec==null||!isFinite(sec))return'–';const m=Math.round(sec/60);return m<60?`${m} min`:`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`};
+const cache=new Map();
+async function getJSON(url,opt){const k=url+(opt?JSON.stringify(opt.body||''):'');if(cache.has(k))return cache.get(k);
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+ try{const r=await fetch(url,{...opt,signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();cache.set(k,j);return j}finally{clearTimeout(to)}}
+const GEO={
+ async search(q){
+  if(CFG.ROUTER==='google'&&CFG.GOOGLE_KEY){
+   const j=await getJSON('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':CFG.GOOGLE_KEY,'X-Goog-FieldMask':'places.formattedAddress,places.location,places.displayName,places.addressComponents'},body:JSON.stringify({textQuery:q,locationBias:{rectangle:{low:{latitude:39,longitude:-80.6},high:{latitude:47.6,longitude:-66.5}}},pageSize:6})});
+   return(j.places||[]).map(p=>{const st=(p.addressComponents||[]).find(c=>(c.types||[]).includes('administrative_area_level_1'));return{name:p.formattedAddress.replace(/, USA$/,''),s:st?st.shortText:'',lat:p.location.latitude,lng:p.location.longitude}})}
+  const j=await getJSON(`${CFG.PHOTON}/api/?q=${encodeURIComponent(q)}&limit=8&lang=en&bbox=-80.6,38.8,-66.5,47.6`);
+  const seen=new Set();
+  return(j.features||[]).filter(f=>['US','CA'].includes(f.properties.countrycode)).map(f=>{const p=f.properties,st=stAb(p.state);
+   const line1=p.housenumber&&p.street?`${p.housenumber} ${p.street}`:p.street&&p.name!==p.street?(p.name?p.name+', '+p.street:p.street):p.name||p.street||p.city;
+   const place=p.city&&p.city!==line1?p.city:(p.county||'');
+   const name=[line1,place].filter(Boolean).join(', ')+(st?', '+st:'');
+   return{name,s:st,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]}}).filter(t=>{if(seen.has(t.name))return false;seen.add(t.name);return true}).slice(0,6)},
+ async route(a,b){
+  if(CFG.ROUTER==='google'&&CFG.GOOGLE_KEY){
+   const j=await getJSON('https://routes.googleapis.com/directions/v2:computeRoutes',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':CFG.GOOGLE_KEY,'X-Goog-FieldMask':'routes.duration,routes.distanceMeters,routes.polyline.geoJsonLinestring,routes.legs.steps.staticDuration,routes.legs.steps.polyline.geoJsonLinestring'},body:JSON.stringify({origin:{location:{latLng:{latitude:a.lat,longitude:a.lng}}},destination:{location:{latLng:{latitude:b.lat,longitude:b.lng}}},travelMode:'DRIVE',polylineEncoding:'GEO_JSON_LINESTRING'})});
+   const r=j.routes&&j.routes[0];if(!r)throw new Error('no route');
+   const coords=[],durs=[];for(const st of r.legs[0].steps){const c=st.polyline.geoJsonLinestring.coordinates,d=parseFloat(st.staticDuration)||0;const seg=Math.max(1,c.length-1);c.forEach((p,i)=>{if(coords.length&&i===0)return;coords.push(p);if(coords.length>1)durs.push(d/seg)})}
+   return{coords,durs,duration:parseFloat(r.duration),distance:r.distanceMeters}}
+  const j=await getJSON(`${CFG.OSRM}/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson&annotations=duration`);
+  const r=j.routes&&j.routes[0];if(!r)throw new Error('no route');
+  return{coords:r.geometry.coordinates,durs:r.legs.flatMap(l=>l.annotation.duration),duration:r.duration,distance:r.distance}},
+ async table(sources,dests){ // returns durations[source][dest] in seconds
+  if(CFG.ROUTER==='google'&&CFG.GOOGLE_KEY){
+   const wp=p=>({waypoint:{location:{latLng:{latitude:p.lat,longitude:p.lng}}}});
+   const out=sources.map(()=>dests.map(()=>null));
+   for(let k=0;k<dests.length;k+=25){const chunk=dests.slice(k,k+25);
+    const r=await fetch('https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':CFG.GOOGLE_KEY,'X-Goog-FieldMask':'originIndex,destinationIndex,duration,condition'},body:JSON.stringify({origins:sources.map(wp),destinations:chunk.map(wp),travelMode:'DRIVE'})});
+    if(!r.ok)throw new Error('HTTP '+r.status);for(const e of await r.json())if(e.condition==='ROUTE_EXISTS')out[e.originIndex][k+e.destinationIndex]=parseFloat(e.duration)}
+   return out}
+  const pts=[...sources,...dests].map(p=>`${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
+  const j=await getJSON(`${CFG.OSRM}/table/v1/driving/${pts}?sources=${sources.map((_,i)=>i).join(';')}&destinations=${dests.map((_,i)=>i+sources.length).join(';')}&annotations=duration`);
+  if(j.code!=='Ok')throw new Error(j.code);return j.durations}
+};
+/* point at fraction t of the drive (by time) along a route */
+function alongRoute(r,t){const goal=r.durs.reduce((a,b)=>a+b,0)*t;let acc=0;
+ for(let i=0;i<r.durs.length;i++){const d=r.durs[i];if(acc+d>=goal){const f=d?(goal-acc)/d:0,p=r.coords[i],q=r.coords[i+1];return{lat:p[1]+(q[1]-p[1])*f,lng:p[0]+(q[0]-p[0])*f,idx:i+1}}acc+=d}
+ const p=r.coords[r.coords.length-1];return{lat:p[1],lng:p[0],idx:r.coords.length-1}}
+function thin(coords,max=700){if(coords.length<=max)return coords;const st=coords.length/max,o=[];for(let i=0;i<coords.length;i+=st)o.push(coords[Math.floor(i)]);o.push(coords[coords.length-1]);return o}
+const pathOf=coords=>coords.map((c,i)=>{const [x,y]=P(c[1],c[0]);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('');
+
+
+/* ---------- address search ---------- */
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9, ]/g,'').replace(/\s+/g,' ').trim()}
+function combo(id,key){
+ const inp=document.getElementById('in'+id),ul=document.getElementById('sug'+id),hint=document.getElementById('h'+id);let opts=[],act=-1,qt,seq=0;
+ const say=(t,err)=>{hint.textContent=t;hint.classList.toggle('err',!!err)};
+ const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');act=-1};
+ const pick=t=>{inp.value=t.name;say('');close();set(key,t)};
+ const show=()=>{if(!opts.length||document.activeElement!==inp){close();return}
+  ul.innerHTML=opts.map((t,i)=>`<li role="option" id="o${id}${i}" aria-selected="${i===act}"><span>${esc(t.name)}</span></li>`).join('');
+  ul.hidden=false;inp.setAttribute('aria-expanded','true');act>=0?inp.setAttribute('aria-activedescendant','o'+id+act):inp.removeAttribute('aria-activedescendant')};
+ const search=async()=>{const q=inp.value.trim();if(q.length<3){opts=[];close();return opts}
+  const my=++seq;say('Searching…');
+  try{const r=await GEO.search(q);if(my!==seq)return opts;opts=r;act=-1;say(r.length?'':'No address found. Try adding the town and state.',!r.length);show()}
+  catch(e){if(my===seq)say('Address search is not answering right now. Try again in a moment.',true)}
+  return opts};
+ inp.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,320)});
+ inp.addEventListener('focus',()=>{if(opts.length&&inp.value)show()});
+ inp.addEventListener('keydown',async e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!opts.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;show()}
+  else if(e.key==='Enter'){e.preventDefault();clearTimeout(qt);const o=act>=0?opts:await search();const t=act>=0?o[act]:o[0];if(t)pick(t)}else if(e.key==='Escape')close()});
+ inp.addEventListener('blur',()=>setTimeout(()=>{close();const cur=key==='A'?A:B;if(inp.value&&(!cur||cur.name!==inp.value))say('Choose an address from the list.',true)},150));
+ ul.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(opts[[...ul.children].indexOf(li)])}});
+ return{fill(t){inp.value=t?t.name:''}}}
+let cA,cB;
+function set(k,t){if(k==='A')A=t;else B=t;store.set(k,t?{name:t.name,s:t.s,lat:t.lat,lng:t.lng}:null);LEGS=null;SEL=null;update()}
+
+/* ---------- filters ---------- */
+function pass(i,skipState){if(F.q){const s=norm(F.q);if(!i._s.includes(s))return false}
+ if(F.typ&&i.typology!==F.typ)return false;if(F.y0!=null&&i.year<F.y0)return false;if(F.y1!=null&&i.year>F.y1)return false;
+ if(!skipState&&F.states.size&&!F.states.has(i.state))return false;if(F.foods.size&&!i.food.some(f=>F.foods.has(f)))return false;if(F.told&&i.src!=='curated')return false;return true}
+const activeCount=()=>(F.q?1:0)+(F.typ?1:0)+(F.y0!=null||F.y1!=null?1:0)+(F.foods.size?1:0)+(F.told?1:0);
+
+/* ---------- map ---------- */
+const svg=document.getElementById('map');
+const BASE={x0:-6,y0:-6,x1:722,y1:740};
+const LBL=[['VT',44.2,-72.72],['NH',43.75,-71.58],['ME',45.45,-69.25],['MA',42.43,-72.15],['CT',41.62,-72.72],['RI',41.25,-71.25],['NY',43.25,-74.9],['NJ',40.6,-74.5],['PA',41.35,-76.0]];
+let mid=null,midIdx=0,town=null,near=[],WITHIN=[],WHOLE=false,RT=null,LEGS=null,SEL=null,ROUTED=false;
+function arrow(from,to,col,k){const [x1,y1]=P(from.lat,from.lng),[x2,y2]=P(to.lat,to.lng),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<1)return'';
+ const ux=dx/L,uy=dy/L,end=Math.max(0,L-14*k),ex=x1+ux*end,ey=y1+uy*end,hw=5.5*k,hl=11*k;
+ return`<path d="M${x1} ${y1}L${ex} ${ey}" stroke="${col}" stroke-width="${3*k}" stroke-linecap="butt"/><path d="M${ex+uy*hw} ${ey-ux*hw}L${ex+ux*hl} ${ey+uy*hl}L${ex-uy*hw} ${ey+ux*hw}Z" fill="${col}"/>`}
+function drawMap(){
+ let {x0,y0,x1,y1}=BASE;const pts=[A,B].filter(Boolean).map(t=>P(t.lat,t.lng));
+ if(RT)for(const c of thin(RT.coords,80))pts.push(P(c[1],c[0]));
+ if(A&&B&&mid&&!WHOLE){const [mx,my]=P(mid.lat,mid.lng),r=RAD*.75*U;pts.push([mx-r,my-r],[mx+r,my+r]);for(const n of WITHIN.slice(0,20))pts.push(P(n.i.lat,n.i.lng));
+  x0=Math.min(...pts.map(p=>p[0]))-60;x1=Math.max(...pts.map(p=>p[0]))+60;y0=Math.min(...pts.map(p=>p[1]))-70;y1=Math.max(...pts.map(p=>p[1]))+60}
+ else for(const [x,y] of pts){x0=Math.min(x0,x-40);y0=Math.min(y0,y-40);x1=Math.max(x1,x+40);y1=Math.max(y1,y+40)}
+ const cw=svg.clientWidth||600,ch=svg.clientHeight||600,ar=cw/ch;let W=Math.max(x1-x0,240),H=Math.max(y1-y0,240);
+ const cx=(x0+x1)/2,cy=(y0+y1)/2;if(W/H<ar)W=H*ar;else H=W/ar;x0=cx-W/2;y0=cy-H/2;x1=x0+W;y1=y0+H;
+ svg.setAttribute('viewBox',`${x0} ${y0} ${W} ${H}`);const k=W/cw;
+ let h=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#sea)"/>`;
+ h+=`<defs>${Object.keys(PK).map(s=>patDef('mp'+s,s,k)).join('')}</defs>`;
+ for(const s of ['PA','NJ','NY','CT','RI','MA','VT','NH','ME'])h+=`<path class="st" d="${STATES[s]}" fill="var(--w${s})"/>`+(PK[s]?`<path d="${STATES[s]}" fill="url(#mp${s})" opacity=".5"/>`:'');
+ for(const s of ['NY','CT','RI','MA','VT','NH','ME'])h+=`<path class="edge" d="${STATES[s]}" stroke="var(--p${s})" stroke-width="${5*k}" opacity=".35" clip-path="url(#c${s})"/>`;
+ h+=`<defs>${['NY','CT','RI','MA','VT','NH','ME'].map(s=>`<clipPath id="c${s}"><path d="${STATES[s]}"/></clipPath>`).join('')}</defs>`;
+ for(const s of ['NY','CT','RI','MA','VT','NH','ME'])h+=`<path d="${STATES[s]}" fill="none" stroke="var(--ink)" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
+ // graticule
+ const step=W>500*1?1:0.5;
+ for(let la=Math.ceil((LA1-y1/S)/step)*step;la<=LA1-y0/S;la+=step){const y=(LA1-la)*S;h+=`<line class="grat" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/><text class="gl" x="${x0+4*k}" y="${y-3*k}" font-size="${10*k}">${la.toFixed(step<1?1:0)}°N</text>`}
+ for(let ln=Math.ceil((x0/(K*S)+L0)/step)*step;ln<=x1/(K*S)+L0;ln+=step){const x=(ln-L0)*K*S;h+=`<line class="grat" y1="${y0}" y2="${y1}" x1="${x}" x2="${x}"/><text class="gl" x="${x+3*k}" y="${y1-6*k}" font-size="${10*k}">${Math.abs(ln).toFixed(step<1?1:0)}°W</text>`}
+ h+=LBL.map(([s,la,ln])=>{const [x,y]=P(la,ln);return`<text class="lbl" x="${x}" y="${y}" text-anchor="middle" font-size="${11*k}">${ABBR[s]}</text>`}).join('');
+ const [ox,oy]=P(42.1,-68.7);h+=`<text class="ocean" x="${ox}" y="${oy}" text-anchor="middle" font-size="${20*k}">Atlantic Ocean</text>`;
+ const [lx,ly]=P(44.55,-73.32);h+=`<text class="ocean" x="${lx}" y="${ly}" text-anchor="middle" font-size="${11*k}" transform="rotate(-80 ${lx} ${ly})">Lake Champlain</text>`;
+ const nIn=new Map(WITHIN.slice(0,20).map((n,i)=>[n.i.id,i+1]));const inR=new Set(WITHIN.map(n=>n.i.id));
+ let dots='',hot='';
+ for(const i of INNS){if(!pass(i,true))continue;const [x,y]=P(i.lat,i.lng);
+  if(x<x0||x>x1||y<y0||y>y1)continue;const n=nIn.get(i.id);
+  if(n)hot+=`<g data-id="${esc(i.id)}" class="hit" style="cursor:pointer"><title>${esc(i.name)}, ${esc(i.town)}</title><rect x="${x-8*k}" y="${y-8*k}" width="${16*k}" height="${16*k}" fill="var(--red)" stroke="var(--paper)" stroke-width="${1.2*k}"/><text x="${x}" y="${y}" fill="#fff" font-size="${9.5*k}" font-weight="600" font-family="Epilogue" text-anchor="middle" dominant-baseline="central" pointer-events="none">${n}</text></g>`;
+  else dots+=`<circle class="dot${inR.has(i.id)?' in':''}${i.src==='curated'?' c':''}" data-id="${esc(i.id)}" cx="${x}" cy="${y}" r="${(i.src==='curated'?3.2:2.2)*k}"><title>${esc(i.name)}, ${esc(i.town)}, ${i.year}</title></circle>`}
+ h+=dots;
+ if(RT){const c=RT.coords,a=thin(c.slice(0,midIdx+1)),b=thin(c.slice(Math.max(0,midIdx)));
+  h+=`<path d="${pathOf(c.length>1400?thin(c,1400):c)}" fill="none" stroke="var(--paper)" stroke-width="${8*k}" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`;
+  h+=`<path d="${pathOf(a)}" fill="none" stroke="var(--ink)" stroke-width="${4*k}" stroke-linejoin="round" stroke-linecap="round"/><path d="${pathOf(b)}" fill="none" stroke="var(--blue)" stroke-width="${4*k}" stroke-linejoin="round" stroke-linecap="round"/>`}
+ else if(mid)h+=arrow(A,mid,'var(--ink)',k)+arrow(B,mid,'var(--blue)',k);
+ if(LEGS)for(const [c,col] of LEGS)h+=`<path d="${pathOf(thin(c,900))}" fill="none" stroke="var(--paper)" stroke-width="${6*k}" stroke-linejoin="round"/><path d="${pathOf(thin(c,900))}" fill="none" stroke="${col}" stroke-width="${2.6*k}" stroke-dasharray="${6*k} ${4*k}" stroke-linejoin="round"/>`;
+ h+=hot;
+ if(mid){const [mx,my]=P(mid.lat,mid.lng),s=10*k;h+=`<circle cx="${mx}" cy="${my}" r="${s}" fill="var(--ochre)" stroke="var(--ink)" stroke-width="${1.5*k}"/><circle cx="${mx}" cy="${my}" r="${s*.35}" fill="var(--ink)"/>`}
+ const pin=(t,l,c)=>{const [x,y]=P(t.lat,t.lng);return`<rect x="${x-11*k}" y="${y-11*k}" width="${22*k}" height="${22*k}" fill="${c}" stroke="var(--paper)" stroke-width="${1.5*k}"/><text x="${x}" y="${y}" fill="${l==='A'?'var(--paper)':'#fff'}" font-size="${12*k}" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="Epilogue">${l}</text>`};
+ if(A)h+=pin(A,'A','var(--ink)');if(B)h+=pin(B,'B','var(--blue)');
+ // compass and scale
+ const cpx=x1-34*k,cpy=y0+70*k,r=20*k;
+ h+=`<g><circle cx="${cpx}" cy="${cpy}" r="${r}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><path d="M${cpx} ${cpy-r*1.25}L${cpx+r*.28} ${cpy}L${cpx} ${cpy+r*1.25}L${cpx-r*.28} ${cpy}Z" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><path d="M${cpx} ${cpy-r*1.25}L${cpx+r*.28} ${cpy}L${cpx-r*.28} ${cpy}Z" fill="var(--red)"/><text x="${cpx}" y="${cpy-r*1.4}" text-anchor="middle" font-size="${11*k}" font-weight="600" font-family="Epilogue" fill="var(--ink)">N</text></g>`;
+ const sl=[5,10,25,50,100].find(v=>v*U>W*.12)||100,sw=sl*U,sx=x1-sw-16*k,sy=y1-58*k;
+ h+=`<g><rect x="${sx}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--ink)"/><rect x="${sx+sw/2}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><text x="${sx}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)">0</text><text x="${sx+sw}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)" text-anchor="end">${sl} miles</text></g>`;
+ svg.innerHTML=h}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id)});
+document.getElementById('whole').addEventListener('click',e=>{WHOLE=!WHOLE;e.target.textContent=WHOLE?'Zoom to trip':'Whole region';drawMap()});
+const roMap=new ResizeObserver(()=>drawMap());roMap.observe(svg);
+
+/* ---------- halfway, by road ---------- */
+let showAll=false,ut,busy=0;
+const TIMES=new Map();
+function update(){clearTimeout(ut);ut=setTimeout(doUpdate,150)}
+const nearestTown=p=>TOWNS.reduce((b,t)=>{const d=hav(p,t);return d<b.d?{t,d}:b},{t:null,d:1e9});
+async function doUpdate(){
+ const my=++busy,lg=document.getElementById('legend'),res=document.getElementById('results');
+ document.getElementById('fNote').textContent=activeCount()?`Results use the register filters you set below (${activeCount()} active).`:'';
+ if(!A||!B){mid=null;near=[];WITHIN=[];RT=null;drawMap();lg.innerHTML='Type two addresses to find your meeting point.';res.innerHTML='';for(const id of['dA','dB'])document.getElementById(id).textContent='–';return}
+ lg.textContent='Finding the road…';res.style.opacity=.45;
+ const key=`${A.lat},${A.lng};${B.lat},${B.lng}`;
+ if(!RT||RT.key!==key){try{RT=await GEO.route(A,B);RT.key=key}catch(e){RT=null}}
+ if(my!==busy)return;
+ ROUTED=!!RT;
+ if(RT){const m=alongRoute(RT,T/100);mid={lat:m.lat,lng:m.lng};midIdx=m.idx;
+  document.getElementById('dA').textContent=fmtT(RT.duration*T/100);document.getElementById('dB').textContent=fmtT(RT.duration*(100-T)/100)}
+ else{mid=slerp(A,B,T/100);const tot=hav(A,B);document.getElementById('dA').textContent=mi(tot*T/100);document.getElementById('dB').textContent=mi(tot*(100-T)/100)}
+ document.getElementById('barA').style.width=T+'%';document.getElementById('barB').style.width=(100-T)+'%';
+ document.getElementById('tOut').textContent=T===50?'Halfway by drive time':T<50?`A drives ${100-T<60?'less':'less'}: ${T}% of the drive`:`B drives less: ${100-T}% of the drive`;
+ town=nearestTown(mid);const tn=town.t?`${esc(town.t.name)}, ${esc(town.t.s)}`:'open country';
+ // candidates: nearest inns as the crow flies, then real drive times for each
+ const all=INNS.filter(i=>pass(i,true)).map(i=>({i,d:hav(mid,i)})).sort((a,b)=>a.d-b.d);
+ let cand=all.filter(n=>n.d<=RAD*1.1+3).slice(0,90);if(cand.length<6)cand=all.slice(0,6);
+ WITHIN=[];drawMap();
+ let dur=null;if(ROUTED){lg.textContent='Timing the drives…';try{dur=await GEO.table([A,B,mid],cand.map(n=>n.i))}catch(e){dur=null}}
+ if(my!==busy)return;
+ near=cand.map((n,j)=>({...n,tA:dur?dur[0][j]:null,tB:dur?dur[1][j]:null,tM:dur?dur[2][j]:null}));
+ for(const n of near)if(n.tA!=null)TIMES.set(n.i.id,{a:n.tA,b:n.tB});
+ const timed=!!dur;
+ WITHIN=timed?near.filter(n=>n.tM!=null&&n.tM<=RAD*60).sort((a,b)=>a.tM-b.tM):near.filter(n=>n.d<=RAD*.75).sort((a,b)=>a.d-b.d);
+ document.getElementById('cart').innerHTML=`<b>Meeting point: ${tn}</b><span>${WITHIN.length} inn${WITHIN.length===1?'':'s'} within ${RAD} minutes</span>`;
+ lg.innerHTML=timed?`Numbered: nearest 20 by road · <span style="color:var(--red)">●</span> within ${RAD} min · ● other inns`:`Road service unavailable: showing straight lines and distances`;
+ res.style.opacity=1;drawMap();
+ const apart=RT?`You are ${fmtT(RT.duration)} apart by road (${mi(RT.distance/1609.34)})`:`You are ${mi(hav(A,B))} apart in a straight line`;
+ let h=`<div class="rhead"><h3>${WITHIN.length?`${WITHIN.length} inn${WITHIN.length===1?'':'s'} within ${RAD} minutes of ${tn}`:`No inns within ${RAD} minutes of ${tn}`}</h3><span class="small">${apart}</span></div>`;
+ if(!timed)h+=`<p class="small" style="color:var(--red)">The routing service did not answer, so these are straight-line distances. Try again in a minute.</p>`;
+ const right=n=>timed?`<div class="d">${fmtT(n.tM)}<small>from the meeting point</small><small>A ${fmtT(n.tA)} · B ${fmtT(n.tB)}</small></div>`:`<div class="d">${mi(n.d)}<small>A ${mi(hav(A,n.i))} · B ${mi(hav(B,n.i))}</small></div>`;
+ const item=(n,k,o)=>`<li${SEL===n.i.id?' class="sel"':''}><span class="n${o?' o':''}">${k}</span><div><button type="button" data-open="${esc(n.i.id)}">${esc(n.i.name)}</button><div class="meta">${esc(n.i.town)}, ${esc(n.i.state)} · ${esc(n.i.typology)} · ${yr(n.i)}${n.i.src==='listed'?' · listed':''}${n.i.status==='renovating'?' · <span style="color:var(--red)">under renovation</span>':''}</div>${timed?`<button type="button" class="roads" data-roads="${esc(n.i.id)}">${SEL===n.i.id?'Hide roads':'Show both roads'}</button>`:''}</div>${right(n)}</li>`;
+ if(WITHIN.length){let k=0,lo=0,shown=0;const cap=showAll?1e9:24;
+  for(const r of RADS.filter(r=>r<=RAD)){const gg=WITHIN.filter(n=>{const v=timed?n.tM/60:n.d/.75;return v>lo&&v<=r||(lo===0&&v===0)});
+   const take=gg.slice(0,Math.max(0,cap-shown));if(take.length)h+=`<div class="group"><h4><i></i>${lo?`${lo}–${r} minutes`:`Within ${r} minutes`} <span class="small">(${gg.length})</span></h4><ul class="res">${take.map(n=>item(n,++k)).join('')}</ul></div>`;shown+=take.length;k+=gg.length-take.length;lo=r}
+  if(WITHIN.length>cap)h+=`<div class="more"><button class="btn o" type="button" data-all>Show all ${WITHIN.length} inns</button></div>`}
+ else{const nx=near.slice().sort((a,b)=>(a.tM??a.d*90)-(b.tM??b.d*90)).slice(0,4);h+=nx.length?`<div class="group"><h4><i></i>Nearest inns beyond ${RAD} minutes</h4><ul class="res">${nx.map(n=>item(n,'·',1)).join('')}</ul></div>`:`<p class="small">No inns match your register filters. <button class="link" type="button" data-clear>Clear filters</button></p>`;
+  if(nx.length&&RAD<60)h+=`<p class="small">Try a longer drive time, or slide the meeting point towards one of you.</p>`}
+ h+=`<p class="small" style="margin-top:22px">Drive times from OpenStreetMap via OSRM, without live traffic. Inns listed from the directory are timed to their town centre.</p>`;
+ res.innerHTML=h}
+async function showRoads(id){
+ if(SEL===id){SEL=null;LEGS=null;drawMap();doUpdate();return}
+ const i=BYID.get(id);if(!i)return;SEL=id;
+ try{const [ra,rb]=await Promise.all([GEO.route(A,i),GEO.route(B,i)]);LEGS=[[ra.coords,'var(--ink)'],[rb.coords,'var(--blue)']]}catch(e){LEGS=null}
+ WHOLE=false;drawMap();doUpdate()}
+document.getElementById('results').addEventListener('click',e=>{const r=e.target.closest('[data-roads]');if(r)return showRoads(r.dataset.roads);const b=e.target.closest('[data-open]');if(b)openCard(b.dataset.open);if(e.target.closest('[data-clear]'))clearF();if(e.target.closest('[data-all]')){showAll=true;update()}});
+
+/* ---------- register ---------- */
+const out=document.getElementById('out'),picked=document.getElementById('picked');
+function cardHTML(i){const warn=i.status==='renovating'?'Under renovation':i.src==='curated'&&i.status==='check'?'Check status':'';
+ const tt=TIMES.get(i.id),dist=tt?`<p class="small">Drive from A ${fmtT(tt.a)} · from B ${fmtT(tt.b)}</p>`:A&&B?`<p class="small">As the crow flies: A ${mi(hav(A,i))} · B ${mi(hav(B,i))}</p>`:'';
+ return`<article class="card" tabindex="0" data-id="${esc(i.id)}" aria-label="${esc(i.name)}, ${esc(i.town)}, ${esc(ABBR[i.state])}, built ${yr(i)}. Press Enter to pin its story."><div class="inner">
+ <div class="face front"><div class="pic">${i.image?`<img src="${esc(i.image)}" alt="">`:plate(i)}</div>
+  <div class="body"><h3>${esc(i.name)}</h3><div class="where">${esc(i.town)}, ${esc(ABBR[i.state])}</div>
+  <div class="tags">${esc(i.typology)} · ${i.food.map(esc).join(', ')}${i.rooms?'':' · Dining only'}${warn?` · <span class="warn">${warn}</span>`:''}</div>
+  ${ageBar(i)}</div></div>
+ <div class="face back"><span class="pinned">Pinned</span><h3>${esc(i.name)}</h3><div class="where">${yr(i)} · ${esc(i.town)}, ${esc(i.state)}</div>
+  <p>${esc(i.overview)}</p>${i.facts.length?`<h4>Worth knowing</h4><ul>${i.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+  ${i.statusNote?`<p class="small" style="color:var(--red)">${esc(i.statusNote)}</p>`:''}${dist}
+  <div class="src">${i.src==='curated'?'Written for In Inns from inn histories and public sources.':'Source: iloveinns.com historic inns index.'} <span class="hintc">Click to pin or unpin.</span></div></div>
+ </div></article>`}
+function filtered(){const L=INNS.filter(i=>pass(i));const by={old:(a,b)=>a.year-b.year,new:(a,b)=>b.year-a.year,az:(a,b)=>a.name.localeCompare(b.name),st:(a,b)=>ORDER.indexOf(a.state)-ORDER.indexOf(b.state)||a.town.localeCompare(b.town)}[F.sort];return L.sort(by)}
+function renderIso(L){
+ const bySt=ORDER.map(s=>[s,L.filter(i=>i.state===s).length]);
+ const per=L.length>300?10:L.length>60?5:1;
+ const c=[[1600,1699],[1700,1799],[1800,1899],[1900,1926]].map(([a,b])=>[a,L.filter(i=>i.year>=a&&i.year<=b).length]);const tot=L.length||1;
+ const cc=['var(--blue)','var(--red)','var(--ochre)','var(--ink)'];
+ document.getElementById('iso').innerHTML=`<div><h4>By state · one house = ${per} inn${per>1?'s':''}</h4>${bySt.map(([s,n])=>`<div class="isorow"><span>${s}</span><span class="g" style="color:var(--ink)">${Array(Math.ceil(n/per)).fill(house).join('').replace(/currentColor/g,`var(--w${s})`).replace(/<path /g,'<path stroke="var(--ink)" stroke-width=".6" ')}</span><b>${n}</b></div>`).join('')}</div>
+ <div><h4>By century built</h4><div class="cent">${c.map(([a,n],j)=>n?`<div style="flex:${n};background:${cc[j]};color:${j===2?'#161616':'#fff'}">${n>tot*.06?n:''}</div>`:'').join('')}</div>
+ <div class="centl">${c.map(([a,n],j)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${cc[j]};margin-right:5px"></i>${a===1900?'1900–1926':a+'s'}: ${n}</span>`).join('')}</div>
+ <h4 style="margin-top:28px">Oldest and youngest</h4><p class="small" style="margin:0">${L.length?`${esc(L.reduce((a,b)=>a.year<=b.year?a:b).name)} (${L.reduce((a,b)=>a.year<=b.year?a:b).year}) to ${esc(L.reduce((a,b)=>a.year>=b.year?a:b).name)} (${L.reduce((a,b)=>a.year>=b.year?a:b).year})`:'–'}</p></div>`}
+function render(){const L=filtered();
+ document.getElementById('count').textContent=`Showing ${Math.min(L.length,VIEW==='cards'?SHOWN:L.length).toLocaleString('en-US')} of ${L.length.toLocaleString('en-US')} matching · ${INNS.length.toLocaleString('en-US')} in the register`;
+ renderIso(L);
+ if(!L.length){out.innerHTML=`<div class="empty">No inns match these filters.<br><button class="link" type="button" data-clear>Clear filters</button></div>`;return}
+ if(VIEW==='cards'){out.innerHTML=`<div class="grid">${L.slice(0,SHOWN).map(cardHTML).join('')}</div>${L.length>SHOWN?`<div class="pager"><button class="btn" type="button" data-more>Show ${Math.min(48,L.length-SHOWN)} more</button></div>`:''}`}
+ else{const k=IDXSORT.k,d=IDXSORT.d;const M=[...L].sort((a,b)=>(k==='year'?a.year-b.year:String(a[k]).localeCompare(String(b[k])))*d);
+  const th=(key,lab,cls='')=>`<th class="${cls}" aria-sort="${k===key?(d>0?'ascending':'descending'):'none'}"><button type="button" data-sort="${key}">${lab}${k===key?(d>0?' ↑':' ↓'):''}</button></th>`;
+  out.innerHTML=`<div class="scroll"><table class="idx"><thead><tr>${th('name','Inn')}${th('town','Town')}${th('state','State')}${th('year','Built','y')}${th('typology','Typology','hide')}</tr></thead><tbody>${M.map(i=>`<tr><td><button type="button" data-open="${esc(i.id)}">${esc(i.name)}</button>${i.src==='curated'?' <span class="small">★</span>':''}</td><td>${esc(i.town)}</td><td>${i.state}</td><td class="y">${yr(i)}</td><td class="hide">${esc(i.typology)}</td></tr>`).join('')}</tbody></table></div><p class="small">★ has a written story.</p>`}}
+function toggle(c){if(!c)return;const on=!c.classList.contains('lock');c.classList.toggle('lock',on);if(!on)c.classList.add('nohover');c.setAttribute('aria-pressed',on)}
+for(const box of[out,picked]){
+ box.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))return clearF();if(e.target.closest('[data-more]')){SHOWN+=48;return render()}
+  const s=e.target.closest('[data-sort]');if(s){IDXSORT={k:s.dataset.sort,d:IDXSORT.k===s.dataset.sort?-IDXSORT.d:1};return render()}
+  const o=e.target.closest('[data-open]');if(o)return openCard(o.dataset.open);
+  if(e.target.closest('[data-unpick]')){picked.innerHTML='';return}
+  toggle(e.target.closest('.card'))});
+ box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();toggle(e.target)}});
+ box.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.classList.remove('nohover')});}
+function openCard(id){const i=BYID.get(id);if(!i)return;
+ picked.innerHTML=`<div class="lab"><b>Selected from the map</b><button class="link" type="button" data-unpick>Close</button></div>${cardHTML(i)}`;
+ const c=picked.querySelector('.card');c.classList.add('lock','hl');
+ picked.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});c.focus({preventScroll:true})}
+
+function buildFilters(){
+ document.getElementById('typ').innerHTML+=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
+ document.getElementById('states').innerHTML=ORDER.map(s=>`<button type="button" class="chip" aria-pressed="false" data-st="${s}"><span class="sw" style="background:var(--w${s});box-shadow:0 0 0 2px var(--p${s})"></span>${ABBR[s]} <span class="small">${INNS.filter(i=>i.state===s).length}</span></button>`).join('');
+ const foods=[...new Set(INNS.flatMap(i=>i.food))].sort((a,b)=>(a==='Not recorded')-(b==='Not recorded')||a.localeCompare(b));
+ document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="chip" aria-pressed="false" data-fd="${esc(f)}">${esc(f)}</button>`).join('');
+ const ys=INNS.map(i=>i.year),mn=Math.min(...ys),mx=Math.max(...ys);
+ for(const id of['y0','y1']){const el=document.getElementById(id);el.min=mn;el.max=mx;el.placeholder=id==='y0'?mn:mx}
+ document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
+function refresh(){SHOWN=48;showAll=false;render();update()}
+function clearF(){F.q='';F.typ='';F.y0=F.y1=null;F.states.clear();F.foods.clear();F.told=false;
+ for(const id of['q','y0','y1'])document.getElementById(id).value='';document.getElementById('typ').value='';document.getElementById('told').checked=false;
+ document.querySelectorAll('#states .chip,#foods .chip').forEach(b=>b.setAttribute('aria-pressed','false'));refresh()}
+function bind(){
+ cA=combo('A','A');cB=combo('B','B');
+ document.getElementById('swap').addEventListener('click',()=>{[A,B]=[B,A];cA.fill(A);cB.fill(B);T=100-T;document.getElementById('t').value=T;store.set('A',A&&{name:A.name,s:A.s});store.set('B',B&&{name:B.name,s:B.s});update()});
+ const tr=document.getElementById('t');tr.addEventListener('input',()=>{T=+tr.value;store.set('t',T);update()});
+ document.getElementById('even').addEventListener('click',()=>{T=50;tr.value=50;store.set('t',T);update()});
+ document.getElementById('rad').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;RAD=+b.dataset.r;showAll=false;store.set('radm',RAD);document.querySelectorAll('#rad .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));update()});
+ let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();refresh()},250)});
+ document.getElementById('typ').addEventListener('change',e=>{F.typ=e.target.value;refresh()});
+ document.getElementById('sort').addEventListener('change',e=>{F.sort=e.target.value;SHOWN=48;render()});
+ document.getElementById('told').addEventListener('change',e=>{F.told=e.target.checked;refresh()});
+ for(const id of['y0','y1'])document.getElementById(id).addEventListener('change',e=>{F[id]=e.target.value===''?null:+e.target.value;refresh()});
+ document.getElementById('states').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=b.dataset.st,on=!F.states.has(s);on?F.states.add(s):F.states.delete(s);b.setAttribute('aria-pressed',on);SHOWN=48;render()});
+ document.getElementById('foods').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(!b)return;const s=b.dataset.fd,on=!F.foods.has(s);on?F.foods.add(s):F.foods.delete(s);b.setAttribute('aria-pressed',on);refresh()});
+ document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VIEW=b.dataset.v;document.querySelectorAll('.views .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+ document.getElementById('clear').addEventListener('click',clearF)}
+
+document.getElementById('tpause').addEventListener('click',e=>{const p=document.body.classList.toggle('paused');e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p)});
+document.getElementById('dateline').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+Promise.all([fetch('data/inns.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/towns.json').then(r=>{if(!r.ok)throw r;return r.json()})]).then(([inns,towns])=>{
+ INNS=inns;document.getElementById('tally').textContent=`${INNS.length.toLocaleString('en-US')} inns, 100 years or older`;for(const i of INNS){i._s=norm(i.name+' '+i.town+' '+(ABBR[i.state]||''));BYID.set(i.id,i)}
+ TOWNS=towns.map(t=>({name:t[0],n:norm(t[0]),s:t[1],lat:t[2],lng:t[3]}));
+ buildFilters();bind();
+ const find=o=>o&&TOWNS.find(t=>t.name===o.name&&t.s===o.s);
+ const ok=o=>o&&typeof o.lat==='number'&&typeof o.lng==='number'?o:null;const tw=o=>o?{name:o.name+', '+o.s,s:o.s,lat:o.lat,lng:o.lng}:null;
+ A=ok(store.get('A'))||tw(find({name:'Boston',s:'MA'}));B=ok(store.get('B'))||tw(find({name:'Albany',s:'NY'}));
+ const st=store.get('t');if(typeof st==='number'&&st>=10&&st<=90){T=st;document.getElementById('t').value=T}
+ cA.fill(A);cB.fill(B);render();update();
+ const cur=INNS.filter(i=>i.src==='curated').sort((a,b)=>a.year-b.year);
+ const t1=cur.map(i=>`<span>${esc(i.name)} · ${esc(i.town)} · ${yr(i)}<b>✦</b></span>`).join('');
+ document.querySelector('#t1 .tr').innerHTML=t1+t1;
+ const t2=ORDER.map(s=>`<span>${ABBR[s]} · ${INNS.filter(i=>i.state===s).length} inns<b>●</b></span>`).join('')+`<span>Oldest: ${esc(INNS.reduce((a,b)=>a.year<=b.year?a:b).name)}, ${INNS.reduce((a,b)=>a.year<=b.year?a:b).year}<b>●</b></span><span>${INNS.length.toLocaleString('en-US')} inns, 100 years or older<b>●</b></span>`;
+ document.querySelector('#t2 .tr').innerHTML=(t2+t2+t2+t2);
+ requestAnimationFrame(()=>{for(const [id,pxs] of [['t1',22],['t2',30]]){const tr=document.querySelector('#'+id+' .tr');tr.style.setProperty('--dur',Math.round(tr.scrollWidth/2/pxs)+'s')}});
+}).catch(()=>{out.innerHTML='<div class="empty">The register could not be loaded. Please reload the page.</div>';document.getElementById('legend').textContent='Map data could not be loaded.'});
+}
+</script>
+</body>
+</html>
