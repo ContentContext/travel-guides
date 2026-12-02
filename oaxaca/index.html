@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oaxaca — A Travel Guide for Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414; --paper:#FFFFFF; --cream:#F4EAD5; --rule:#141414;
+    --muted:#5b574f; --pink:#E4007C; --marigold:#F2A900; --turq:#13A89E;
+    --chile:#D7261E; --cobalt:#1F3FBF; --agave:#5E9B5A;
+    --serif:"Libre Baskerville", Georgia, "Times New Roman", serif;
+    --display:"Young Serif", Georgia, serif;
+    --sans:"Libre Baskerville", Georgia, serif;
+    --max:1240px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- Utility bar ---------- */
+  .util{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+  .util .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+  .util span{white-space:nowrap}
+  .util .hide-sm{display:inline}
+
+  /* ---------- Masthead ---------- */
+  .masthead{text-align:center;padding:28px 0 18px}
+  .masthead h1{font:400 clamp(64px,13vw,150px)/.9 var(--display);letter-spacing:-.01em;margin:0;text-transform:uppercase}
+  .masthead .tag{font:italic 14px/1.5 var(--serif);color:var(--muted);margin-top:12px}
+
+  /* ---------- Nav ---------- */
+  nav.main{position:sticky;top:0;z-index:20;background:var(--paper);border-top:1px solid var(--rule);border-bottom:3px double var(--rule)}
+  nav.main ul{list-style:none;margin:0 auto;padding:0 12px;display:flex;justify-content:center;gap:0;overflow-x:auto;scrollbar-width:none;max-width:var(--max)}
+  nav.main ul::-webkit-scrollbar{display:none}
+  nav.main li{flex:0 0 auto}
+  nav.main a{display:block;padding:15px 18px;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;position:relative}
+  nav.main a:hover,nav.main a.active{color:var(--pink)}
+  nav.main li+li a::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:1px solid #c9c3b6}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:36px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:end}
+  .hero-art{border:1px solid var(--ink);line-height:0;background:var(--ink)}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .kicker{font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+  .hero h2{font:400 clamp(34px,4.4vw,54px)/1.06 var(--display);margin:12px 0 16px;letter-spacing:-.01em}
+  .hero p.stand{font:400 17px/1.7 var(--serif);margin:0 0 18px}
+  .byline{font:600 11px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--ink);padding-top:12px}
+
+  /* ---------- Section heads ---------- */
+  .sec{padding:56px 0 8px}
+  .sec-head{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:". title toggle" "num stand toggle";gap:4px 22px;border-top:3px solid var(--ink);padding-top:14px;margin-bottom:26px}
+  .sec-num{grid-area:num;font:400 64px/.74 var(--display);align-self:start;margin-top:2px}
+  .sec-head h3{grid-area:title;font:400 clamp(28px,3.4vw,40px)/1.05 var(--display);margin:0;align-self:end}
+  .sec-head .standfirst{grid-area:stand;font:italic 15px/1.65 var(--serif);color:var(--muted);margin:6px 0 0;max-width:760px;align-self:start}
+  .sec-toggle{grid-area:toggle;align-self:start;margin-top:6px;display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--ink);color:var(--ink);cursor:pointer;padding:9px 12px;font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .sec-toggle:hover{background:var(--ink);color:var(--paper)}
+  .sec-toggle .ico{display:inline-block;width:12px;height:12px;position:relative}
+  .sec-toggle .ico::before,.sec-toggle .ico::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;background:currentColor;transition:transform .25s}
+  .sec-toggle .ico::after{transform:rotate(90deg)}
+  .sec:not(.collapsed) .sec-toggle .ico::after{transform:rotate(0)}
+  .sec-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease}
+  .sec-body>div{overflow:hidden;min-height:0}
+  .sec.collapsed .sec-body{grid-template-rows:0fr}
+  .sec.collapsed .sec-head{margin-bottom:0}
+  .chapter-tools{display:flex;justify-content:flex-end;gap:10px;margin:22px 0 0}
+
+  /* ---------- Back to top ---------- */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:30;width:54px;height:54px;border-radius:50%;border:none;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:4px 4px 0 var(--pink);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+  .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab:hover{box-shadow:4px 4px 0 var(--marigold)}
+  .fab svg{width:22px;height:22px}
+
+  /* ---------- Overview (category) cards ---------- */
+  .overview{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+  .ocard{text-decoration:none;display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:12px;transition:transform .2s}
+  .ocard:hover{transform:translateY(-3px)}
+  .ocard .art{border:1px solid var(--ink);line-height:0}
+  .ocard .art svg{width:100%;height:auto;display:block}
+  .ocard .meta{font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:12px 0 6px;color:var(--muted)}
+  .ocard h4{font:400 22px/1.15 var(--display);margin:0 0 6px}
+  .ocard p{font:14px/1.55 var(--serif);margin:0;color:#2b2925}
+  .ocard .go{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+  .ocard:hover .go{color:var(--pink)}
+
+  /* ---------- Place cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px 24px}
+  .card{display:flex;flex-direction:column;background:transparent}
+  .card .art{border:1px solid var(--ink);line-height:0;position:relative;overflow:hidden}
+  .card .art svg{width:100%;height:auto;display:block;transition:transform .5s ease}
+  .card:hover .art svg{transform:scale(1.035)}
+  .card .num{position:absolute;top:10px;left:10px;background:var(--paper);border:1px solid var(--ink);font:700 11px/1 var(--sans);letter-spacing:.08em;padding:6px 7px}
+  .card .trip{position:absolute;top:10px;right:10px;background:var(--ink);color:var(--paper);font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px}
+  .card .where{font:700 10px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card h5{font:400 23px/1.15 var(--display);margin:0 0 8px}
+  .card p.desc{font:14.5px/1.65 var(--serif);margin:0 0 14px;color:#24221e}
+  .card .info{margin-top:auto;border-top:1px solid var(--ink);padding-top:10px;font:12.5px/1.55 var(--sans)}
+  .card .row{display:grid;grid-template-columns:62px 1fr;gap:8px;margin-bottom:6px}
+  .card .lbl{font:700 10px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card .check{display:inline-block;margin-top:3px;font:600 10.5px/1.3 var(--sans);color:var(--chile)}
+  .card .tip{font:italic 12.5px/1.5 var(--serif);color:var(--muted)}
+  .card a.map{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);padding:10px 12px;transition:background .15s,color .15s}
+  .card a.map:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- Callout ---------- */
+  .callout{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;background:var(--ink);color:var(--paper);padding:22px 26px;margin:0 0 30px}
+  .callout svg{width:120px;height:auto;display:block}
+  .callout h6{font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--marigold);margin:0 0 8px}
+  .callout p{margin:0;font:15px/1.65 var(--serif)}
+
+  /* ---------- Need to know ---------- */
+  .ntk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+  .ntk div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 18px 20px}
+  .ntk b{display:block;font:700 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .ntk span{font:14px/1.6 var(--serif)}
+
+  footer{margin-top:70px;border-top:3px double var(--ink);padding:26px 0 50px;font:12px/1.6 var(--sans);color:var(--muted)}
+  footer .fm{font:400 44px/1 var(--display);color:var(--ink);text-transform:uppercase;letter-spacing:-.01em}
+  footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+  .totop{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1060px){ .overview{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    nav.main ul{justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .util .hide-sm{display:none}
+    .overview{grid-template-columns:repeat(2,1fr);gap:16px}
+    .ocard p{display:none}
+    .sec-num{font-size:46px}
+    .sec-head{grid-template-columns:auto 1fr auto;grid-template-areas:"title title toggle" "num stand stand";gap:6px 16px}
+    .sec-toggle{justify-self:end;align-self:center;margin-top:0;padding:8px 10px}
+    .fab{right:14px;bottom:14px;width:48px;height:48px}
+    .callout{grid-template-columns:1fr}
+    .callout svg{width:90px}
+    nav.main a{padding:14px 13px}
+  }
+  @media (max-width:380px){ .overview{grid-template-columns:1fr} }
+  @media print{ nav.main{position:static} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <span>Travel Guides · México</span>
+    <span class="hide-sm">Oaxaca de Juárez &amp; the Central Valleys</span>
+    <span>Edition · Nov 2026</span>
+  </div>
+</div>
+
+<header class="masthead" id="top">
+  <div class="wrap">
+    <h1>Oaxaca</h1>
+    <div class="tag">A pocket guide for friends: smoke, clay, ink and mezcal</div>
+  </div>
+</header>
+
+<nav class="main" aria-label="Guide sections">
+  <ul id="navlist"></ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-art" id="heroArt"></div>
+      <div>
+        <div class="kicker">The Oaxaca Guide</div>
+        <h2>Smoke, clay &amp; ink in the valley city</h2>
+        <p class="stand">Oaxaca rewards slow feet. Mornings go to the markets, afternoons to the print studios off Alcalá, and evenings to long patio dinners. Keep one day for the valley villages, where the clay changes colour from town to town. Every place below is one we'd send a friend to.</p>
+        <div class="byline">Compiled by Michael &amp; Micaela · 28 places · 5 chapters</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">00</div>
+        <h3>In this guide</h3>
+        <p class="standfirst">Five chapters. Tap a card to jump in, or scroll the whole thing like a magazine.</p>
+      </div>
+      <div class="overview" id="overviewGrid"></div>
+      <div class="chapter-tools"><button class="sec-toggle" id="openAll" type="button">Open all chapters</button><button class="sec-toggle" id="closeAll" type="button">Close all chapters</button></div>
+    </div>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="sec" id="need-to-know">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <h3>Need to know</h3>
+        <p class="standfirst">A few house rules before you go.</p>
+      </div>
+      <div class="ntk">
+        <div><b>Check hours</b><span>Small studios and family workshops keep loose hours. Every card has a map link, so check it the morning you go. Cards marked “confirm” mean we couldn't verify the times.</span></div>
+        <div><b>Mondays &amp; Tuesdays</b><span>Levadura de Olla closes Sunday and Monday, and MACO closes on Tuesday. Plan the big dinners mid-week.</span></div>
+        <div><b>Cash</b><span>Bring pesos in small notes for the markets, villages and colectivo rides. Cards are fine at the restaurants.</span></div>
+        <div><b>Sundays</b><span>Go to Tlacolula. Red-clay potters from San Marcos Tlapazola often sell there, and Teotitlán del Valle is on the way back.</span></div>
+        <div><b>Mezcal</b><span>Sip it slowly in small kisses, never as a shot. Ask the mezcalero which agave and which village it comes from.</span></div>
+        <div><b>Book ahead</b><span>La Cocina de Humo, Levadura de Olla and the private tastings at Quiote all fill up, so reserve before you fly.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <div class="fm">Oaxaca</div>
+      <div>Compiled by Michael &amp; Micaela · A friends-only travel guide · Hours last checked November 2026 · Illustrations drawn for this guide</div>
+    </div>
+    <a class="totop" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PALETTE
+   ===================================================================== */
+const C = {ink:"#141414", paper:"#F4EAD5", pink:"#E4007C", marigold:"#F2A900", turq:"#13A89E",
+           chile:"#D7261E", cobalt:"#1F3FBF", agave:"#5E9B5A", orange:"#EE6A2B", rosa:"#F5A3C0", cream:"#F4EAD5"};
+
+/* =====================================================================
+   MOTIFS — each returns {fill, ink, carve}
+   fill  = solid ink shapes (also printed offset in accent colour, screen-print style)
+   ink   = ink strokes
+   carve = cream "gouge" lines cut into the black, woodcut style
+   ===================================================================== */
+const M = {
+  olla:()=>({
+    fill:`<path d="M130 122 Q118 212 200 222 Q282 212 270 122 Q262 100 240 98 L160 98 Q138 100 130 122Z"/><rect x="163" y="82" width="74" height="20" rx="4"/><path d="M128 130 q-28 6 -18 32 l11 -4 q-5 -15 11 -17z"/><path d="M272 130 q28 6 18 32 l-11 -4 q5 -15 -11 -17z"/>`,
+    ink:`<path d="M178 70 q-11 -12 0 -24 q11 -12 0 -24 M200 68 q-11 -12 0 -24 q11 -12 0 -24 M222 70 q-11 -12 0 -24 q11 -12 0 -24"/>`,
+    carve:`<path d="M140 140 H260 M137 176 H263 M150 202 H250"/><path d="M146 158 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8"/><circle cx="160" cy="190" r="3"/><circle cx="200" cy="190" r="3"/><circle cx="240" cy="190" r="3"/>`
+  }),
+  comal:()=>({
+    fill:`<ellipse cx="200" cy="168" rx="112" ry="22"/><rect x="108" y="184" width="32" height="38" rx="7"/><rect x="260" y="184" width="32" height="38" rx="7"/><rect x="184" y="196" width="32" height="26" rx="7"/><path d="M150 222 q6 -32 22 -38 q-4 18 9 22 q4 -16 14 -22 q2 26 -12 38z"/><path d="M220 222 q6 -32 22 -38 q-4 18 9 22 q4 -16 14 -22 q2 26 -12 38z"/>`,
+    ink:`<path d="M160 136 q-30 -20 -10 -45 q20 -25 -5 -50 M200 134 q25 -25 5 -50 q-20 -25 10 -45 M240 136 q30 -20 10 -45 q-20 -25 5 -50"/>`,
+    carve:`<ellipse cx="200" cy="163" rx="54" ry="9"/><path d="M118 170 h20 M262 170 h20 M118 200 h18 M264 200 h18"/>`
+  }),
+  corn:()=>{
+    let k="";
+    for(let y=72;y<=172;y+=15){const w=44*Math.sin(Math.PI*(y-38)/185);for(let i=-2;i<=2;i++){const x=200+i*13+((y/15)%2?6:0);if(Math.abs(x-200)<w-10)k+=`<circle cx="${x}" cy="${y}" r="4.5"/>`;}}
+    return {
+      fill:`<path d="M200 38 C242 58 246 170 200 222 C154 170 158 58 200 38Z"/><path d="M200 226 C148 212 112 150 118 88 C150 128 176 172 200 226Z"/><path d="M200 226 C252 212 288 150 282 88 C250 128 224 172 200 226Z"/>`,
+      ink:`<path d="M200 226 v14 M188 236 q12 8 24 0"/>`,
+      carve:k+`<path d="M196 220 C168 196 140 156 128 106 M204 220 C232 196 260 156 272 106"/>`
+    };
+  },
+  fish:()=>{
+    let s="";[118,136,154].forEach((y,r)=>{for(let x=170+(r%2)*9;x<=250;x+=18)s+=`<path d="M${x} ${y-8} q9 8 0 16"/>`;});
+    return {
+      fill:`<path d="M88 140 C128 80 232 80 282 136 C232 192 128 198 88 140Z"/><path d="M276 136 L338 88 L324 136 L338 184Z"/><path d="M168 100 q22 -34 60 -12z"/><path d="M178 182 q22 30 48 8z"/>`,
+      ink:`<circle cx="66" cy="100" r="7"/><circle cx="50" cy="72" r="5"/><circle cx="62" cy="48" r="3"/>`,
+      carve:s+`<circle cx="122" cy="128" r="8"/><path d="M150 106 q-15 34 0 66"/><path d="M98 146 q12 6 24 2"/>`
+    };
+  },
+  cup:()=>({
+    fill:`<path d="M126 118 H262 L252 198 Q246 220 224 220 H164 Q142 220 136 198Z"/><path d="M260 134 q42 0 36 32 q-6 30 -44 26 l3 -13 q28 3 29 -14 q2 -19 -27 -18z"/><ellipse cx="194" cy="228" rx="100" ry="10"/><path d="M302 44 a30 30 0 1 0 24 48 a24 24 0 1 1 -24 -48z"/>`,
+    ink:`<path d="M168 104 q-10 -12 0 -24 q10 -12 0 -24 M194 102 q-10 -12 0 -24 q10 -12 0 -24 M220 104 q-10 -12 0 -24 q10 -12 0 -24"/><path d="M76 70 l6 0 M79 67 v6 M100 40 h6 M103 37 v6" stroke-width="4"/>`,
+    carve:`<path d="M144 140 h106 M150 196 h90"/><circle cx="194" cy="168" r="6"/><path d="M194 154 v-6 M194 182 v6 M180 168 h-6 M208 168 h6 M184 158 l-4 -4 M204 158 l4 -4 M184 178 l-4 4 M204 178 l4 4"/>`
+  }),
+  quiote:()=>{
+    const ang=[-78,-58,-38,-18,18,38,58,78], len=[78,100,118,128,128,118,100,78];
+    let f="",cv="";
+    ang.forEach((a,i)=>{const r=a*Math.PI/180,L=len[i];const tx=200+L*Math.sin(r)*1.25,ty=216-L*Math.cos(r);
+      f+=`<path d="M${200-13} 216 L${tx.toFixed(1)} ${ty.toFixed(1)} L${200+13} 216Z"/>`;
+      cv+=`<path d="M200 212 L${(200+(tx-200)*.62).toFixed(1)} ${(216-(216-ty)*.62).toFixed(1)}"/>`;});
+    f+=`<rect x="195" y="38" width="10" height="178"/>`;
+    [[48,-1],[66,1],[84,-1],[102,1]].forEach(([y,d])=>{f+=`<circle cx="${200+d*34}" cy="${y-6}" r="10"/><circle cx="${200+d*24}" cy="${y-14}" r="7"/>`;});
+    return {fill:f, ink:`<path d="M200 48 h-30 M200 66 h30 M200 84 h-30 M200 102 h30"/>`, carve:cv};
+  },
+  bowls:()=>({
+    fill:`<path d="M106 190 h188 q-10 36 -94 36 q-84 0 -94 -36z"/><path d="M128 150 h144 q-8 33 -72 33 q-64 0 -72 -33z"/><path d="M150 111 h100 q-6 29 -50 29 q-44 0 -50 -29z"/><path d="M180 72 h40 l-5 30 h-30z"/><text x="292" y="66" font-family="Georgia,serif" font-weight="700" font-size="30">1050°</text>`,
+    ink:``,
+    carve:`<path d="M120 200 h160 M140 160 h120 M160 120 h80"/><path d="M150 212 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6"/><circle cx="185" cy="170" r="3"/><circle cx="200" cy="170" r="3"/><circle cx="215" cy="170" r="3"/>`
+  }),
+  cantaro:()=>{
+    let h="";for(let x=164;x<=236;x+=18)h+=`<circle cx="${x}" cy="168" r="5"/>`;for(let x=173;x<=227;x+=18)h+=`<circle cx="${x}" cy="186" r="4"/>`;
+    return {
+      fill:`<path d="M184 62 h32 v26 q58 14 62 72 q2 58 -78 70 q-80 -12 -78 -70 q4 -58 62 -72z"/><rect x="176" y="52" width="48" height="13" rx="4"/>`,
+      ink:`<path d="M300 70 v24 M288 82 h24 M98 120 v16 M90 128 h16" stroke-width="5"/>`,
+      carve:`<path d="M152 120 q-16 28 -6 62" stroke-width="7"/><path d="M146 150 h108"/>`+h
+    };
+  },
+  quail:()=>({
+    fill:`<path d="M116 172 h168 q-6 52 -84 52 q-78 0 -84 -52z"/><ellipse cx="196" cy="132" rx="58" ry="38"/><circle cx="246" cy="98" r="23"/><path d="M266 94 l16 6 l-16 6z"/><path d="M142 122 l-34 -18 l10 28z"/><circle cx="262" cy="56" r="8"/>`,
+    ink:`<path d="M240 78 q4 -24 20 -20"/><path d="M180 170 v-8 M212 170 v-8"/>`,
+    carve:`<circle cx="250" cy="96" r="4"/><path d="M160 130 q14 -10 28 0 q14 -10 28 0 M168 146 q12 -9 24 0 q12 -9 24 0"/><path d="M134 194 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8"/>`
+  }),
+  brayer:()=>({
+    fill:`<rect x="104" y="138" width="176" height="52" rx="26"/><path d="M280 158 h22 l42 -72 h18 l-46 82 h-36z"/><rect x="336" y="50" width="22" height="52" rx="10" transform="rotate(30 347 76)"/><rect x="66" y="206" width="268" height="14"/>`,
+    ink:`<path d="M74 196 h80 M190 198 h120"/>`,
+    carve:`<path d="M124 152 h136 M124 176 h136"/><path d="M80 213 h250" stroke-dasharray="10 8"/>`
+  }),
+  fist:()=>{
+    let r="";for(let i=0;i<14;i++){const a=Math.PI+i*(Math.PI/13);r+=`<path d="M${(200+92*Math.cos(a)).toFixed(1)} ${(130+92*Math.sin(a)).toFixed(1)} L${(200+122*Math.cos(a)).toFixed(1)} ${(130+122*Math.sin(a)).toFixed(1)}"/>`;}
+    return {
+      fill:`<path d="M146 92 q0 -22 22 -22 h66 q22 0 22 22 v58 q0 26 -26 36 v42 h-58 v-42 q-26 -10 -26 -36z"/>`,
+      ink:r,
+      carve:`<path d="M171 72 v34 M196 70 v36 M221 72 v34 M150 112 h74 q16 0 16 16 q0 12 -16 14 h-30"/><path d="M178 214 h42"/>`
+    };
+  },
+  gouge:()=>({
+    fill:`<rect x="92" y="112" width="206" height="110" rx="4"/><path d="M248 44 l18 10 l-56 96 l-8 -4z"/><path d="M260 22 q22 -8 32 13 l-21 38 l-30 -17z"/>`,
+    ink:`<path d="M110 102 l8 -10 M300 120 l10 -6"/>`,
+    carve:(()=>{let s=`<circle cx="180" cy="168" r="22"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${(180+30*Math.cos(a)).toFixed(1)} ${(168+30*Math.sin(a)).toFixed(1)} L${(180+42*Math.cos(a)).toFixed(1)} ${(168+42*Math.sin(a)).toFixed(1)}"/>`;}return s+`<path d="M240 140 q16 10 0 22 q-16 12 0 24 M262 140 q16 10 0 22 q-16 12 0 24"/><circle cx="173" cy="162" r="2.5"/><circle cx="187" cy="162" r="2.5"/><path d="M172 175 q8 6 16 0"/>`;})()
+  }),
+  cicada:()=>({
+    fill:`<path d="M190 100 C118 88 78 152 110 204 C142 212 176 170 196 120Z"/><path d="M210 100 C282 88 322 152 290 204 C258 212 224 170 204 120Z"/><ellipse cx="200" cy="142" rx="26" ry="62"/><ellipse cx="200" cy="82" rx="34" ry="17"/>`,
+    ink:`<path d="M182 70 q-14 -24 -34 -26 M218 70 q14 -24 34 -26"/>`,
+    carve:`<path d="M186 114 C150 130 126 160 116 196 M182 128 C162 152 150 180 146 202 M214 114 C250 130 274 160 284 196 M218 128 C238 152 250 180 254 202"/><path d="M180 142 h40 M180 158 h40 M182 174 h36 M186 190 h28"/><circle cx="178" cy="82" r="5"/><circle cx="222" cy="82" r="5"/>`
+  }),
+  burro:()=>({
+    fill:`<path d="M108 122 q0 -22 26 -24 h106 q20 0 25 20 v46 q0 12 -12 12 h-132 q-13 0 -13 -12z"/><rect x="118" y="168" width="16" height="54"/><rect x="148" y="168" width="16" height="54"/><rect x="214" y="168" width="16" height="54"/><rect x="242" y="168" width="16" height="54"/><path d="M244 112 l36 -46 q10 -10 22 -2 l28 40 q6 12 -6 16 l-20 4 q-10 0 -14 -8 l-12 -16 l-20 30z"/><path d="M282 64 l-8 -44 l18 32z"/><path d="M297 62 l9 -44 l4 38z"/>`,
+    ink:`<path d="M110 124 q-22 22 -12 54"/><path d="M96 176 l-6 10 M100 178 l2 12" stroke-width="5"/>`,
+    carve:`<circle cx="298" cy="84" r="4"/><rect x="160" y="104" width="62" height="42"/><path d="M164 132 l8 -10 l8 10 l8 -10 l8 10 l8 -10 l8 10 l8 -10"/><path d="M318 102 l-6 4"/>`
+  }),
+  skull:()=>({
+    fill:`<path d="M200 56 c-56 0 -82 40 -77 86 c3 26 20 36 26 46 v28 h102 v-28 c6 -10 23 -20 26 -46 c5 -46 -21 -86 -77 -86z"/>`,
+    ink:`<path d="M96 90 q-20 -10 -10 -30 q14 4 10 30z M304 90 q20 -10 10 -30 q-14 4 -10 30z"/><path d="M300 210 l40 -90" stroke-width="6"/>`,
+    carve:`<circle cx="170" cy="138" r="18"/><circle cx="230" cy="138" r="18"/><circle cx="170" cy="138" r="5"/><circle cx="230" cy="138" r="5"/><path d="M200 160 l-9 17 h18z"/><path d="M166 196 v16 M181 196 v18 M196 196 v18 M211 196 v18 M226 196 v16 M160 196 h80"/><path d="M182 86 q18 -14 36 0 q-18 10 -36 0z M200 72 v-6"/>`
+  }),
+  tree:()=>({
+    fill:`<path d="M190 226 v-70 l-30 -30 l8 -7 l27 25 v-32 h10 v42 l25 -22 l7 7 l-32 32 v55z"/><circle cx="200" cy="92" r="56"/><circle cx="142" cy="122" r="38"/><circle cx="258" cy="122" r="38"/>`,
+    ink:`<path d="M70 226 q20 -18 40 0 M290 226 q20 -18 40 0"/>`,
+    carve:`<path d="M170 80 q10 -14 20 0 M200 64 q10 -14 20 0 M210 104 q10 -14 20 0 M172 112 q10 -14 20 0 M128 118 q9 -12 18 0 M250 116 q9 -12 18 0 M262 136 q9 -12 18 0 M136 140 q9 -12 18 0"/><path d="M196 200 v20 M204 186 v14"/>`
+  }),
+  press:()=>{
+    let f=`<rect x="68" y="192" width="264" height="22"/><rect x="88" y="214" width="18" height="18"/><rect x="294" y="214" width="18" height="18"/><rect x="128" y="160" width="144" height="32" rx="16"/><circle cx="200" cy="100" r="16"/>`, k="";
+    for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;const x2=200+70*Math.cos(a),y2=100+70*Math.sin(a);k+=`<path d="M200 100 L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;f+=`<circle cx="${(200+76*Math.cos(a)).toFixed(1)}" cy="${(100+76*Math.sin(a)).toFixed(1)}" r="8"/>`;}
+    return {fill:f, ink:`<circle cx="200" cy="100" r="50" stroke-width="11"/>`+k, carve:`<path d="M146 176 h108"/><text x="200" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#F4EAD5" stroke="none" letter-spacing="2">1909</text>`};
+  },
+  heart:()=>{
+    let r="";for(let i=0;i<16;i++){const a=i*Math.PI/8;r+=`<path d="M${(200+108*Math.cos(a)).toFixed(1)} ${(140+100*Math.sin(a)).toFixed(1)} L${(200+130*Math.cos(a)).toFixed(1)} ${(140+118*Math.sin(a)).toFixed(1)}"/>`;}
+    return {
+      fill:`<path d="M200 226 C118 170 94 130 120 100 C140 78 180 85 200 110 C220 85 260 78 280 100 C306 130 282 170 200 226Z"/><path d="M180 94 q-6 -30 20 -56 q-5 25 15 30 q5 -15 0 -26 q26 22 10 52z"/>`,
+      ink:r,
+      carve:`<path d="M200 206 C140 164 122 134 138 114 C152 98 178 104 200 126 C222 104 248 98 262 114 C278 134 260 164 200 206Z"/><path d="M200 140 v40 M184 156 h32"/>`
+    };
+  },
+  grasshopper:()=>({
+    fill:`<path d="M106 150 C126 120 228 114 274 130 C286 140 280 156 264 160 C220 170 138 176 106 150Z"/><ellipse cx="284" cy="136" rx="25" ry="21"/><path d="M148 146 L230 80 L243 92 L170 162Z"/><path d="M230 82 L150 204 L139 197 L222 78Z"/>`,
+    ink:`<path d="M292 120 q22 -40 62 -54 M282 117 q5 -46 32 -72"/><path d="M262 160 l-8 40 l12 8 M240 162 l4 42 l-12 6"/>`,
+    carve:`<circle cx="292" cy="130" r="5"/><path d="M130 136 q4 14 0 28 M150 130 q4 16 0 34 M170 127 q4 18 0 38 M190 125 q4 18 0 40 M210 125 q4 18 0 40 M230 126 q4 16 0 36"/><path d="M168 140 l60 -48"/>`
+  }),
+  arch:()=>{
+    let v="";for(let i=0;i<=8;i++){const a=Math.PI+i*Math.PI/8;v+=`<path d="M${(200+46*Math.cos(a)).toFixed(1)} ${(150+46*Math.sin(a)).toFixed(1)} L${(200+66*Math.cos(a)).toFixed(1)} ${(150+66*Math.sin(a)).toFixed(1)}"/>`;}
+    let rays="";for(let i=0;i<12;i++){const a=i*Math.PI/6;rays+=`<path d="M${(200+24*Math.cos(a)).toFixed(1)} ${(46+24*Math.sin(a)).toFixed(1)} L${(200+36*Math.cos(a)).toFixed(1)} ${(46+36*Math.sin(a)).toFixed(1)}"/>`;}
+    return {
+      fill:`<path d="M90 226 V96 H310 V226 H246 V150 a46 46 0 0 0 -92 0 V226Z"/><rect x="80" y="84" width="240" height="14"/><circle cx="200" cy="46" r="17"/>`,
+      ink:rays,
+      carve:v+`<path d="M104 120 h36 M104 150 h36 M104 180 h36 M104 210 h36 M260 120 h36 M260 150 h36 M260 180 h36 M260 210 h36"/>`
+    };
+  },
+  mill:()=>({
+    fill:`<path d="M84 226 V142 L146 104 L208 142 V226Z"/><rect x="204" y="152" width="132" height="74"/><rect x="302" y="78" width="18" height="76"/>`,
+    ink:`<path d="M30 150 Q90 70 160 120 M210 130 Q270 50 380 120"/><path d="M311 70 q-12 -14 0 -26 q12 -12 0 -24" stroke-width="6"/><path d="M40 240 q15 -8 30 0 t30 0 t30 0" stroke-width="5"/>`,
+    carve:`<path d="M112 226 v-36 a14 14 0 0 1 28 0 v36 M152 226 v-36 a14 14 0 0 1 28 0 v36"/><path d="M122 160 h48"/><path d="M220 176 v-10 a8 8 0 0 1 16 0 v10z M252 176 v-10 a8 8 0 0 1 16 0 v10z M284 176 v-10 a8 8 0 0 1 16 0 v10z M316 176 v-10 a8 8 0 0 1 16 0 v10z"/><path d="M212 200 h118"/>`
+  }),
+  urn:()=>{
+    let fe="";for(let i=0;i<9;i++){const a=Math.PI+(i+0.5)*Math.PI/9;fe+=`<path d="M${(200+28*Math.cos(a)).toFixed(1)} ${(104+28*Math.sin(a)).toFixed(1)} L${(200+72*Math.cos(a)).toFixed(1)} ${(104+72*Math.sin(a)).toFixed(1)}"/>`;}
+    return {
+      fill:`<path d="M116 106 Q200 14 284 106Z"/><rect x="160" y="100" width="80" height="62" rx="6"/><circle cx="148" cy="130" r="15"/><circle cx="252" cy="130" r="15"/><path d="M138 162 h124 l16 64 h-156z"/>`,
+      ink:`<path d="M106 226 h188"/>`,
+      carve:fe+`<path d="M174 122 h18 M208 122 h18 M188 146 h24"/><circle cx="148" cy="130" r="6"/><circle cx="252" cy="130" r="6"/><circle cx="200" cy="190" r="14"/><path d="M158 212 h84"/>`
+    };
+  },
+  basket:()=>({
+    fill:`<path d="M108 150 h184 l-26 76 h-132z"/><path d="M128 152 q10 -62 62 -72 q-30 26 -36 72z"/><path d="M178 152 q6 -66 52 -84 q-20 34 -24 84z"/><path d="M232 152 q24 -54 72 -52 q-38 18 -48 52z"/><circle cx="150" cy="70" r="7"/><circle cx="234" cy="62" r="6"/>`,
+    ink:`<path d="M190 80 q4 -14 14 -16 M230 68 q6 -12 16 -10 M304 100 q8 -8 18 -2"/>`,
+    carve:`<path d="M120 170 h160 M126 190 h148 M132 210 h136"/><path d="M146 156 l-8 66 M176 156 l-4 66 M206 156 v66 M236 156 l4 66 M262 156 l8 66"/>`
+  }),
+  pochote:()=>{
+    let th="";[[178,206,-1],[222,192,1],[180,172,-1],[220,156,1],[184,140,-1]].forEach(([x,y,d])=>{th+=`<path d="M${x} ${y} l${d*18} -6 l${-d*4} 14z"/>`;});
+    return {
+      fill:`<path d="M174 228 q-26 -40 -4 -80 q8 -20 14 -42 h32 q6 22 14 42 q22 40 -4 80z"/><ellipse cx="200" cy="92" rx="112" ry="30"/><ellipse cx="136" cy="106" rx="62" ry="24"/><ellipse cx="264" cy="106" rx="62" ry="24"/><ellipse cx="200" cy="70" rx="60" ry="22"/>`+th,
+      ink:``,
+      carve:`<path d="M110 100 q20 -12 40 0 M170 82 q20 -12 40 0 M240 100 q20 -12 40 0 M180 62 q20 -10 40 0 M140 116 q16 -8 32 0 M232 116 q16 -8 32 0"/><path d="M200 132 v86 M186 170 q14 10 28 0"/>`
+    };
+  },
+  cacao:()=>({
+    fill:`<path d="M126 84 C170 60 208 98 204 154 C200 206 162 226 138 210 C108 190 94 120 126 84Z"/><path d="M226 128 h82 l-9 82 q-32 16 -64 0z"/><path d="M306 146 q26 2 22 24 q-4 20 -28 18 l2 -10 q16 2 17 -9 q1 -13 -15 -13z"/>`,
+    ink:`<path d="M256 120 l14 -84" stroke-width="6"/><circle cx="273" cy="30" r="8"/><circle cx="240" cy="122" r="5"/><circle cx="256" cy="118" r="6"/><circle cx="276" cy="120" r="5"/><circle cx="292" cy="122" r="4"/>`,
+    carve:`<path d="M144 92 C130 130 132 180 146 206 M164 84 C158 126 160 180 168 214 M186 96 C188 130 186 180 180 210"/><path d="M234 156 h68 M238 176 h62"/><path d="M244 166 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6"/>`
+  }),
+  grill:()=>({
+    fill:`<rect x="86" y="164" width="228" height="16" rx="4"/><rect x="100" y="180" width="12" height="44"/><rect x="288" y="180" width="12" height="44"/><path d="M104 152 q22 -16 44 0 t44 0 t44 0 t44 0 v-16 q-22 -16 -44 0 t-44 0 t-44 0 t-44 0z"/><path d="M110 128 q18 -12 36 0 t36 0 t36 0 t36 0 v-12 q-18 -12 -36 0 t-36 0 t-36 0 t-36 0z"/>`,
+    ink:`<path d="M140 104 q-26 -20 -6 -44 q20 -24 -6 -46 M200 100 q24 -22 4 -46 q-20 -22 8 -44 M260 104 q26 -20 6 -44 q-20 -24 6 -46"/>`,
+    carve:`<path d="M100 172 h200" stroke-dasharray="14 8"/><path d="M120 146 q12 -8 24 0 M186 146 q12 -8 24 0 M252 146 q12 -8 24 0"/>`
+  }),
+  turkey:()=>{
+    let f="";for(let i=0;i<=10;i++){const a=Math.PI+i*Math.PI/10;f+=`<path d="M180 176 L${(180+100*Math.cos(a)).toFixed(1)} ${(176+100*Math.sin(a)).toFixed(1)}"/>`;}
+    let e="";for(let i=1;i<10;i++){const a=Math.PI+i*Math.PI/10;e+=`<circle cx="${(180+84*Math.cos(a)).toFixed(1)}" cy="${(176+84*Math.sin(a)).toFixed(1)}" r="6"/>`;}
+    return {
+      fill:`<path d="M78 176 A102 102 0 0 1 282 176 Z"/><ellipse cx="206" cy="186" rx="58" ry="38"/><circle cx="300" cy="96" r="17"/><path d="M315 92 l14 5 l-14 5z"/>`,
+      ink:`<path d="M246 170 L296 108" stroke-width="18"/><path d="M304 110 q10 12 2 30" stroke-width="7"/><path d="M190 222 v12 l-10 4 M222 222 v12 l10 4"/>`,
+      carve:f+e+`<circle cx="303" cy="92" r="3.5"/><ellipse cx="206" cy="188" rx="46" ry="26"/><path d="M184 184 q10 -8 20 0 q10 -8 20 0 M190 200 q8 -6 16 0 q8 -6 16 0"/>`
+    };
+  },
+  rug:()=>{
+    let fr="";for(let x=106;x<=294;x+=12)fr+=`<path d="M${x} 66 v-14 M${x} 214 v14"/>`;
+    let g="";const step=(y,dir)=>{let p=`M108 ${y}`;for(let x=108;x<292;x+=24)p+=` h8 v${-10*dir} h8 v${10*dir} h8`;return `<path d="${p}"/>`;};
+    return {
+      fill:`<rect x="98" y="66" width="204" height="148"/>`,
+      ink:fr,
+      carve:`<rect x="108" y="76" width="184" height="128"/>`+step(96,1)+step(194,-1)+`<path d="M200 110 L248 140 L200 170 L152 140Z M200 124 L224 140 L200 156 L176 140Z"/><circle cx="200" cy="140" r="3"/>`
+    };
+  },
+  sun:()=>{
+    let r="";for(let i=0;i<16;i++){const a=i*Math.PI/8;r+=`<path d="M${(200+62*Math.cos(a)).toFixed(1)} ${(130+62*Math.sin(a)).toFixed(1)} L${(200+(i%2?90:104)*Math.cos(a)).toFixed(1)} ${(130+(i%2?90:104)*Math.sin(a)).toFixed(1)}"/>`;}
+    return {fill:`<circle cx="200" cy="130" r="54"/>`, ink:r, carve:`<circle cx="180" cy="120" r="7"/><circle cx="220" cy="120" r="7"/><path d="M200 126 v14 M180 152 q20 14 40 0"/><path d="M168 104 q12 -8 24 0 M208 104 q12 -8 24 0"/>`};
+  }
+};
+
+/* =====================================================================
+   ART BUILDER — screen-print card illustration
+   ===================================================================== */
+let uid=0;
+function art(motif, bg, accent, pattern="rays", w=400, h=260){
+  const id="p"+(uid++); const m=M[motif]();
+  let pat="";
+  if(pattern==="rays"){
+    for(let i=0;i<20;i+=2){const a1=i*Math.PI/10,a2=(i+1)*Math.PI/10;
+      pat+=`<path d="M200 140 L${200+600*Math.cos(a1)} ${140+600*Math.sin(a1)} L${200+600*Math.cos(a2)} ${140+600*Math.sin(a2)}Z" fill="#fff" opacity=".16"/>`;}
+  } else if(pattern==="dots"){
+    pat=`<defs><pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#141414" opacity=".16"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+  } else if(pattern==="lines"){
+    pat=`<defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V10" stroke="#141414" stroke-width="2" opacity=".12"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+  } else if(pattern==="picado"){
+    let flags="";for(let x=0;x<w;x+=50){flags+=`<path d="M${x+4} 0 h42 v30 l-5 6 l-5 -6 l-5 6 l-5 -6 l-5 6 l-5 -6 l-5 6 l-5 -6 l-2 6 v-6z" fill="#fff" opacity=".35"/><circle cx="${x+25}" cy="14" r="5" fill="${bg}"/>`;}
+    pat=flags;
+  }
+  let zig="M0 246";for(let x=0;x<w;x+=16)zig+=` l8 -8 l8 8`;
+  const offset=`<g transform="translate(7 6)" fill="${accent}">${m.fill}</g><g transform="translate(7 6)" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${m.ink}</g>`;
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <rect width="${w}" height="${h}" fill="${bg}"/>${pat}
+    <rect y="230" width="${w}" height="${h-230}" fill="#141414"/><path d="${zig}" fill="none" stroke="${bg}" stroke-width="3"/>
+    ${offset}
+    <g fill="#141414">${m.fill}</g>
+    <g fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${m.ink}</g>
+    <g fill="none" stroke="#F4EAD5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${m.carve}</g>
+  </svg>`;
+}
+
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const q = s => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s);
+
+const SECTIONS = [
+ { id:"eat-drink", title:"Eat & Drink", short:"Eat & Drink", cover:["olla",C.marigold,C.pink,"rays"],
+   blurb:"Sierra smoke, a Michelin patio, garden breakfasts and a quiet mezcal room.",
+   standfirst:"Oaxaca cooks over wood and memory. Here are a smoke-filled sierra kitchen, a Michelin-starred patio, a garden in Xochimilco and a mezcal room you'll want to linger in.",
+   places:[
+    {name:"Levadura de Olla", where:"Centro · García Vigil 304", art:["olla",C.pink,C.marigold,"rays"],
+     desc:"Thalía Barrios García's Michelin-starred patio restaurant cooks the food of her Sierra Sur hometown, San Mateo Yucutindoo, with vegetables ahead of meat. Pass the tomato room on the way in and order her meatless tamales.",
+     hours:"Tue–Thu 13:00–21:00 · Fri–Sat 13:00–21:30 · Closed Sun & Mon", tip:"Book ahead. The courtyard is made for long lunches.",
+     map:"https://www.google.com/maps/place/Levadura+de+Olla+Restaurante/@17.0643188,-96.7275974,17z/data=!3m1!4b1!4m6!3m5!1s0x85c723d5b622e289:0x2ce01ccd4902d752!8m2!3d17.0643137!4d-96.7250225!16s%2Fg%2F11fqcy7lj7?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"La Cocina de Humo", where:"Centro", art:["comal",C.marigold,C.chile,"dots"],
+     desc:"Barrios's more intimate second kitchen recreates the smoky village kitchens she grew up in, with wood fires, clay comales and shared tables. It serves a set menu and pours ancestral drinks instead of alcohol.",
+     hours:"Mon–Sat · by reservation", check:true, tip:"Ask about her cooking classes.",
+     map:"https://www.google.com/maps/place/La+Cocina+de+Humo/@17.0561633,-96.7190213,17z/data=!3m1!4b1!4m6!3m5!1s0x85c72238dcac5555:0x9f22fa2194bf89f7!8m2!3d17.0561633!4d-96.7190213!16s%2Fg%2F11tj6rbbc9?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Ancestral Cocina Tradicional", where:"Barrio de Xochimilco · José López Alavez 1347", art:["corn",C.turq,C.marigold,"rays"],
+     desc:"Since 2017 chef Miguel Mijangos has cooked his grandmother's recipes in an open-air garden under a thatched pergola. Breakfast memelas come straight off the comal by the door, and there's a six-course tasting menu at night.",
+     hours:"Dinner daily 14:00–22:30 (Sun to 21:00) · Breakfast 8:30–12:30 most days", check:true,
+     map:"https://www.google.com/maps/place/Ancestral+Cocina+Tradicional/@17.0748092,-96.7236846,17z/data=!3m1!4b1!4m6!3m5!1s0x85c722236df3e41f:0xaa2fec9597db82fe!8m2!3d17.0748092!4d-96.7236846!16s%2Fg%2F11f_06057f?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Taco Sireno", where:"Seafood tacos", art:["fish",C.turq,C.pink,"dots"],
+     desc:"A seafood counter with 1980s decor and a DJ in the corner. Order the Baja fish taco, the yellowfin tuna tostada and an aguachile, then share the shrimp grilled cheese.",
+     hours:"See Google Maps for today's hours", check:true,
+     map:"https://www.google.com/maps/place/Taco+Sireno/@17.0695065,-96.7186013,21z/data=!4m12!1m5!3m4!2zMTfCsDA0JzA5LjkiTiA5NsKwNDMnMDYuOCJX!8m2!3d17.0694056!4d-96.7185611!3m5!1s0x85c7231f0d2c9597:0xac1a1c8c5b6c4f0e!8m2!3d17.0694589!4d-96.7187112!16s%2Fg%2F11fm38m48d?authuser=2&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Arrullo", where:"Jalatlaco · 5 de Mayo 505", art:["cup",C.rosa,C.cobalt,"picado"],
+     desc:"An all-day café, bakery and bar in Jalatlaco, the city's prettiest old barrio, with a sunny patio and murals outside. It has its own dedicated gluten-free kitchen, which is rare in Oaxaca.",
+     hours:"Sun–Thu 8:00–21:00 · Fri–Sat 8:00–21:30", tip:"Good for a slow breakfast before you walk the barrio.",
+     map:"https://www.google.com/maps/place/Arrullo/@17.0683714,-96.7174269,19.5z/data=!4m12!1m5!3m4!2zMTfCsDA0JzA1LjIiTiA5NsKwNDMnMDAuOSJX!8m2!3d17.0680972!4d-96.7169083!3m5!1s0x85c7230a6d911007:0xeba828a8d58f502c!8m2!3d17.0679887!4d-96.7169592!16s%2Fg%2F11h51zw8ws?authuser=2&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Quiote Mezcalería", where:"Barrio de Xochimilco · José López Alavez 1423", art:["quiote",C.marigold,C.agave,"lines"],
+     desc:"A calm tasting room about a mile north of the centro. Celia Bolaños buys small-batch mezcal directly from producers, and her private tastings follow wherever your curiosity goes.",
+     hours:"See Google Maps · book tastings ahead", check:true, tip:"Pair it with dinner at Ancestral, just down the same street.",
+     map:"https://www.google.com/maps/place/Quiote+Mezcaleria+-+Tasting+Room/@17.0768884,-96.7227782,17z/data=!3m1!4b1!4m6!3m5!1s0x85c723601cbc8031:0xb71434f99528e83a!8m2!3d17.0768884!4d-96.7227782!16s%2Fg%2F11t6mxb6lp?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"}
+   ]},
+ { id:"clay", title:"Clay & Craft", short:"Clay & Craft", cover:["cantaro",C.orange,C.turq,"rays"],
+   blurb:"Black clay, red clay and a cooperative remaking both.",
+   standfirst:"Each valley village has its own clay: black in San Bartolo Coyotepec, red in San Marcos Tlapazola, green-glazed in Atzompa. Buy straight from the makers when you can.",
+   places:[
+    {name:"Cooperativa 1050º", where:"Centro", art:["bowls",C.cream,C.pink,"dots"],
+     desc:"A cooperative of potters from Oaxaca, Puebla and Chiapas, named for the firing temperature where village technique meets contemporary design. Look for the sleek, lead-free cookware and tableware.",
+     hours:"See Google Maps for today's hours", check:true, tip:"Ask whether they're running a visit to the potters' villages.",
+     map:"https://www.google.com/maps/place/Cooperativa+1050%C2%BA/@17.0697825,-96.7239954,17z/data=!3m1!4b1!4m6!3m5!1s0x85c7223cf4decf21:0x3f2dd7a199515749!8m2!3d17.0697825!4d-96.7239954!16s%2Fg%2F11b5wkmn8y?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Alfarería Doña Rosa", where:"San Bartolo Coyotepec", trip:"Day trip", art:["cantaro",C.pink,C.marigold,"rays"],
+     desc:"In the 1950s Doña Rosa found that polishing nearly dry clay with a quartz stone gives barro negro its mirror-black shine, and the technique now defines the town. Her family still runs the workshop and gives demonstrations.",
+     hours:"Open daily; confirm times", check:true, tip:"The glossy pieces are ornamental. Buy matte ones if you want to cook.",
+     map:"https://www.google.com/maps/place/Alfareria+Do%C3%B1a+Rosa/@16.9590096,-96.7041313,20.89z/data=!4m6!3m5!1s0x85c73ce251adb89f:0x23666f86629b1723!8m2!3d16.9592245!4d-96.7041536!16s%2Fg%2F11bbyhq5gt?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+     link:["donarosapottery.com","https://donarosapottery.com/"]},
+    {name:"Mujeres del Barro Rojo", where:"San Marcos Tlapazola", trip:"Day trip", art:["quail",C.marigold,C.chile,"lines"],
+     desc:"A cooperative of about fifteen Zapotec women led by master potter Macrina Mateo Martínez. They burnish and wood-fire terracotta-red cookware in a village whose name means “place of the quail”.",
+     hours:"Call ahead · +52 951 326 2307", check:true, tip:"Combine with Tlacolula's Sunday market, where Tlapazola potters sell.",
+     map:"https://www.google.com/maps/place/Mujeres+del+Barro+Rojo/@16.9120548,-96.5263412,19z/data=!3m1!4b1!4m6!3m5!1s0x85c731302a05a3cb:0xc6602dd339bcf6c2!8m2!3d16.9120535!4d-96.5256975!16s%2Fg%2F11f2tjrsdn?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"}
+   ]},
+ { id:"print", title:"Print Studios", short:"Print Studios", cover:["brayer",C.turq,C.marigold,"lines"],
+   blurb:"The Pasaporte Gráfico: ten studios and galleries on one walk.",
+   standfirst:"Oaxaca is one of the world's great printmaking cities. These studios sit within a few blocks of each other in the centro, so you can see the whole circuit on foot.",
+   callout:true,
+   places:[
+    {name:"Taller Oaxaca Gráfico", where:"Centro · Macedonio Alcalá 503", art:["brayer",C.marigold,C.pink,"rays"],
+     desc:"A printmaking workshop and gallery founded by Oaxacan artist Alan Altamirano, known as “Mk Kabrito”, right on the main pedestrian street.",
+     hours:"Mon–Sun 11:00–20:00", map:q("Taller Oaxaca Gráfico, Macedonio Alcalá 503, Oaxaca")},
+    {name:"Espacio Zapata", where:"Centro · Porfirio Díaz 509", art:["fist",C.chile,C.marigold,"dots"],
+     desc:"The gallery and studio of ASARO, the artists' assembly formed after the 2006 teachers' strike. It shows political woodcuts and stencils and hosts talks and workshops.",
+     hours:"Mon–Sat 11:00–19:00", map:q("Espacio Zapata, Porfirio Díaz 509, Oaxaca")},
+    {name:"Subterráneos", where:"Centro · Constitución 510", art:["gouge",C.turq,C.pink,"lines"],
+     desc:"A collective that works as a school, workshop and gallery for young printmakers. You'll recognise their socially minded woodcuts from walls around town, and they run hands-on workshops.",
+     hours:"Mon–Sat 10:30–20:00", map:q("Subterráneos, Constitución 510, Oaxaca")},
+    {name:"La Chicharra", where:"Centro · Xicoténcatl 317", art:["cicada",C.agave,C.marigold,"rays"],
+     desc:"A studio, gallery and open workshop named after the cicada. It teaches classes across several printmaking techniques.",
+     hours:"Mon–Fri 11:00–20:00 · Sat 11:00–17:00", check:true, map:q("La Chicharra Taller Galería, Xicoténcatl 317, Oaxaca")},
+    {name:"Taller Burro Press", where:"Centro · Humboldt 100 A", art:["burro",C.rosa,C.turq,"dots"],
+     desc:"A collective print studio whose illustrations and prints are drawn from everyday Oaxacan life and tradition. It's the place for a print that will make friends at home smile.",
+     hours:"Mon–Sat 11:00–20:00", map:q("Taller Burro Press, Humboldt 100, Oaxaca")},
+    {name:"Gabinete Gráfico", where:"Centro · Manuel Bravo 216", art:["skull",C.marigold,C.cobalt,"picado"],
+     desc:"An engraving and printmaking studio with a gallery devoted to local printmakers. Come here for etchings and fine-line work.",
+     hours:"Mon–Sat 10:00–20:00", map:q("Taller de Grabado Gabinete Gráfico, Manuel Bravo 216, Oaxaca")},
+    {name:"La Productora Gráfica del Bosque", where:"Centro · Mariano Matamoros 305, int. 1", art:["tree",C.turq,C.marigold,"rays"],
+     desc:"A collective space for print production, exhibitions and experimental workshops, tucked inside a courtyard.",
+     hours:"Mon–Sat 12:00–20:00", map:q("La Productora Gráfica del Bosque, Mariano Matamoros 305, Oaxaca")},
+    {name:"Galería Taller La Máquina", where:"Centro · 5 de Mayo 413", art:["press",C.pink,C.marigold,"dots"],
+     desc:"A polished gallery and workshop built around a large 1909 French lithography press. It sells work by emerging and established artists.",
+     hours:"Mon–Fri 10:00–19:00 · Sat 11:00–20:00", map:q("Galería Taller La Máquina, 5 de Mayo 413, Oaxaca")},
+    {name:"Espacio Panoplia", where:"Centro · Mariano Matamoros 308-A", art:["heart",C.marigold,C.chile,"lines"],
+     desc:"A studio, exhibition space and shop for local prints that also runs beginner linocut workshops. Book one and take home a print you made yourself.",
+     hours:"Mon–Sat 10:30–19:00", map:q("Espacio Panoplia, Mariano Matamoros 308, Oaxaca")},
+    {name:"IAGO · Instituto de Artes Gráficas", where:"Centro · Macedonio Alcalá 507", art:["grasshopper",C.turq,C.pink,"rays"],
+     desc:"Francisco Toledo founded IAGO in 1988. It holds one of Latin America's most important graphic arts collections and a public art library of more than 50,000 books.",
+     hours:"Mon–Sun 9:00–20:00", check:true, tip:"The library's courtyard is the best quiet hour in the centro.", map:q("Instituto de Artes Gráficas de Oaxaca IAGO, Macedonio Alcalá 507")}
+   ]},
+ { id:"museums", title:"Museums & Art", short:"Museums", cover:["urn",C.marigold,C.turq,"rays"],
+   blurb:"Contemporary art on Alcalá, Toledo's mill in the hills, a village museum.",
+   standfirst:"Francisco Toledo's legacy is everywhere in Oaxaca. Start on Alcalá, then take a taxi into the Etla hills and out to Atzompa.",
+   places:[
+    {name:"MACO · Museo de Arte Contemporáneo", where:"Centro · Macedonio Alcalá 202", art:["arch",C.rosa,C.marigold,"rays"],
+     desc:"Rotating shows by Tamayo, Toledo, Nieto, Aquino and newer voices, hung in a grand colonial mansion on Alcalá. It opened in 1992, and the shows and openings are a good way to meet local artists.",
+     hours:"Wed–Mon 10:30–20:00 · Closed Tue", map:q("Museo de Arte Contemporáneo de Oaxaca, Macedonio Alcalá 202")},
+    {name:"CaSa · Centro de las Artes de San Agustín", where:"San Agustín Etla · ~15 km north", trip:"Day trip", art:["mill",C.turq,C.marigold,"dots"],
+     desc:"Toledo restored an early-20th-century textile mill and opened it in 2006 as Latin America's first ecological arts centre. Expect exhibitions, workshops and long views over the Etla valley.",
+     hours:"Daily 10:00–18:00", check:true,
+     map:"https://www.google.com/maps/place/Centro+de+las+Artes+de+San+Agust%C3%ADn/@17.1970652,-96.7630607,17z/data=!3m1!4b1!4m6!3m5!1s0x85c6e01270d914d5:0xf09cd8b2e3e4741!8m2!3d17.1970601!4d-96.7604858!16s%2Fg%2F1tf3zpwx?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"},
+    {name:"Museo Comunitario Santa María Atzompa", where:"Santa María Atzompa", trip:"Day trip", art:["urn",C.agave,C.marigold,"lines"],
+     desc:"A small museum run by the village and cared for by local residents. It shows finds from the Atzompa ruins, including the effigy urn of the town's first ruler, Lord 8 Earthquake, in a great lizard headdress.",
+     hours:"Daytime; confirm before going", check:true, tip:"Atzompa is also the town of green-glazed pottery. Visit the workshops nearby.",
+     map:"https://www.google.com/maps/place/Museo+Comunitario+Santa+Mar%C3%ADa+Atzompa/@17.0895299,-96.7828269,15z/data=!4m15!1m8!3m7!1s0x85c71f2332a4a9a5:0x6272529e4af6479e!2sSanta+Mar%C3%ADa+Atzompa,+Oaxaca,+Mexico!3b1!8m2!3d17.0916983!4d-96.7681366!16s%2Fm%2F065z1w4!3m5!1s0x85c71f3a2ba874eb:0x3b1374622a6ff1f4!8m2!3d17.0972373!4d-96.7765286!16s%2Fg%2F11bx1qchks?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"}
+   ]},
+ { id:"markets", title:"Markets", short:"Markets", cover:["basket",C.pink,C.marigold,"rays"],
+   blurb:"Six markets, from the city's smoke alley to the Sunday giant.",
+   standfirst:"Go hungry and bring cash. Two markets sit in the centro, one is a sprawling giant just outside it, and two are valley villages that make a perfect Sunday.",
+   places:[
+    {name:"Central de Abastos", where:"Just outside the centro", art:["basket",C.marigold,C.pink,"rays"],
+     desc:"The biggest market in the state, a maze of produce, clothing and food stalls in narrow lanes. It's a full sensory overload, about an 18-minute walk from the centro.",
+     hours:"Daily from early morning; confirm", check:true, tip:"Go in the morning, and keep an eye on your bag.", map:q("Central de Abastos, Oaxaca de Juárez")},
+    {name:"El Pochote Rayón", where:"Centro · Rayón 411", art:["pochote",C.agave,C.marigold,"dots"],
+     desc:"Part of the organic market network Francisco Toledo started in 2003. This branch is really a place to sit down and eat: three small kitchens share the tables and one menu.",
+     hours:"Daily 8:00–18:00", check:true, tip:"Try the enfrijoladas and an agua fresca.", map:q("Mercado El Pochote Rayón, Rayón 411, Oaxaca")},
+    {name:"Mercado Benito Juárez", where:"Centro · 20 de Noviembre & Mina", art:["cacao",C.turq,C.chile,"lines"],
+     desc:"The classic indoor market, named after Mexico's first Indigenous president. Come for chocolate and quesillo, and work up to a taco of chapulines (toasted grasshoppers).",
+     hours:"Daily 6:00–22:00", map:q("Mercado Benito Juárez, Oaxaca de Juárez")},
+    {name:"Mercado 20 de Noviembre", where:"Centro · across the street", art:["grill",C.orange,C.marigold,"picado"],
+     desc:"Home of the Pasillo de Humo, the smoke alley. You choose your tasajo and chorizo from the butchers, they grill it in front of you, and you build tacos at the communal tables.",
+     hours:"Daily; confirm times", check:true, map:q("Mercado 20 de Noviembre, Oaxaca de Juárez")},
+    {name:"Tlacolula Sunday Market", where:"Tlacolula · ~50 min southeast", trip:"Sunday", art:["turkey",C.marigold,C.pink,"rays"],
+     desc:"A local food market that swells to about four times its weekday size on Sundays. Expect barbacoa, tejate, cacao, chapulines and live turkeys, and very few tourists.",
+     hours:"Daily · Sundays 7:00–19:00 is the big one", tip:"Red-clay potters from San Marcos Tlapazola often sell here.", map:q("Mercado Tlacolula de Matamoros, Oaxaca")},
+    {name:"Teotitlán del Valle", where:"Teotitlán · Tlacolula valley", trip:"Day trip", art:["rug",C.pink,C.turq,"dots"],
+     desc:"A Zapotec weaving village where workshops along the road sell wool rugs dyed with plants and cochineal. A single rug can take from a week to five months to weave.",
+     hours:"Workshops open daytime; confirm", check:true, tip:"Ask to see the dye pots. Prices run from about $100 to several thousand US dollars.", map:q("Teotitlán del Valle, Oaxaca")}
+   ]}
+];
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+// Nav
+document.getElementById("navlist").innerHTML =
+  SECTIONS.map(s=>`<li><a href="#${s.id}">${esc(s.short)}</a></li>`).join("") +
+  `<li><a href="#need-to-know">Need to know</a></li>`;
+
+// Hero art (wide)
+document.getElementById("heroArt").innerHTML = heroArt();
+
+// Overview
+document.getElementById("overviewGrid").innerHTML = SECTIONS.map((s,i)=>`
+  <a class="ocard" href="#${s.id}">
+    <div class="art">${art(...s.cover)}</div>
+    <div class="meta">Chapter 0${i+1} · ${s.places.length} places</div>
+    <h4>${esc(s.title)}</h4>
+    <p>${esc(s.blurb)}</p>
+    <div class="go">Explore →</div>
+  </a>`).join("");
+
+// Sections
+let n=0;
+document.getElementById("sections").innerHTML = SECTIONS.map((s,i)=>`
+  <section class="sec" id="${s.id}">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">0${i+1}</div>
+        <h3>${esc(s.title)}</h3>
+        <p class="standfirst">${esc(s.standfirst)}</p>
+        <button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-${s.id}"><span class="lbl-t">Close</span><span class="ico"></span></button>
+      </div>
+      <div class="sec-body" id="body-${s.id}"><div>
+      ${s.callout?`<div class="callout">${art("sun",C.marigold,C.pink,"rays",400,260)}<div><h6>The Pasaporte Gráfico</h6><p>Twelve independent studios and galleries share one printed passport. Pick up a booklet at any of them, collect a stamp at each stop, and follow the self-guided map or join a guided walk. Ten of the twelve are below.</p></div></div>`:""}
+      <div class="grid">
+        ${s.places.map(p=>{n++;return `
+        <article class="card">
+          <div class="art">${art(...p.art)}<span class="num">${String(n).padStart(2,"0")}</span>${p.trip?`<span class="trip">${esc(p.trip)}</span>`:""}</div>
+          <div class="where">${esc(s.title)} · ${esc(p.where)}</div>
+          <h5>${esc(p.name)}</h5>
+          <p class="desc">${esc(p.desc)}</p>
+          <div class="info">
+            <div class="row"><span class="lbl">Hours</span><span>${esc(p.hours)}${p.check?`<br><span class="check">● Confirm before visiting</span>`:""}</span></div>
+            ${p.tip?`<div class="row"><span class="lbl">Tip</span><span class="tip">${esc(p.tip)}</span></div>`:""}
+            ${p.link?`<div class="row"><span class="lbl">Web</span><span><a href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])}</a></span></div>`:""}
+            <a class="map" href="${p.map}" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </article>`;}).join("")}
+      </div>
+      </div></div>
+    </div>
+  </section>`).join("");
+
+/* ---------- Collapsible chapters ---------- */
+function setOpen(sec,open){
+  sec.classList.toggle("collapsed",!open);
+  const b=sec.querySelector(".sec-head .sec-toggle");
+  b.setAttribute("aria-expanded",open);
+  b.querySelector(".lbl-t").textContent=open?"Close":"Open";
+}
+document.querySelectorAll("#sections .sec").forEach(sec=>{
+  sec.querySelector(".sec-head .sec-toggle").addEventListener("click",()=>setOpen(sec,sec.classList.contains("collapsed")));
+});
+document.getElementById("openAll").onclick=()=>document.querySelectorAll("#sections .sec").forEach(x=>setOpen(x,true));
+document.getElementById("closeAll").onclick=()=>document.querySelectorAll("#sections .sec").forEach(x=>setOpen(x,false));
+// Jumping to a chapter from the nav or overview always opens it
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{
+  const t=document.querySelector(a.getAttribute("href"));
+  if(t&&t.closest&&t.matches("#sections .sec"))setOpen(t,true);
+}));
+
+/* ---------- Back to top button ---------- */
+const fab=document.getElementById("toTop");
+addEventListener("scroll",()=>fab.classList.toggle("show",scrollY>700),{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+// Active nav highlight
+const links=[...document.querySelectorAll("nav.main a")];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id));}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>obs.observe(s));
+
+/* ---------- Hero composition ---------- */
+function heroArt(){
+  const W=800,H=500;
+  let rays="";for(let i=0;i<24;i+=2){const a1=i*Math.PI/12,a2=(i+1)*Math.PI/12;rays+=`<path d="M400 300 L${400+900*Math.cos(a1)} ${300+900*Math.sin(a1)} L${400+900*Math.cos(a2)} ${300+900*Math.sin(a2)}Z" fill="#fff" opacity=".14"/>`;}
+  let sunR="";for(let i=0;i<20;i++){const a=Math.PI+i*Math.PI/19;sunR+=`<path d="M${400+110*Math.cos(a)} ${250+110*Math.sin(a)} L${400+(i%2?138:158)*Math.cos(a)} ${250+(i%2?138:158)*Math.sin(a)}"/>`;}
+  // papel picado garland
+  const cols=[C.turq,C.marigold,C.chile,C.agave,C.cobalt,C.orange,"#141414"];
+  let pp=`<path d="M0 10 Q400 40 800 10" stroke="#141414" stroke-width="3" fill="none"/>`;
+  for(let i=0;i<10;i++){const x=i*80+10,y=10+30*Math.sin(Math.PI*(i*80+40)/800);
+    pp+=`<g transform="translate(${x} ${y})"><path d="M0 0 h60 v52 l-6 8 l-6 -8 l-6 8 l-6 -8 l-6 8 l-6 -8 l-6 8 l-6 -8 l-6 8 l-6 -8z" fill="${cols[i%cols.length]}"/><circle cx="30" cy="22" r="9" fill="${C.marigold}" opacity="0"/><path d="M30 12 l6 10 l-6 10 l-6 -10z M14 38 h32" stroke="#F7F3EA" stroke-width="3" fill="none"/><circle cx="16" cy="16" r="3" fill="#F7F3EA"/><circle cx="44" cy="16" r="3" fill="#F7F3EA"/></g>`;}
+  // agaves
+  const agave=(cx,base,s,flip)=>{let p="";[-70,-48,-26,-8,8,26,48,70].forEach((a,i)=>{const r=a*Math.PI/180,L=s*[0.6,0.8,0.95,1,1,0.95,0.8,0.6][i];p+=`<path d="M${cx-10} ${base} L${cx+L*Math.sin(r)*1.3} ${base-L*Math.cos(r)} L${cx+10} ${base}Z"/>`;});return p;};
+  let zig="M0 466";for(let x=0;x<W;x+=20)zig+=` l10 -10 l10 10`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Woodcut-style illustration of the Oaxaca valley at sunset">
+    <rect width="${W}" height="${H}" fill="${C.pink}"/>${rays}
+    <g transform="translate(9 7)"><circle cx="400" cy="250" r="96" fill="${C.marigold}"/></g>
+    <circle cx="400" cy="250" r="96" fill="#141414"/>
+    <g stroke="#141414" stroke-width="10" stroke-linecap="round">${sunR}</g>
+    <g stroke="#F4EAD5" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="368" cy="232" r="10"/><circle cx="432" cy="232" r="10"/><path d="M400 240 v20 M370 276 q30 22 60 0 M350 208 q18 -12 36 0 M414 208 q18 -12 36 0"/></g>
+    <path d="M0 360 L120 300 L200 330 L300 280 L360 320 L470 270 L560 320 L660 285 L800 340 V500 H0Z" fill="${C.turq}"/>
+    <path d="M0 360 L120 300 L200 330 L300 280 L360 320 L470 270 L560 320 L660 285 L800 340" fill="none" stroke="#141414" stroke-width="5"/>
+    <g fill="none" stroke="#141414" stroke-width="3" opacity=".55"><path d="M60 380 l40 -20 M150 362 l30 -14 M420 330 l40 -22 M600 340 l40 -20 M700 350 l40 -16"/></g>
+    <g transform="translate(8 6)" fill="${C.marigold}">${agave(120,470,150)}${agave(690,470,130)}</g>
+    <g fill="#141414">${agave(120,470,150)}${agave(690,470,130)}</g>
+    <rect y="452" width="${W}" height="48" fill="#141414"/><path d="${zig}" fill="none" stroke="${C.pink}" stroke-width="4"/>
+    <g>${pp}</g>
+    <text x="400" y="440" text-anchor="middle" font-family="'Young Serif',Georgia,serif" font-weight="400" font-size="42" fill="#141414" letter-spacing="6">OAXACA</text>
+  </svg>`;
+}
+</script>
+</body>
+</html>
