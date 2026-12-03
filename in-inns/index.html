@@ -30,6 +30,7 @@
 --wCT:light-dark(#F4DF8C,#5E5532);--wMA:light-dark(#F4BFB0,#5E3A35);--wRI:light-dark(#F7C992,#5F4630);--wVT:light-dark(#CFE0A6,#3F4A30);
 --wNH:light-dark(#D9CFEE,#423D55);--wME:light-dark(#BFE0D8,#2F4744);--wNY:light-dark(#E6D9BA,#3A3830);
 --pCT:light-dark(#6A47A6,#B9A2E8);--pMA:light-dark(#1E8278,#6FD0C4);--pRI:light-dark(#2552A8,#8BB0F0);--pVT:light-dark(#C23B72,#F07CAA);--pNH:light-dark(#9A8614,#D9C55A);--pME:light-dark(#D9573D,#F28B72);--pNY:light-dark(#2D4A73,#9DB7DD);--wNJ:light-dark(#EFEAE0,#22272D);--wPA:light-dark(#EFEAE0,#22272D)}
+:root{--sME:light-dark(#4FC1A8,#1F6B5C);--sNH:light-dark(#B39BF0,#4E3F8A);--sVT:light-dark(#A6D255,#4F6E1C);--sMA:light-dark(#F7876B,#8E3420);--sRI:light-dark(#F9A440,#8A4A0E);--sCT:light-dark(#F6CB2F,#7A6210);--sNY:light-dark(#E2B866,#6B5426);}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Epilogue,system-ui,sans-serif;overflow-x:clip}
@@ -249,8 +250,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .stile.stamp{border-top:0;background:var(--card);padding:11px 11px 12px;gap:9px}
 .stamp .sv{position:relative;display:block;width:100%;aspect-ratio:4/5;border:1.5px solid var(--ink);overflow:hidden}
 .stamp .vg{position:absolute;inset:0;background:var(--ink);opacity:.38;-webkit-mask:var(--m) center 72%/cover no-repeat;mask:var(--m) center 72%/cover no-repeat;transition:opacity .2s}
-.stamp .sv b{position:absolute;left:8px;top:6px;font:700 34px/1 Sentient,Georgia,serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.stile .sv svg.mini{position:absolute;right:6px;bottom:6px;width:40px;height:40px}
+.stamp .sv b{position:absolute;left:8px;top:6px;color:var(--ink);font:700 34px/1 Sentient,Georgia,serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stile .sv svg.mini{position:absolute;right:5px;bottom:5px;width:66%;height:52%}
+.mini path{fill-opacity:.4}
+.stamp .mot{position:absolute;left:8px;right:8px;top:44px;font:italic 400 13px/1.15 Melodrama,Georgia,serif;color:var(--ink)}
 .stile .sv svg.cx{position:absolute;left:8%;top:14%;width:84%;height:auto;color:var(--red);opacity:0;transform:rotate(-16deg) scale(.9);transition:opacity .18s,transform .18s;pointer-events:none}
 .stile.stamp[aria-pressed=true] .sv svg.cx{opacity:.85;transform:rotate(-16deg) scale(1)}
 .stamp .nm{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
@@ -440,7 +443,8 @@ const SHAPE={
  RI:'<path d="M104 14L160 70L104 126L48 70Z"/>',
  CT:'<rect x="54" y="20" width="100" height="100"/>',
  NY:'<path d="M48 122A56 56 0 0 1 160 122Z"/>'};
-const VIG={ME:'var(--i-coastL)',NH:'var(--i-roadL)',VT:'var(--i-sign)',MA:'var(--i-hotel)',RI:'var(--i-coastL)',CT:'var(--i-roadL)',NY:'var(--i-hotel)'};
+const MOTTO={ME:'Dirigo',NH:'Live Free or Die',VT:'Freedom and Unity',MA:'Ense petit placidam sub libertate quietem',RI:'Hope',CT:'Qui transtulit sustinet',NY:'Excelsior'};
+const VIG={ME:'var(--i-coastL)',NH:'var(--i-roadL)',VT:'var(--i-hotel)',MA:'var(--i-hotel)',RI:'var(--i-coastL)',CT:'var(--i-roadL)',NY:'var(--i-hotel)'};
 function ringIn(id,txt,mid,sub){return`<defs><path id="${id}" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.4"/><text font-family="Epilogue" font-weight="700" font-size="9.4" letter-spacing="1.6" fill="currentColor"><textPath href="#${id}">${txt}</textPath></text><text x="50" y="${sub?50:55}" text-anchor="middle" font-family="Epilogue" font-weight="700" font-size="${mid.length>3?11:15}" fill="currentColor">${mid}</text>${sub?`<text x="50" y="62" text-anchor="middle" font-family="Epilogue" font-weight="600" font-size="7.5" letter-spacing=".8" fill="currentColor">${sub}</text>`:''}`}
 const ring=(id,txt,mid,sub)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ringIn(id,txt,mid,sub)}</svg>`;
 document.querySelector('.pmark').innerHTML=ring('pmast','HALFWAY POST · NEW ENGLAND · MDCCXCIII · ','IN INNS','VOL. I');
@@ -721,7 +725,7 @@ function openCard(id){const i=BYID.get(id);if(!i)return;
 function buildFilters(){
  document.getElementById('typ').innerHTML+=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
  document.getElementById('states').className='stiles';
- document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06,n=INNS.filter(i=>i.state===s).length;return`<button type="button" class="stile stamp" aria-pressed="false" data-st="${s}" aria-label="${ABBR[s]}, ${n} inns"><span class="sv" style="background:var(--w${s})"><i class="vg" style="--m:${VIG[s]}"></i><b style="color:var(--p${s})">${n}</b><svg class="mini" viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--card)"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/60}"/></svg><svg class="cx" viewBox="0 0 100 100" aria-hidden="true">${ringIn('cx'+s,'SELECTED · IN INNS · ','✓ '+s,'')}</svg></span><span class="nm">${ABBR[s]}</span></button>`}).join('');
+ document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06,n=INNS.filter(i=>i.state===s).length;return`<button type="button" class="stile stamp" aria-pressed="false" data-st="${s}" aria-label="${ABBR[s]}, ${n} inns"><span class="sv" style="background:var(--s${s})"><i class="vg" style="--m:${VIG[s]}"></i><b>${n}</b>${MOTTO[s]?`<span class="mot">“${MOTTO[s]}”</span>`:''}<svg class="mini" viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--card)"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/60}"/></svg><svg class="cx" viewBox="0 0 100 100" aria-hidden="true">${ringIn('cx'+s,'SELECTED · IN INNS · ','✓ '+s,'')}</svg></span><span class="nm">${ABBR[s]}</span></button>`}).join('');
  const foods=[...new Set(INNS.flatMap(i=>i.food))].sort((a,b)=>(a==='Not recorded')-(b==='Not recorded')||a.localeCompare(b));
  document.getElementById('foods').className='stiles ftiles';
  document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="stile" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 100 100" aria-hidden="true">${FOODI[f]||FOODI['Not recorded']}</svg><b>${INNS.filter(i=>i.food.includes(f)).length}</b><span>${esc(f)}</span></button>`).join('');
