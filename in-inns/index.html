@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D4402A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23FEFAE2' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FEFAE2'%3EII%3C/text%3E%3C/svg%3E">
 <title>In Inns</title>
 <meta name="description" content="Find a historic inn halfway between friends, by drive time, across New England and eastern New York.">
 <link rel="preconnect" href="https://photon.komoot.io"><link rel="preconnect" href="https://router.project-osrm.org">
@@ -29,6 +30,7 @@
 --sea:light-dark(#DCE9EE,#0F1820);--hatch:light-dark(#B5C8CB,#26394A);
 --wCT:light-dark(#F4DF8C,#5E5532);--wMA:light-dark(#F4BFB0,#5E3A35);--wRI:light-dark(#F7C992,#5F4630);--wVT:light-dark(#CFE0A6,#3F4A30);
 --wNH:light-dark(#D9CFEE,#423D55);--wME:light-dark(#BFE0D8,#2F4744);--wNY:light-dark(#E6D9BA,#3A3830);
+--on-red:light-dark(#fff,#1B1D22);--on-blue:light-dark(#fff,#1B1D22);--on-muted:light-dark(#fff,#1B1D22);--red-text:light-dark(#B8361F,#F0664E);
 --pCT:light-dark(#6A47A6,#B9A2E8);--pMA:light-dark(#1E8278,#6FD0C4);--pRI:light-dark(#2552A8,#8BB0F0);--pVT:light-dark(#C23B72,#F07CAA);--pNH:light-dark(#9A8614,#D9C55A);--pME:light-dark(#D9573D,#F28B72);--pNY:light-dark(#2D4A73,#9DB7DD);--wNJ:light-dark(#EFEAE0,#22272D);--wPA:light-dark(#EFEAE0,#22272D)}
 :root{--sME:light-dark(#4FC1A8,#1F6B5C);--sNH:light-dark(#B39BF0,#4E3F8A);--sVT:light-dark(#A6D255,#4F6E1C);--sMA:light-dark(#F7876B,#8E3420);--sRI:light-dark(#F9A440,#8A4A0E);--sCT:light-dark(#F6CB2F,#7A6210);--sNY:light-dark(#E2B866,#6B5426);}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -40,6 +42,7 @@ h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .small{font-size:14px;color:var(--muted)}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .label{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.01em}
 /* tickers */
 .ticker{display:flex;align-items:center;overflow:hidden;background:var(--ink);color:var(--paper);font:600 13px/1 Epilogue,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:38px}
@@ -68,13 +71,14 @@ button,input,select{font:inherit;color:inherit}
 .kicker.closed{margin-bottom:0}
 .secbody[hidden]{display:none}
 .kicker span{font-size:14px;font-weight:600}
-.kicker b{display:grid;place-items:center;width:40px;height:40px;margin:4px;background:var(--red);color:#fff;font:700 18px/1 Sentient,Georgia,serif;transform:rotate(45deg)}
+.kicker b{display:grid;place-items:center;width:40px;height:40px;margin:4px;background:var(--red);color:var(--on-red);font:700 18px/1 Sentient,Georgia,serif;transform:rotate(45deg)}
 .kicker b>span{transform:rotate(-45deg)}
-.kicker b.y{background:var(--blue)}
+.kicker b.y{background:var(--blue);color:var(--on-blue)}
 .kicker i{flex:1;height:0;border-top:1px dashed var(--rule)}
 .kicker em{font:italic 400 15px Melodrama,Georgia,serif;color:var(--muted)}
-.lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
-.lead h2{font:700 clamp(38px,5.4vw,66px)/1 Sentient,Georgia,serif;letter-spacing:-.015em}
+.lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+#halfway{padding-top:clamp(32px,4vw,56px)}
+.lead h2{font:700 clamp(38px,4.6vw,58px)/1 Sentient,Georgia,serif;letter-spacing:-.015em}
 .lead p{margin:0;color:var(--muted);max-width:44ch;font-size:18px}
 /* tool */
 .tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -82,10 +86,10 @@ button,input,select{font:inherit;color:inherit}
 .field{position:relative}
 .field label{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .pin{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--paper);font:600 11px/1 Epilogue,sans-serif;flex:none}
-.pin.b{background:var(--blue);color:#fff}
+.pin.b{background:var(--blue);color:var(--on-blue)}
 .field input{width:100%;height:48px;padding:0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 22px Sentient,Georgia,serif;border-radius:0}
 .field input:focus{outline:none;border-bottom:2px solid var(--red)}
-.hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}.hint.err{color:var(--red)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}.hint.err{color:var(--red-text)}
 .sug{position:absolute;left:0;right:0;top:calc(100% - 18px);z-index:6;margin:0;padding:4px 0;list-style:none;background:var(--card);border:1px solid var(--rule);box-shadow:0 12px 32px #0002}
 .sug li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
 .sug li[aria-selected=true],.sug li:hover{background:var(--hair)}
@@ -118,7 +122,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .dot{fill:var(--ink);opacity:.28}
 .dot.c{opacity:.7}
 .dot.in{fill:var(--red);opacity:.9;cursor:pointer}
-.legend{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none}
+.legend{position:static;margin-top:-6px;font-size:13px;color:var(--muted)}
 .mapcol{display:grid;gap:14px}
 .mapbox{user-select:none;-webkit-user-select:none}
 .mapbox svg{touch-action:none;cursor:grab}
@@ -129,6 +133,10 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .mapctl [data-zoom]{font-size:20px!important;padding:0!important;width:44px}
 .mapctl .zb .chip:first-child{border-radius:999px 0 0 999px}.mapctl .zb .chip:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
 .mapctl .small{margin-left:auto}
+.mapctl .pan .chip{border-radius:0;margin-left:-1px}.mapctl .pan .chip:first-child{border-radius:999px 0 0 999px;margin-left:0}.mapctl .pan .chip:last-child{border-radius:0 999px 999px 0}
+.mapctl .zb[hidden]{display:none}
+#map:focus-visible{outline:none}.mapbox:has(#map:focus-visible){outline:2px solid var(--red);outline-offset:3px}
+.sel-help{display:inline-block;margin-left:14px}
 .tip{position:absolute;z-index:4;pointer-events:none;background:var(--card);border-top:4px solid var(--ink);box-shadow:0 8px 24px #0003;padding:10px 12px;max-width:260px;font-size:13px;line-height:1.4}
 .tip b{display:block;font:700 16px/1.2 Sentient,Georgia,serif;margin-bottom:2px}
 .tip span{color:var(--muted)}
@@ -141,7 +149,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .results{margin-top:clamp(48px,6vw,80px)}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:8px}
 .rhead h3{font:700 clamp(26px,3vw,36px)/1.12 Sentient,Georgia,serif}
-.resd>summary{list-style:none;cursor:pointer;position:relative}
+.results{position:relative}
+.resd>summary{list-style:none;cursor:pointer;position:absolute;right:0;top:0;width:36px;height:36px}
 .resd>summary::-webkit-details-marker{display:none}
 .tog{position:absolute;right:0;top:0;width:36px;height:36px;background:var(--ink);border:0;padding:0;cursor:pointer}
 .kicker .tog{top:-6px;width:40px;height:40px}
@@ -149,8 +158,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .tog::after{transform:rotate(90deg);transition:transform .2s}
 .tog[aria-expanded=true]::after,.resd[open]>summary .tog::after{transform:rotate(0)}
 .tog:hover,.resd>summary:hover .tog{background:var(--red)}
-.resd>summary .rhead{padding-right:56px}
-.resd:not([open])>summary .rhead{margin-bottom:0}
+.results>.rhead{padding-right:56px}
+.key b{color:var(--ink);font-weight:600}.key{margin:6px 0 0}
 .stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .stile{border:0;background:transparent;padding:10px 6px 8px;cursor:pointer;display:grid;justify-items:start;gap:2px;text-align:left;border-top:4px solid var(--rule)}
 .stile svg{width:100%;height:84px}
@@ -168,23 +177,29 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .group h4{font-size:13px;font-weight:600;margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .group h4 i{display:inline-block;width:16px;border-top:1.5px dashed var(--red)}
 .res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:56px}
+/* consecutive single-inn bands pair up side by side */
+.resbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
+.resbody>*{grid-column:1/-1}
+.resbody>.group.one{grid-column:auto}
+.resbody>.group.one .res{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.resbody{grid-template-columns:minmax(0,1fr)}.resbody>.group.one{grid-column:1/-1}}
 .res li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair)}
-.res .n{display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
-.res .n.o{background:var(--muted)}
+.res .n{display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:var(--on-red);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
+.res .n.o{background:var(--muted);color:var(--on-muted)}
 .res button{all:unset;cursor:pointer;font:700 20px/1.25 Sentient,Georgia,serif}
 .res button:hover{color:var(--red)}
 .res button:focus-visible{outline:2px solid var(--red)}
 .meta{font-size:13px;color:var(--muted);margin-top:2px}
 .res .d{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 .res .d small{display:block;color:var(--muted);font-size:12px}
-.res button.roads{font:500 13px/1.4 Epilogue,sans-serif;color:var(--red);padding-top:6px;text-decoration:underline;text-underline-offset:3px}
+.res button.roads{font:500 13px/1.4 Epilogue,sans-serif;color:var(--red-text);display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:3px}
 .res li.sel{background:var(--hair)}
 .results{transition:opacity .2s}
 .more{margin-top:20px}
 /* register */
 .reg{}
 .iso{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;margin-bottom:clamp(40px,5vw,64px)}
-.iso h4{font-size:13px;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.iso h3{font-size:13px;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule);line-height:inherit;text-wrap:wrap}
 .isorow{display:grid;grid-template-columns:2.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;margin-bottom:6px;color:var(--muted)}
 .isorow .g{display:flex;flex-wrap:wrap;gap:3px}
 .isorow .g svg{width:12px;height:15px}
@@ -196,15 +211,18 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;align-items:end}
 .f label,.fl{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .f input,.f select{width:100%;height:42px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;padding:0;font-size:16px}
+.yhint{margin:6px 0 0;font-size:13px}
 .years{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;color:var(--muted)}
 .fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .fbar output{font-variant-numeric:tabular-nums;font-size:14px}
-.link{border:0;background:none;color:var(--red);cursor:pointer;padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.link{border:0;background:none;color:var(--red-text);cursor:pointer;padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .check{display:flex;gap:10px;align-items:center;font-size:14px;min-height:38px;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--red)}
 .views{display:flex;gap:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px)}
-.card{perspective:1400px;display:grid;cursor:pointer;outline-offset:4px}
+.card{perspective:1400px;display:grid;cursor:pointer;outline-offset:4px;position:relative}
+.card:has(.pinb:focus-visible){outline:2px solid var(--red-text);outline-offset:6px}
+.pinb:focus-visible{clip:auto;clip-path:none;width:auto;height:auto;margin:0;left:0;top:auto;bottom:calc(100% + 8px);z-index:5;padding:6px 10px;background:var(--ink);color:var(--paper);font-size:13px;outline-offset:2px}
 .inner{display:grid;position:relative;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 @media (hover:hover){.card:not(.nohover):hover .inner{transform:rotateY(180deg)}}
 .card.lock .inner{transform:rotateY(180deg)}
@@ -220,7 +238,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .body h3,.back h3{font:700 24px/1.12 Sentient,Georgia,serif}
 .where{font-size:14px;color:var(--muted)}
 .tags{font-size:13px;color:var(--muted);margin-top:4px}
-.tags .warn{color:var(--red)}
+.tags .warn{color:var(--red-text)}
 .age{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}
 .age .m{display:flex;gap:2px}.age .m i{display:block;width:3px;height:10px;background:var(--ink);opacity:.75}.age .m i.h{height:5px;align-self:end}
 .back p{margin:12px 0;font-size:15px;line-height:1.55}
@@ -229,17 +247,23 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .back .src{margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);font-size:12px;color:var(--muted)}
 .pinned{position:absolute;right:16px;top:18px;color:var(--red);font-size:12px;font-weight:600;display:none}
 .card.lock .pinned{display:block}
+/* a card opened from results, map or index: the story, flat */
+#picked .card .inner{transform:none!important;height:auto;transition:none}
+#picked .card .front{display:none}
+#picked .card .back{position:static;transform:none;overflow:visible;backface-visibility:visible;-webkit-backface-visibility:visible}
+#picked .lab .acts{display:flex;gap:18px;align-items:center}
 /* paper grain + engraved grounds (masks tinted with --ink so they follow the theme) */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ink);opacity:.08;-webkit-mask:var(--i-grain) 0 0/180px 180px;mask:var(--i-grain) 0 0/180px 180px}
 .band{position:relative}.band>.wrap{position:relative;z-index:1}
 .engclip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.eng{position:absolute;background:var(--ink);opacity:.12;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.eng{position:absolute;background:var(--ink);opacity:.084;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 /* postmarks */
 .mast{position:relative}
 .pmark{position:absolute;right:max(4vw,16px);top:54px;width:150px;height:150px;color:var(--red);opacity:.72;transform:rotate(-12deg);pointer-events:none}
 .pmark svg{width:100%;height:100%}
-.wavy{position:absolute;right:calc(max(4vw,16px) + 120px);top:150px;width:min(30vw,340px);height:34px;color:var(--red);opacity:.55;pointer-events:none}
-@media(max-width:860px){.pmark{width:96px;height:96px;top:40px;right:12px}.wavy{display:none}}
+/* cancellation lines start just past the last letter of the wordmark (wordmark is ~3.1em wide, centred) */
+.wavy{position:absolute;left:calc(50% + clamp(64px,13vw,168px) * 1.6 + 10px);right:calc(max(4vw,16px) + 110px);top:150px;height:34px;color:var(--red);opacity:.55;pointer-events:none}
+@media(max-width:900px){.pmark{position:static;margin:8px auto 0;width:88px;height:88px}.wavy{display:none}}
 /* perforated stamps */
 .perf,.stamp{--pf:radial-gradient(circle 4.5px at 50% 50%,#0000 96%,#000) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;-webkit-mask:var(--pf);mask:var(--pf)}
 .perf{position:relative;padding:10px;background:var(--card)}
@@ -249,18 +273,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #states.stiles{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}
 .stile.stamp{border-top:0;background:var(--card);padding:11px 11px 12px;gap:9px}
 .stamp .sv{position:relative;display:block;width:100%;aspect-ratio:4/5;border:1.5px solid var(--ink);overflow:hidden}
-.stamp .vg{position:absolute;inset:0;background:var(--ink);opacity:.38;-webkit-mask:var(--m) center 72%/cover no-repeat;mask:var(--m) center 72%/cover no-repeat;transition:opacity .2s}
+.stamp .vg{position:absolute;inset:0;background:light-dark(rgb(26 26 26/.38),rgb(0 0 0/.30));-webkit-mask:linear-gradient(#0000 0 40%,#000 55%),var(--m) center 72%/cover no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(#0000 0 40%,#000 55%) intersect,var(--m) center 72%/cover no-repeat;transition:opacity .2s}
 .stamp .sv b{position:absolute;left:8px;top:6px;color:var(--ink);font:700 34px/1 Sentient,Georgia,serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .stile .sv svg.mini{position:absolute;right:5px;bottom:5px;width:66%;height:52%}
 .mini path{fill-opacity:.4}
-.stamp .mot{position:absolute;left:8px;right:8px;top:44px;font:italic 400 13px/1.15 Melodrama,Georgia,serif;color:var(--ink)}
+.stamp .mot{position:absolute;left:8px;right:8px;top:44px;font:italic 400 15px/1.1 Melodrama,Georgia,serif;color:var(--ink)}
 .stile .sv svg.cx{position:absolute;left:8%;top:14%;width:84%;height:auto;color:var(--red);opacity:0;transform:rotate(-16deg) scale(.9);transition:opacity .18s,transform .18s;pointer-events:none}
 .stile.stamp[aria-pressed=true] .sv svg.cx{opacity:.85;transform:rotate(-16deg) scale(1)}
+.stamp .mot>span{color:inherit;font-size:inherit;background:var(--sc);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px;margin:0 -3px}
 .stamp .nm{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.stamp:hover .vg{opacity:.55}
+.stamp:hover .vg{background:light-dark(rgb(26 26 26/.55),rgb(0 0 0/.42))}
 .stile.stamp[aria-pressed=true]{background:var(--card)}
-.stamp:focus-visible{outline:none}.stamp:focus-visible .sv{outline:3px solid var(--red);outline-offset:-4px}
-@media(prefers-reduced-motion:reduce){.stamp .cx,.stamp .vg{transition:none}}
+.stamp:focus-visible{outline:none}.stamp:focus-visible .sv{outline:3px solid var(--ink);outline-offset:2px}
+/* zero matches: dim the picture, keep the words readable (opacity on text would fail contrast) */
+.stile.zero:not(.stamp) svg,.stile.stamp.zero .sv>:not(b):not(.mot):not(.cx){opacity:.4}.stile.zero:not(.stamp) b{color:var(--muted)}
+.stile[data-fd="Not recorded"]{border:1px dashed var(--rule);padding-top:13px}
+.ftiles .stile span{min-height:2.6em;display:flex;align-items:flex-end}
+@media(prefers-reduced-motion:reduce){.stile .sv svg.cx,.stamp .vg{transition:none}}
 .empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid var(--rule)}
 .pager{display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)}
 .btn{border:1px solid var(--ink);background:transparent;color:var(--ink);min-height:46px;padding:0 26px;cursor:pointer;font-size:15px;border-radius:999px}
@@ -278,6 +307,7 @@ table.idx{width:100%;border-collapse:collapse;font-size:14px}
 .idx td.y,.idx th.y button{text-align:right;font-variant-numeric:tabular-nums}
 .idx td button{all:unset;cursor:pointer;font-family:Sentient,Georgia,serif;font-weight:700;font-size:17px}
 .idx td button:hover{color:var(--red)}
+.idx td button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .idx tr:hover td{background:var(--hair)}
 .scroll{overflow-x:auto}
 footer{border-top:1px solid var(--ink);font-size:14px;color:var(--muted)}
@@ -285,13 +315,13 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer b{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
 footer .wm{font:400 44px/1 Kihim,Georgia,serif;color:var(--ink)}
 footer a{color:var(--ink)}
-@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.mapcol{order:-1}.mapbox{max-height:none}.mapctl .small{display:none}}
+@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.tool{gap:24px}.panel{display:contents}.who{order:-2}.mapcol{order:-1}.mapbox{max-height:none}.mapctl .small{display:none}}
 @media(max-width:600px){.idx .hide{display:none}.cart{max-width:calc(100% - 150px)}.cart b{font-size:15px}.mast .ear span:nth-child(2),.mast .ear span:nth-child(3){display:none}.mast .ear{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
 </head>
 <body>
-<div class="ticker" id="t1"><div class="vp"><div class="tr" aria-hidden="true"></div></div><button class="tp" type="button" id="tpause">Pause</button></div>
+<div class="ticker" id="t1"><div class="vp"><div class="tr" aria-hidden="true"></div></div><button class="tp" type="button" id="tpause" aria-pressed="false">Pause tickers</button></div>
 <header class="mast">
  <div class="ear"><span>Vol. I · New England &amp; Eastern New York</span><span id="dateline"></span><span id="tally">Historic inns, 100 years or older</span></div>
  <h1><a href="#halfway">In Inns</a></h1>
@@ -311,16 +341,16 @@ footer a{color:var(--ink)}
  <div class="tool">
   <div class="panel"><div class="who">
    <div class="field"><label for="inA"><span class="pin">A</span>First starting point</label>
-    <input id="inA" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugA" placeholder="Any address, e.g. 25 Main St, Boston">
+    <input id="inA" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugA" aria-describedby="hA" placeholder="Any address, e.g. 25 Main St, Boston">
     <ul class="sug" id="sugA" role="listbox" hidden></ul><div class="hint" id="hA" aria-live="polite"></div></div>
    <button class="swap" id="swap" type="button">⇅ Swap A and B</button>
    <div class="field"><label for="inB"><span class="pin b">B</span>Second starting point</label>
-    <input id="inB" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugB" placeholder="Any address, e.g. Albany, NY">
+    <input id="inB" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugB" aria-describedby="hB" placeholder="Any address, e.g. Albany, NY">
     <ul class="sug" id="sugB" role="listbox" hidden></ul><div class="hint" id="hB" aria-live="polite"></div></div></div>
    <div class="split">
-    <div class="row"><label for="t">Meeting point</label><button class="link" id="even" type="button" style="padding:0">Reset to halfway</button></div>
+    <div class="row"><label for="t">Meeting point</label><button class="link" id="even" type="button" style="padding-block:10px;padding-inline:0">Reset to halfway</button></div>
     <output id="tOut" for="t">Halfway</output>
-    <input type="range" id="t" min="10" max="90" step="5" value="50">
+    <input type="range" id="t" min="10" max="90" step="5" value="50" aria-label="Meeting point between A and B">
     <div class="row"><span>Closer to A</span><span>Closer to B</span></div>
     <div class="drives"><div>A travels<strong id="dA">–</strong></div><div>B travels<strong id="dB">–</strong></div></div>
     <div class="bar" aria-hidden="true"><i id="barA" style="background:var(--ink)"></i><i id="barB" style="background:var(--blue)"></i></div>
@@ -329,20 +359,22 @@ footer a{color:var(--ink)}
    <p class="small" style="margin:0"><span id="fNote"></span></p>
   </div>
   <div class="mapcol"><div class="mapbox">
-   <svg id="map" role="img" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns"></svg>
+   <svg id="map" role="img" tabindex="0" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns. Every numbered inn is also in the list below."></svg>
    <div class="cart" id="cart"><b>The halfway map</b><span>Each dot an inn of 100 years or more</span></div>
-   <div class="legend" id="legend" aria-live="polite"></div>
-   <div class="tip" id="tip" role="status" hidden></div>
+   <div class="tip" id="tip" hidden></div>
   </div>
+  <div class="legend" id="legend"></div>
   <div class="mapctl" role="group" aria-label="Map view">
    <button class="chip" type="button" data-view="trip" aria-pressed="true">Zoom to trip</button>
    <button class="chip" type="button" data-view="whole" aria-pressed="false">Whole region</button>
    <span class="zb"><button class="chip" type="button" data-zoom="1" aria-label="Zoom in">+</button><button class="chip" type="button" data-zoom="-1" aria-label="Zoom out">−</button></span>
+   <span class="zb pan" id="pan" role="group" aria-label="Move the map" hidden><button class="chip" type="button" data-pan="0,-1" aria-label="Move map up">↑</button><button class="chip" type="button" data-pan="-1,0" aria-label="Move map left">←</button><button class="chip" type="button" data-pan="1,0" aria-label="Move map right">→</button><button class="chip" type="button" data-pan="0,1" aria-label="Move map down">↓</button></span>
    <span class="zb" role="group" aria-label="Distance units"><button class="chip" type="button" data-unit="mi" aria-pressed="false">Miles</button><button class="chip" type="button" data-unit="km" aria-pressed="false">Km</button></span>
    <span class="small">Drag the map to move around</span>
   </div></div>
  </div>
- <div class="results" id="results" aria-live="polite"></div>
+ <div class="results" id="results"></div>
+ <p id="sr" class="vh" role="status"></p>
 </div></div></section>
 
 <div class="ticker b" id="t2" aria-hidden="true"><div class="vp"><div class="tr"></div></div></div>
@@ -353,19 +385,20 @@ footer a{color:var(--ink)}
   <h2 id="h-reg">Every inn 100 years or older</h2>
   <p>Taverns, coaching inns, village inns, grand hotels and old houses turned bed-and-breakfasts. Hover over a card to turn it over; click or tap to pin it.</p>
  </div>
- <div class="iso" id="iso" aria-live="polite"></div>
+ <div class="iso" id="iso"></div>
  <form class="filters" id="filters" onsubmit="return false">
   <div class="frow">
    <div class="f"><label for="q">Search</label><input id="q" type="search" placeholder="Inn or town"></div>
    <div class="f"><label for="typ">Typology</label><select id="typ"><option value="">All typologies</option></select></div>
-   <div class="f"><span class="fl" id="yrL">Year built</span><div class="years" role="group" aria-labelledby="yrL"><input id="y0" type="number" inputmode="numeric" aria-label="From year"><span>to</span><input id="y1" type="number" inputmode="numeric" aria-label="To year"></div></div>
-   <div class="f"><label for="sort">Sort</label><select id="sort"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">Name A–Z</option><option value="st">By state and town</option></select></div>
+   <div class="f"><span class="fl" id="yrL">Year built</span><div class="years" role="group" aria-labelledby="yrL"><input id="y0" type="number" inputmode="numeric" aria-label="From year"><span>to</span><input id="y1" type="number" inputmode="numeric" aria-label="To year"></div><p class="small yhint" id="yHint"></p></div>
+   <div class="f" id="sortF"><label for="sort">Sort</label><select id="sort"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">Name A–Z</option><option value="st">By state and town</option></select></div>
   </div>
   <div><span class="fl" id="stL">State</span><div class="chips" id="states" role="group" aria-labelledby="stL"></div></div>
   <div><span class="fl" id="fdL">Food</span><div class="chips" id="foods" role="group" aria-labelledby="fdL"></div></div>
   <label class="check"><input type="checkbox" id="told"> Only inns with written stories</label>
-  <div class="fbar"><output id="count" aria-live="polite"></output>
+  <div class="fbar"><output id="count"></output>
    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="views" role="group" aria-label="View"><button class="chip" type="button" data-v="cards" aria-pressed="true">Cards</button><button class="chip" type="button" data-v="index" aria-pressed="false">Index</button></div><button class="link" id="clear" type="button">Clear filters</button></div></div>
+  <div><p class="small key" id="regKey"></p><p class="small key" id="srcLine"></p></div>
  </form>
  <div class="picked" id="picked"></div>
  <div id="out"><div class="empty">Opening the register…</div></div>
@@ -374,7 +407,7 @@ footer a{color:var(--ink)}
 
 <footer class="band" id="notes"><div class="wrap cols">
  <div><div class="wm">In Inns</div><p>For friends who would rather meet by a fire than at a service station.</p></div>
- <div><b>About the register</b><p>Inns with written stories were researched from the inns' own histories and public sources, December 2026. All other entries come from the <a href="https://iloveinns.com/historic_inns.php?st=VT">iloveinns.com historic inns index</a> and give the build year that index states; they may have changed hands, changed name or closed. “100 years or older” means built in 1926 or earlier. Dots for listed inns sit at the centre of their town.</p></div>
+ <div><b>About the register</b><p>Inns with written stories were researched from the inns' own histories and public sources, December 2026. All other entries come from the <a href="https://iloveinns.com/historic_inns.php">iloveinns.com historic inns index</a> and give the build year that index states; they may have changed hands, changed name or closed. “100 years or older” means built in 1926 or earlier. Dots for directory inns sit at the centre of their town.</p></div>
  <div><b>About the map</b><p>Addresses are found with Photon and drive routes and times come from OSRM, both built on OpenStreetMap data (© OpenStreetMap contributors). The meeting point is the spot on the road where both drives take the same time; times do not include live traffic. Town names: GeoNames (CC BY 4.0). State outlines: US Census (us-atlas). Design after Herbert Bayer's World Geo-Graphic Atlas (1953) and colonial hand-coloured maps. Type: Kihim, Sentient, Epilogue, Melodrama (Fontshare).</p></div>
 </div></footer>
 
@@ -401,6 +434,14 @@ const mi=n=>{const v=UNIT==='km'?n*KM:n;return(v<10?v.toFixed(1):Math.round(v))+
 const dl=r=>UNIT==='km'?`${Math.round(r*KM)} km`:`${r} miles`,dshort=r=>UNIT==='km'?`${Math.round(r*KM)} km`:`${r} mi`;
 const yr=i=>(i.yearApprox?'c. ':'')+i.year;
 const NOW=new Date().getFullYear();
+const KEY='<b>Directory</b> inns come from the iloveinns.com index. We have not checked them, and they are placed at their town centre. <b>★</b> has a written story · <b>c.</b> year is approximate.';
+const DRIVE_NOTE='Drive times: OSRM, no live traffic.';
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* one polite status for the whole page; speaks only after the user has done something */
+let SRON=false,SRHOLD=false,srT;const SRP={};
+for(const ev of['pointerdown','keydown'])document.addEventListener(ev,()=>{SRON=true},{capture:true,once:true});
+function srFlush(){clearTimeout(srT);srT=setTimeout(()=>{if(SRHOLD)return;const m=['reg','half'].map(k=>SRP[k]).filter(Boolean).join(' ');delete SRP.reg;delete SRP.half;if(m&&SRON)document.getElementById('sr').textContent=m},400)}
+function srSay(k,m){SRP[k]=m;srFlush()}
 const store={get(k){try{return JSON.parse(localStorage.getItem('ininns.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('ininns.'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- pictograms (Bayer-style, flat) ---------- */
@@ -457,11 +498,12 @@ function plate(i){
  <svg x="18" y="10" width="136" height="136" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><path d="${STATES[i.state]}" fill="url(#cp${i.state})" stroke="var(--ink)" stroke-width="${sc*.9}"/><circle cx="${px}" cy="${py}" r="${sc*5}" fill="var(--red)"/><circle cx="${px}" cy="${py}" r="${sc*11}" fill="none" stroke="var(--red)" stroke-width="${sc*1.2}"/></svg>
  ${stamp}<g transform="translate(178 94)"><circle cx="19" cy="19" r="25" fill="var(--card)" stroke="var(--ink)" stroke-width=".8"/><svg x="1" y="1" width="36" height="36" viewBox="0 0 40 40">${picto(i.typology)}</svg></g>
  <text x="12" y="149" font-family="Melodrama" font-style="italic" font-size="14.3" fill="var(--ink)"${i.town.length>21?` textLength="${Math.min(150,i.town.length*5.6)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(i.town)}</text></svg>`}
-function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age" aria-label="${a} years old"><span class="m">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old · each mark 25 years</span></div>`}
+function ageBar(i){const a=NOW-i.year,full=Math.floor(a/25),half=a%25>=12.5;return`<div class="age"><span class="m" title="Each mark is 25 years" aria-hidden="true">${'<i></i>'.repeat(full)}${half?'<i class="h"></i>':''}</span><span>${a} years old</span></div>`}
 
 /* ---------- state ---------- */
 let INNS=[],TOWNS=[],BYID=new Map();
 const F={q:'',typ:'',y0:null,y1:null,states:new Set(),foods:new Set(),sort:'old',told:false};
+let EXAMPLE=false,BACK=null,YMIN=1600,YMAX=1926;const PAGE=()=>VIEW==='index'?200:48;
 let A=null,B=null,T=50,RAD=store.get('radm')||45,VIEW='cards',SHOWN=48,IDXSORT={k:'year',d:1};
 const RADS=[15,30,45,60];
 /* ---------- places and roads ----------
@@ -520,9 +562,9 @@ const pathOf=coords=>coords.map((c,i)=>{const [x,y]=P(c[1],c[0]);return(i?'L':'M
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9, ]/g,'').replace(/\s+/g,' ').trim()}
 function combo(id,key){
  const inp=document.getElementById('in'+id),ul=document.getElementById('sug'+id),hint=document.getElementById('h'+id);let opts=[],act=-1,qt,seq=0;
- const say=(t,err)=>{hint.textContent=t;hint.classList.toggle('err',!!err)};
+ const say=(t,err)=>{hint.textContent=t;hint.classList.toggle('err',!!err);if(err)inp.setAttribute('aria-invalid','true');else if(!t)inp.removeAttribute('aria-invalid')};
  const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');act=-1};
- const pick=t=>{inp.value=t.name;say('');close();set(key,t)};
+ const pick=t=>{seq++;clearTimeout(qt);inp.value=t.name;say('');close();set(key,t)}; // seq++: late answers for the old text can no longer re-open the list
  const show=()=>{if(!opts.length||document.activeElement!==inp){close();return}
   ul.innerHTML=opts.map((t,i)=>`<li role="option" id="o${id}${i}" aria-selected="${i===act}"><span>${esc(t.name)}</span></li>`).join('');
   ul.hidden=false;inp.setAttribute('aria-expanded','true');act>=0?inp.setAttribute('aria-activedescendant','o'+id+act):inp.removeAttribute('aria-activedescendant')};
@@ -530,23 +572,23 @@ function combo(id,key){
   const my=++seq;say('Searching…');
   const [w0,w1]=q.toLowerCase().split(',').map(x=>x.trim());const loc=w0.length>2?TOWNS.filter(t=>t.n.startsWith(norm(w0))&&(!w1||t.s.toLowerCase().startsWith(w1)||(ABBR[t.s]||'').toLowerCase().startsWith(w1))).sort((a,b)=>(a.n===norm(w0)?0:1)-(b.n===norm(w0)?0:1)||PRI.indexOf(a.s)-PRI.indexOf(b.s)).slice(0,4).map(t=>({name:`${t.name}, ${t.s}`,s:t.s,lat:t.lat,lng:t.lng})):[];
   if(loc.length&&my===seq){opts=loc;show()}
-  try{const r0=await GEO.search(q),seenN=new Set(loc.map(t=>t.name.toLowerCase())),r=[...loc,...r0.filter(t=>!seenN.has(t.name.toLowerCase())&&!loc.some(l=>Math.abs(l.lat-t.lat)<.02&&Math.abs(l.lng-t.lng)<.02))].slice(0,8);if(my!==seq)return opts;opts=r;act=-1;say(r.length?'':'No address found. Try adding the town and state.',!r.length);show()}
+  try{const r0=await GEO.search(q),seenN=new Set(loc.map(t=>t.name.toLowerCase())),r=[...loc,...r0.filter(t=>!seenN.has(t.name.toLowerCase())&&!loc.some(l=>Math.abs(l.lat-t.lat)<.02&&Math.abs(l.lng-t.lng)<.02))].slice(0,8);if(my!==seq)return opts;opts=r;act=-1;const cur=key==='A'?A:B;say(r.length?'':`No address found. Try adding the town and state.${cur?` Still using ${cur.name}.`:''}`,!r.length);show()}
   catch(e){if(my===seq){if(loc.length){opts=loc;say('');show()}else say('Address search is not answering right now. Try again in a moment.',true)}}
   return opts};
  inp.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,320)});
- inp.addEventListener('focus',()=>{if(opts.length&&inp.value)show()});
+ inp.addEventListener('focus',()=>{const cur=key==='A'?A:B;if(cur&&inp.value===cur.name){inp.select();inp.addEventListener('mouseup',e=>e.preventDefault(),{once:true});return}if(opts.length&&inp.value)show()});
  inp.addEventListener('keydown',async e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!opts.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;show()}
   else if(e.key==='Enter'){e.preventDefault();clearTimeout(qt);const o=act>=0?opts:await search();const t=act>=0?o[act]:o[0];if(t)pick(t)}else if(e.key==='Escape')close()});
  inp.addEventListener('blur',()=>setTimeout(()=>{close();const cur=key==='A'?A:B;if(inp.value&&(!cur||cur.name!==inp.value))say('Choose an address from the list.',true)},150));
  ul.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(opts[[...ul.children].indexOf(li)])}});
- return{fill(t){inp.value=t?t.name:''}}}
+ return{fill(t){inp.value=t?t.name:''},note(t){say(t)}}}
 let cA,cB;
-function set(k,t){ZOOM=1;PAN=[0,0];if(k==='A')A=t;else B=t;store.set(k,t?{name:t.name,s:t.s,lat:t.lat,lng:t.lng}:null);LEGS=null;SEL=null;update()}
+function set(k,t){ZOOM=1;PAN=[0,0];if(EXAMPLE){EXAMPLE=false;cA.note('')}if(k==='A')A=t;else B=t;store.set(k,t?{name:t.name,s:t.s,lat:t.lat,lng:t.lng}:null);LEGS=null;SEL=null;update()}
 
 /* ---------- filters ---------- */
-function pass(i,skipState){if(F.q){const s=norm(F.q);if(!i._s.includes(s))return false}
+function pass(i,skip){const o=typeof skip==='object'&&skip?skip:{skipState:!!skip};if(F.q){const s=norm(F.q);if(!i._s.includes(s))return false}
  if(F.typ&&i.typology!==F.typ)return false;if(F.y0!=null&&i.year<F.y0)return false;if(F.y1!=null&&i.year>F.y1)return false;
- if(!skipState&&F.states.size&&!F.states.has(i.state))return false;if(F.foods.size&&!i.food.some(f=>F.foods.has(f)))return false;if(F.told&&i.src!=='curated')return false;return true}
+ if(!o.skipState&&F.states.size&&!F.states.has(i.state))return false;if(!o.skipFood&&F.foods.size&&!i.food.some(f=>F.foods.has(f)))return false;if(F.told&&i.src!=='curated')return false;return true}
 const activeCount=()=>(F.q?1:0)+(F.typ?1:0)+(F.y0!=null||F.y1!=null?1:0)+(F.foods.size?1:0)+(F.told?1:0);
 
 /* ---------- map ---------- */
@@ -579,11 +621,11 @@ function drawMap(){
  h+=LBL.map(([s,la,ln])=>{const [x,y]=P(la,ln);return`<text class="lbl" x="${x}" y="${y}" text-anchor="middle" font-size="${11*k}">${ABBR[s]}</text>`}).join('');
  const [ox,oy]=P(42.1,-68.7);h+=`<text class="ocean" x="${ox}" y="${oy}" text-anchor="middle" font-size="${20*k}">Atlantic Ocean</text>`;
  const [lx,ly]=P(44.55,-73.32);h+=`<text class="ocean" x="${lx}" y="${ly}" text-anchor="middle" font-size="${11*k}" transform="rotate(-80 ${lx} ${ly})">Lake Champlain</text>`;
- const nIn=new Map(WITHIN.slice(0,20).map((n,i)=>[n.i.id,i+1]));const inR=new Set(WITHIN.map(n=>n.i.id));
- let dots='',hot='';
+ const nIn=new Map(WITHIN.map((n,i)=>[n.i.id,i+1]).filter(([id,k])=>k<=20||id===SEL));const inR=new Set(WITHIN.map(n=>n.i.id));
+ let dots='',hot='',selHot='';
  for(const i of INNS){if(!pass(i,true))continue;const [x,y]=P(i.lat,i.lng);
   if(x<x0||x>x1||y<y0||y>y1)continue;const n=nIn.get(i.id);
-  if(n)hot+=`<g data-id="${esc(i.id)}" class="hit" style="cursor:pointer"><title>${esc(i.name)}, ${esc(i.town)}</title><rect x="${x-8*k}" y="${y-8*k}" width="${16*k}" height="${16*k}" fill="var(--red)" stroke="var(--paper)" stroke-width="${1.2*k}"/><text x="${x}" y="${y}" fill="#fff" font-size="${9.5*k}" font-weight="600" font-family="Epilogue" text-anchor="middle" dominant-baseline="central" pointer-events="none">${n}</text></g>`;
+  if(n){const sel=typeof SEL!=='undefined'&&SEL===i.id,z=sel?1.4:1,g=`<g data-id="${esc(i.id)}" class="hit" style="cursor:pointer"><title>${esc(i.name)}, ${esc(i.town)}</title><rect x="${x-8*z*k}" y="${y-8*z*k}" width="${16*z*k}" height="${16*z*k}" fill="var(--red)" stroke="var(--paper)" stroke-width="${(sel?3:1.2)*k}"/><text x="${x}" y="${y}" fill="var(--on-red)" font-size="${9.5*z*k}" font-weight="600" font-family="Epilogue" text-anchor="middle" dominant-baseline="central" pointer-events="none">${n}</text></g>`;if(sel)selHot=g;else hot+=g}
   else dots+=`<circle class="dot${inR.has(i.id)?' in':''}${i.src==='curated'?' c':''}" data-id="${esc(i.id)}" cx="${x}" cy="${y}" r="${(i.src==='curated'?3.2:2.2)*k}"><title>${esc(i.name)}, ${esc(i.town)}, ${i.year}</title></circle>`}
  h+=dots;
  if(RT){const c=RT.coords,a=thin(c.slice(0,midIdx+1)),b=thin(c.slice(Math.max(0,midIdx)));
@@ -593,47 +635,54 @@ function drawMap(){
  if(LEGS)for(const [c,col] of LEGS)h+=`<path d="${pathOf(thin(c,900))}" fill="none" stroke="var(--paper)" stroke-width="${6*k}" stroke-linejoin="round"/><path d="${pathOf(thin(c,900))}" fill="none" stroke="${col}" stroke-width="${2.6*k}" stroke-dasharray="${6*k} ${4*k}" stroke-linejoin="round"/>`;
  h+=hot;
  if(mid){const [mx,my]=P(mid.lat,mid.lng),s=10*k;h+=`<circle cx="${mx}" cy="${my}" r="${s}" fill="var(--ochre)" stroke="var(--ink)" stroke-width="${1.5*k}"/><circle cx="${mx}" cy="${my}" r="${s*.35}" fill="var(--ink)"/>`}
- const pin=(t,l,c)=>{const [x,y]=P(t.lat,t.lng);return`<rect x="${x-11*k}" y="${y-11*k}" width="${22*k}" height="${22*k}" fill="${c}" stroke="var(--paper)" stroke-width="${1.5*k}"/><text x="${x}" y="${y}" fill="${l==='A'?'var(--paper)':'#fff'}" font-size="${12*k}" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="Epilogue">${l}</text>`};
- if(A)h+=pin(A,'A','var(--ink)');if(B)h+=pin(B,'B','var(--blue)');
+ const pin=(t,l,c)=>{const [x,y]=P(t.lat,t.lng);return`<rect x="${x-11*k}" y="${y-11*k}" width="${22*k}" height="${22*k}" fill="${c}" stroke="var(--paper)" stroke-width="${1.5*k}"/><text x="${x}" y="${y}" fill="${l==='A'?'var(--paper)':'var(--on-blue)'}" font-size="${12*k}" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="Epilogue">${l}</text>`};
+ if(A)h+=pin(A,'A','var(--ink)');if(B)h+=pin(B,'B','var(--blue)');h+=selHot;
  // scale bar
  const su=UNIT==='km'?1/KM:1,sl=[5,10,25,50,100,200].find(v=>v*su*U>W*.12)||200,sw=sl*su*U,sx=x1-sw-16*k,sy=y1-58*k;
  h+=`<g><rect x="${sx}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--ink)"/><rect x="${sx+sw/2}" y="${sy}" width="${sw/2}" height="${5*k}" fill="var(--card)" stroke="var(--ink)" stroke-width="${k}"/><text x="${sx}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)">0</text><text x="${sx+sw}" y="${sy-4*k}" font-size="${10*k}" font-family="Epilogue" fill="var(--ink)" text-anchor="end">${sl} ${UNIT==='km'?'km':'miles'}</text></g>`;
- svg.innerHTML=h}
+ svg.innerHTML=h;document.getElementById('pan').hidden=!(ZOOM>1)}
+/* any manual move means the view is neither "trip" nor "whole region" any more */
+const unpressViews=()=>document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed','false'));
+function panBy(dx,dy){if(!VB)return;PAN=[PAN[0]+dx*VB.W*.2,PAN[1]+dy*VB.H*.2];unpressViews();hideTip();drawMap()}
+function zoomBy(d){ZOOM=Math.min(12,Math.max(.5,ZOOM*(d>0?1.6:1/1.6)));unpressViews();hideTip();drawMap()}
 let dragged=false;
-svg.addEventListener('click',e=>{if(dragged)return;const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id)});
+svg.addEventListener('click',e=>{if(dragged)return;const g=e.target.closest('[data-id]');if(g)openCard(g.dataset.id,'map')});
+svg.addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(k){e.preventDefault();panBy(...k)}else if(e.key==='+'||e.key==='='){e.preventDefault();zoomBy(1)}else if(e.key==='-'||e.key==='_'){e.preventDefault();zoomBy(-1)}});
 {let st=null;
  svg.addEventListener('pointerdown',e=>{if(!VB)return;st={x:e.clientX,y:e.clientY,p:[...PAN]};dragged=false});
  svg.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!dragged&&Math.hypot(dx,dy)<4)return;
-  if(!dragged){dragged=true;svg.classList.add('drag');try{svg.setPointerCapture(e.pointerId)}catch(_){}}const k=VB.W/svg.clientWidth;PAN=[st.p[0]-dx*k,st.p[1]-dy*k];hideTip();drawMap()});
+  if(!dragged){dragged=true;unpressViews();svg.classList.add('drag');try{svg.setPointerCapture(e.pointerId)}catch(_){}}const k=VB.W/svg.clientWidth;PAN=[st.p[0]-dx*k,st.p[1]-dy*k];hideTip();drawMap()});
  const end=()=>{st=null;svg.classList.remove('drag');setTimeout(()=>{dragged=false},0)};
  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
 const tip=document.getElementById('tip'),mbox=document.querySelector('.mapbox');
 function hideTip(){tip.hidden=true}
 svg.addEventListener('pointerover',e=>{const g=e.target.closest('[data-id]');if(!g||dragged)return;const i=BYID.get(g.dataset.id);if(!i)return;
  const tt=typeof TIMES!=='undefined'?TIMES.get(i.id):null;
- tip.innerHTML=`<b>${esc(i.name)}</b>${esc(i.town)}, ${esc(ABBR[i.state])}<br><span>${esc(i.typology)} · built ${yr(i)}${i.src==='listed'?' · listed':''}</span>${tt?`<br>A ${fmtT(tt.a)} · B ${fmtT(tt.b)}`:''}<br><span>Click to open its card</span>`;
+ tip.innerHTML=`<b>${esc(i.name)}</b>${esc(i.town)}, ${esc(ABBR[i.state])}<br><span>${esc(i.typology)} · built ${yr(i)}${i.src==='listed'?' · <span class="dir">directory</span>':''}</span>${tt&&tt.m!=null?`<br>${fmtT(tt.m)} from the meeting point`:''}${tt?`<br>A ${fmtT(tt.a)} · B ${fmtT(tt.b)}`:''}<br><span>Click to open its card</span>`;
  tip.hidden=false;const r=mbox.getBoundingClientRect(),gr=g.getBoundingClientRect();let x=gr.left-r.left+gr.width/2+12,y=gr.top-r.top+gr.height/2+12;
  if(x+tip.offsetWidth>r.width-8)x=gr.left-r.left-tip.offsetWidth-8;if(y+tip.offsetHeight>r.height-8)y=gr.top-r.top-tip.offsetHeight-8;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'});
 svg.addEventListener('pointerout',e=>{if(e.target.closest('[data-id]'))hideTip()});
 const syncUnit=()=>document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===UNIT));syncUnit();
 document.querySelector('.mapctl').addEventListener('click',e=>{const u=e.target.closest('[data-unit]');if(u){UNIT=u.dataset.unit;store.set('unit',UNIT);syncUnit();if(INNS.length){buildRad();render();update()}return}
- const v=e.target.closest('[data-view]'),z=e.target.closest('[data-zoom]');
- if(v){WHOLE=v.dataset.view==='whole';ZOOM=1;PAN=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===v))}
- if(z){ZOOM=Math.min(12,Math.max(.5,ZOOM*(z.dataset.zoom==='1'?1.6:1/1.6)))}
- if(v||z){hideTip();drawMap()}});
+ const v=e.target.closest('[data-view]'),z=e.target.closest('[data-zoom]'),p=e.target.closest('[data-pan]');
+ if(v){WHOLE=v.dataset.view==='whole';ZOOM=1;PAN=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===v));hideTip();drawMap()}
+ if(z)zoomBy(z.dataset.zoom==='1'?1:-1);
+ if(p){const [dx,dy]=p.dataset.pan.split(',').map(Number);panBy(dx,dy)}});
 
 const roMap=new ResizeObserver(()=>drawMap());roMap.observe(svg);
 
 /* ---------- halfway, by road ---------- */
-let showAll=false,ut,busy=0,RES_OPEN=store.get('resopen')!==false;
-function finishRes(res,h){const i=h.indexOf('</div>')+6;res.innerHTML=`<details class="resd"${RES_OPEN?' open':''}><summary>${h.slice(0,i)}<span class="tog" aria-hidden="true"></span></summary><div class="resbody">${h.slice(i)}</div></details>`;res.querySelector('details').addEventListener('toggle',e=>{RES_OPEN=e.target.open;store.set('resopen',RES_OPEN)})}
+let showAll=false,ut,busy=0,RES_OPEN=store.get('resopen')!==false,TOMAP=false,REFOCUS=null;
+function finishRes(res,h){const i=h.indexOf('</div>')+6;res.innerHTML=`${h.slice(0,i)}<details class="resd"${RES_OPEN?' open':''}><summary aria-label="Show or hide the inn list"><span class="tog" aria-hidden="true"></span></summary><div class="resbody"><p class="small key">${KEY}</p>${h.slice(i)}</div></details>`;res.querySelectorAll('.resbody>.group').forEach(g=>{if(g.querySelectorAll('.res>li').length===1)g.classList.add('one')});res.querySelector('details').addEventListener('toggle',e=>{RES_OPEN=e.target.open;store.set('resopen',RES_OPEN)});
+ if(REFOCUS){const b=res.querySelector(`[data-roads="${CSS.escape(REFOCUS)}"]`);REFOCUS=null;if(b)b.focus({preventScroll:true})}}
 const TIMES=new Map();
-function update(){clearTimeout(ut);ut=setTimeout(doUpdate,150)}
+function update(){clearTimeout(ut);SRHOLD=true;ut=setTimeout(doUpdate,150)}
 const nearestTown=p=>TOWNS.reduce((b,t)=>{const d=hav(p,t);return d<b.d?{t,d}:b},{t:null,d:1e9});
 async function doUpdate(){
- const my=++busy,lg=document.getElementById('legend'),res=document.getElementById('results');
+ const my=++busy,lg=document.getElementById('legend'),res=document.getElementById('results'),tr=document.getElementById('t'),tOut=document.getElementById('tOut');
  document.getElementById('fNote').textContent=activeCount()?`Results use the register filters you set below (${activeCount()} active).`:'';
- if(!A||!B){mid=null;near=[];WITHIN=[];RT=null;drawMap();lg.innerHTML='Type two addresses to find your meeting point.';res.innerHTML='';for(const id of['dA','dB'])document.getElementById(id).textContent='–';return}
+ if(!A||!B){mid=null;near=[];WITHIN=[];RT=null;drawMap();lg.innerHTML='Type two addresses to find your meeting point.';res.innerHTML='';for(const id of['dA','dB'])document.getElementById(id).textContent='–';SRHOLD=false;srFlush();return}
  lg.textContent='Finding the road…';res.style.opacity=.45;
  const key=`${A.lat},${A.lng};${B.lat},${B.lng}`;
  if(!RT||RT.key!==key){try{RT=await GEO.route(A,B);RT.key=key}catch(e){RT=null}}
@@ -643,120 +692,162 @@ async function doUpdate(){
   document.getElementById('dA').textContent=fmtT(RT.duration*T/100);document.getElementById('dB').textContent=fmtT(RT.duration*(100-T)/100)}
  else{mid=slerp(A,B,T/100);const tot=hav(A,B);document.getElementById('dA').textContent=mi(tot*T/100);document.getElementById('dB').textContent=mi(tot*(100-T)/100)}
  document.getElementById('barA').style.width=T+'%';document.getElementById('barB').style.width=(100-T)+'%';
- document.getElementById('tOut').textContent=T===50?'Halfway by drive time':T<50?`A drives ${100-T<60?'less':'less'}: ${T}% of the drive`:`B drives less: ${100-T}% of the drive`;
- town=nearestTown(mid);const tn=town.t?`${esc(town.t.name)}, ${esc(town.t.s)}`:'open country';
+ town=nearestTown(mid);const tn=town.t?`${esc(town.t.name)}, ${esc(town.t.s)}`:'open country',tnPlain=town.t?`${town.t.name}, ${town.t.s}`:'open country';
  // candidates: nearest inns as the crow flies, then real drive times for each
  const all=INNS.filter(i=>pass(i,true)).map(i=>({i,d:hav(mid,i)})).sort((a,b)=>a.d-b.d);
- let cand=all.filter(n=>n.d<=RAD*1.1+3).slice(0,90);if(cand.length<6)cand=all.slice(0,6);
+ const pool=all.filter(n=>n.d<=RAD*1.1+3);let cand=pool.slice(0,90);if(cand.length<6)cand=all.slice(0,6);
  WITHIN=[];drawMap();
  let dur=null;if(ROUTED){lg.textContent='Timing the drives…';try{dur=await GEO.table([A,B,mid],cand.map(n=>n.i))}catch(e){dur=null}}
  if(my!==busy)return;
  near=cand.map((n,j)=>({...n,tA:dur?dur[0][j]:null,tB:dur?dur[1][j]:null,tM:dur?dur[2][j]:null}));
- for(const n of near)if(n.tA!=null)TIMES.set(n.i.id,{a:n.tA,b:n.tB});
+ for(const n of near)if(n.tA!=null)TIMES.set(n.i.id,{a:n.tA,b:n.tB,m:n.tM});
  const timed=!!dur;
+ // without drive times, say so everywhere: distance bands, "about", "straight line"
+ tOut.textContent=T===50?(timed?'Halfway by drive time':'Halfway in a straight line'):T<50?`A drives less: ${T}% of the drive`:`B drives less: ${100-T}% of the drive`;
+ tr.setAttribute('aria-valuetext',T===50?(timed?'Halfway, equal drive times':'Halfway in a straight line'):`${tOut.textContent}. A ${document.getElementById('dA').textContent}, B ${document.getElementById('dB').textContent}`);
  WITHIN=timed?near.filter(n=>n.tM!=null&&n.tM<=RAD*60).sort((a,b)=>a.tM-b.tM):near.filter(n=>n.d<=RAD*.75).sort((a,b)=>a.d-b.d);
- document.getElementById('cart').innerHTML=`<b>Meeting point: ${tn}</b><span>${WITHIN.length} inn${WITHIN.length===1?'':'s'} within ${RAD} minutes</span>`;
- lg.innerHTML=timed?`Numbered: nearest 20 by road · <span style="color:var(--red)">●</span> within ${RAD} min · ● other inns`:`Road service unavailable: showing straight lines and distances`;
+ // "at least" only when the cap could have hidden inns: more than 90 candidates, and the qualifying inns reach out to the edge of the timed set
+ const capped=timed&&pool.length>90&&WITHIN.length>0&&Math.max(...WITHIN.map(n=>n.d))>=.8*cand[cand.length-1].d;
+ const N=WITHIN.length,inns=`inn${N===1?'':'s'}`,about=mi(RAD*.75),num=v=>mi(v).replace(/ \S+$/,'');
+ const scope=timed?`within ${RAD} minutes`:`within about ${about}`;
+ document.getElementById('cart').innerHTML=`<b>Meeting point: ${tn}</b><span>${N} ${inns} ${scope}</span>`;
+ lg.innerHTML=timed?`Numbers match the list · <span style="color:var(--red)">●</span> within ${RAD} min · ● other inns`:`Road service unavailable: showing straight lines and distances`;
  res.style.opacity=1;drawMap();
  const apart=RT?`You are ${fmtT(RT.duration)} apart by road (${mi(RT.distance/1609.34)})`:`You are ${mi(hav(A,B))} apart in a straight line`;
- let h=`<div class="rhead"><h3>${WITHIN.length?`${WITHIN.length} inn${WITHIN.length===1?'':'s'} within ${RAD} minutes of ${tn}`:`No inns within ${RAD} minutes of ${tn}`}</h3><span class="small">${apart}</span></div>`;
- if(!timed)h+=`<p class="small" style="color:var(--red)">The routing service did not answer, so these are straight-line distances. Try again in a minute.</p>`;
- const right=n=>timed?`<div class="d">${fmtT(n.tM)}<small>from the meeting point</small><small>A ${fmtT(n.tA)} · B ${fmtT(n.tB)}</small></div>`:`<div class="d">${mi(n.d)}<small>A ${mi(hav(A,n.i))} · B ${mi(hav(B,n.i))}</small></div>`;
- const item=(n,k,o)=>`<li${SEL===n.i.id?' class="sel"':''}><span class="n${o?' o':''}">${k}</span><div><button type="button" data-open="${esc(n.i.id)}">${esc(n.i.name)}</button><div class="meta">${esc(n.i.town)}, ${esc(n.i.state)} · ${esc(n.i.typology)} · ${yr(n.i)}${n.i.src==='listed'?' · listed':''}${n.i.status==='renovating'?' · <span style="color:var(--red)">under renovation</span>':''}</div>${timed?`<button type="button" class="roads" data-roads="${esc(n.i.id)}">${SEL===n.i.id?'Hide roads':'Show both roads'}</button>`:''}</div>${right(n)}</li>`;
- if(WITHIN.length){let k=0,lo=0,shown=0;const cap=showAll?1e9:24;
+ const head=N?`${capped?'At least ':''}${N} ${inns} ${scope} of ${tn}${timed?'':' (straight line)'}`:`No inns ${scope} of ${tn}${timed?'':' (straight line)'}`;
+ let h=`<div class="rhead"><h3>${head}</h3><span class="small">${apart}</span></div>`;
+ if(capped)h+=`<p class="small">Busy area: we timed the 90 inns nearest the meeting point.</p>`;
+ if(!timed)h+=`<p class="small" style="color:var(--red-text)">The routing service did not answer, so these are straight-line distances. Try again in a minute.</p>`;
+ const right=n=>timed?`<div class="d">${fmtT(n.tM)}<small>from the meeting point</small><small>A ${fmtT(n.tA)} · B ${fmtT(n.tB)} total</small></div>`:`<div class="d">${mi(n.d)}<small>A ${mi(hav(A,n.i))} · B ${mi(hav(B,n.i))}</small></div>`;
+ const item=(n,k,o)=>`<li${SEL===n.i.id?' class="sel"':''}><span class="n${o?' o':''}">${k}</span><div><button type="button" data-open="${esc(n.i.id)}">${esc(n.i.name)}</button><div class="meta">${esc(n.i.town)}, ${esc(n.i.state)} · ${esc(n.i.typology)} · ${yr(n.i)}${n.i.src==='listed'?' · <span class="dir">directory</span>':''}${n.i.status==='renovating'?' · <span style="color:var(--red-text)">under renovation</span>':''}</div>${timed?`<button type="button" class="roads" data-roads="${esc(n.i.id)}">${SEL===n.i.id?'Hide roads':'Show both roads'}</button>${SEL===n.i.id&&TOMAP?`<a class="link sel-help" href="#map" data-tomap>See the roads on the map ↑</a>`:''}`:''}</div>${right(n)}</li>`;
+ const band=(lo,r)=>timed?(lo?`${lo}–${r} minutes`:`Within ${r} minutes`):(lo?`${num(Math.round(lo*.75))}–${mi(Math.round(r*.75))}`:`Within ${mi(Math.round(r*.75))}`);
+ if(N){let k=0,lo=0,shown=0;const cap=showAll?1e9:20;
   for(const r of RADS.filter(r=>r<=RAD)){const gg=WITHIN.filter(n=>{const v=timed?n.tM/60:n.d/.75;return v>lo&&v<=r||(lo===0&&v===0)});
-   const take=gg.slice(0,Math.max(0,cap-shown));if(take.length)h+=`<div class="group"><h4><i></i>${lo?`${lo}–${r} minutes`:`Within ${r} minutes`} <span class="small">(${gg.length})</span></h4><ul class="res">${take.map(n=>item(n,++k)).join('')}</ul></div>`;shown+=take.length;k+=gg.length-take.length;lo=r}
-  if(WITHIN.length>cap)h+=`<div class="more"><button class="btn o" type="button" data-all>Show all ${WITHIN.length} inns</button></div>`}
- else{const nx=near.slice().sort((a,b)=>(a.tM??a.d*90)-(b.tM??b.d*90)).slice(0,4);h+=nx.length?`<div class="group"><h4><i></i>Nearest inns beyond ${RAD} minutes</h4><ul class="res">${nx.map(n=>item(n,'·',1)).join('')}</ul></div>`:`<p class="small">No inns match your register filters. <button class="link" type="button" data-clear>Clear filters</button></p>`;
+   const take=gg.slice(0,Math.max(0,cap-shown));if(take.length)h+=`<div class="group"><h4><i></i>${band(lo,r)} <span class="small">(${gg.length})</span></h4><ul class="res">${take.map(n=>item(n,++k)).join('')}</ul></div>`;shown+=take.length;k+=gg.length-take.length;lo=r}
+  if(N>cap)h+=`<div class="more"><button class="btn o" type="button" data-all>Show all ${N} inns</button></div>`}
+ else{const nx=near.slice().sort((a,b)=>(a.tM??a.d*90)-(b.tM??b.d*90)).slice(0,4);h+=nx.length?`<div class="group"><h4><i></i>Nearest inns beyond ${timed?`${RAD} minutes`:`about ${about}`}</h4><ul class="res">${nx.map(n=>item(n,'·',1)).join('')}</ul></div>`:`<p class="small">No inns match your register filters. <button class="link" type="button" data-clear>Clear filters</button></p>`;
   if(nx.length&&RAD<60)h+=`<p class="small">Try a longer drive time, or slide the meeting point towards one of you.</p>`}
- h+=`<p class="small" style="margin-top:22px">Drive times from OpenStreetMap via OSRM, without live traffic. Inns listed from the directory are timed to their town centre.</p>`;
- finishRes(res,h)}
+ h+=`<p class="small" style="margin-top:22px">Drive times from OpenStreetMap via OSRM, without live traffic. Directory inns are timed to their town centre.</p>`;
+ finishRes(res,h);
+ SRHOLD=false;srSay('half',timed?`${capped?'At least ':''}${N} inns within ${RAD} minutes of ${tnPlain}.`:`${N} inns within about ${about} of ${tnPlain}, in a straight line.`)}
+const mapVisible=()=>{const r=svg.getBoundingClientRect();return r.height?Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height:0};
 async function showRoads(id){
- if(SEL===id){SEL=null;LEGS=null;drawMap();doUpdate();return}
+ REFOCUS=id;
+ if(SEL===id){SEL=null;LEGS=null;TOMAP=false;drawMap();doUpdate();return}
  const i=BYID.get(id);if(!i)return;SEL=id;
  try{const [ra,rb]=await Promise.all([GEO.route(A,i),GEO.route(B,i)]);LEGS=[[ra.coords,'var(--ink)'],[rb.coords,'var(--blue)']]}catch(e){LEGS=null}
+ // no auto-scroll: offer a link to the map only when the map is mostly out of view
+ TOMAP=mapVisible()<.4;
  WHOLE=false;drawMap();doUpdate()}
-document.getElementById('results').addEventListener('click',e=>{const r=e.target.closest('[data-roads]');if(r)return showRoads(r.dataset.roads);const b=e.target.closest('[data-open]');if(b)openCard(b.dataset.open);if(e.target.closest('[data-clear]'))clearF();if(e.target.closest('[data-all]')){showAll=true;update()}});
+document.getElementById('results').addEventListener('click',e=>{const m=e.target.closest('[data-tomap]');if(m){e.preventDefault();svg.scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'});svg.focus({preventScroll:true});return}
+ const r=e.target.closest('[data-roads]');if(r)return showRoads(r.dataset.roads);const b=e.target.closest('[data-open]');if(b)openCard(b.dataset.open,'results');if(e.target.closest('[data-clear]'))clearF();if(e.target.closest('[data-all]')){showAll=true;update()}});
 
 /* ---------- register ---------- */
 const out=document.getElementById('out'),picked=document.getElementById('picked');
 function cardHTML(i){const warn=i.status==='renovating'?'Under renovation':i.src==='curated'&&i.status==='check'?'Check status':'';
- const tt=TIMES.get(i.id),dist=tt?`<p class="small">Drive from A ${fmtT(tt.a)} · from B ${fmtT(tt.b)}</p>`:A&&B?`<p class="small">As the crow flies: A ${mi(hav(A,i))} · B ${mi(hav(B,i))}</p>`:'';
- return`<article class="card" tabindex="0" data-id="${esc(i.id)}" aria-label="${esc(i.name)}, ${esc(i.town)}, ${esc(ABBR[i.state])}, built ${yr(i)}. Press Enter to pin its story."><div class="inner">
+ const tt=TIMES.get(i.id),dist=tt?`<p class="small">Total drive: A ${fmtT(tt.a)} · B ${fmtT(tt.b)}</p>`:A&&B?`<p class="small">As the crow flies: A ${mi(hav(A,i))} · B ${mi(hav(B,i))}</p>`:'';
+ const foods=i.food.filter(f=>f!=='Not recorded').map(esc).join(', ');
+ return`<article class="card" data-id="${esc(i.id)}"><button class="vh pinb" type="button" aria-pressed="false">Read the story of ${esc(i.name)}</button><div class="inner">
  <div class="face front"><div class="perf"><div class="pic">${i.image?`<img src="${esc(i.image)}" alt="">`:plate(i)}</div><div class="pm">${ring('pm'+i.id,'IN INNS · REGISTERED · '+i.state+' · ',i.state,'MMXXVI')}</div></div>
   <div class="body"><h3>${esc(i.name)}</h3><div class="where">${esc(i.town)}, ${esc(ABBR[i.state])}</div>
-  <div class="tags">${esc(i.typology)} · ${i.food.map(esc).join(', ')}${i.rooms?'':' · Dining only'}${warn?` · <span class="warn">${warn}</span>`:''}</div>
+  <div class="tags">${esc(i.typology)}${foods?' · '+foods:''}${i.rooms?'':' · Dining only'}${warn?` · <span class="warn">${warn}</span>`:''}</div>
   ${ageBar(i)}</div></div>
- <div class="face back"><span class="pinned">Pinned</span><h3>${esc(i.name)}</h3><div class="where">${yr(i)} · ${esc(i.town)}, ${esc(i.state)}</div>
+ <div class="face back" inert><span class="pinned">Pinned</span><h3>${esc(i.name)}</h3><div class="where">${yr(i)} · ${esc(i.town)}, ${esc(i.state)}</div>
   <p>${esc(i.overview)}</p>${i.facts.length?`<h4>Worth knowing</h4><ul>${i.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
-  ${i.statusNote?`<p class="small" style="color:var(--red)">${esc(i.statusNote)}</p>`:''}${dist}
-  <div class="src">${i.src==='curated'?'Written for In Inns from inn histories and public sources.':'Source: iloveinns.com historic inns index.'} <span class="hintc">Click to pin or unpin.</span></div></div>
+  ${i.statusNote?`<p class="small" style="color:var(--red-text)">${esc(i.statusNote)}</p>`:''}${dist}
+  <div class="src">${i.src==='curated'?'Written for In Inns from inn histories and public sources.':'Source: iloveinns.com historic inns index.'}</div></div>
  </div></article>`}
 function filtered(){const L=INNS.filter(i=>pass(i));const by={old:(a,b)=>a.year-b.year,new:(a,b)=>b.year-a.year,az:(a,b)=>a.name.localeCompare(b.name),st:(a,b)=>ORDER.indexOf(a.state)-ORDER.indexOf(b.state)||a.town.localeCompare(b.town)}[F.sort];return L.sort(by)}
 function renderIso(L){
  const c=[['1600s',1600,1699],['1700s',1700,1799],['1800s',1800,1899],['1900–1926',1900,1926]].map(([l,a,b])=>[l,L.filter(i=>i.year>=a&&i.year<=b).length]);
  const mx=Math.max(1,...c.map(x=>x[1]));
  const old=L.length?L.reduce((a,b)=>a.year<=b.year?a:b):null,yng=L.length?L.reduce((a,b)=>a.year>=b.year?a:b):null;
- document.getElementById('iso').innerHTML=`<div><h4>Inns by century built</h4><div class="cbars">${c.map(([l,n])=>`<div><b>${n}</b><i style="height:${Math.max(1,n/mx*100)*.72}%"></i><span>${l}</span></div>`).join('')}</div></div>
- <div><h4>Oldest and youngest</h4><p style="margin:0;font-size:15px">${old?`<b>${esc(old.name)}</b>, ${esc(old.town)}, ${yr(old)}<br><b>${esc(yng.name)}</b>, ${esc(yng.town)}, ${yr(yng)}`:'–'}</p>
- <h4 style="margin-top:28px">In the register</h4><p style="margin:0;font:700 clamp(40px,5vw,64px)/1 Epilogue,sans-serif;letter-spacing:-.04em">${L.length.toLocaleString('en-US')}</p><p class="small" style="margin:4px 0 0">inns match your filters, ${L.filter(i=>i.src==='curated').length} with written stories</p></div>`}
-function render(){const L=filtered();
- document.getElementById('count').textContent=`Showing ${Math.min(L.length,VIEW==='cards'?SHOWN:L.length).toLocaleString('en-US')} of ${L.length.toLocaleString('en-US')} matching · ${INNS.length.toLocaleString('en-US')} in the register`;
- renderIso(L);
+ document.getElementById('iso').innerHTML=`<div><h3>Inns by century built</h3><div class="cbars">${c.map(([l,n])=>`<div><b>${n}</b><i style="height:${Math.max(1,n/mx*100)*.72}%"></i><span>${l}</span></div>`).join('')}</div></div>
+ <div><h3>Oldest and youngest</h3><p style="margin:0;font-size:15px">${old?`<b>${esc(old.name)}</b>, ${esc(old.town)}, ${yr(old)}<br><b>${esc(yng.name)}</b>, ${esc(yng.town)}, ${yr(yng)}`:'–'}</p>
+ <h3 style="margin-top:28px">In the register</h3><div style="margin:0;font:700 clamp(40px,5vw,64px)/1 Epilogue,sans-serif;letter-spacing:-.04em">${L.length.toLocaleString('en-US')}</div><p class="small" style="margin:4px 0 0">inns match your filters, ${L.filter(i=>i.src==='curated').length} with written stories</p></div>`}
+function liveCounts(){
+ for(const b of document.querySelectorAll('#states [data-st]')){const s=b.dataset.st,n=INNS.filter(i=>i.state===s&&pass(i,{skipState:true})).length;b.querySelector('b').textContent=n;b.setAttribute('aria-label',`${ABBR[s]}, ${n} inns match`);b.classList.toggle('zero',!n)}
+ for(const b of document.querySelectorAll('#foods [data-fd]')){const f=b.dataset.fd,n=INNS.filter(i=>pass(i,{skipFood:true})&&i.food.includes(f)).length;b.querySelector('b').textContent=n;b.classList.toggle('zero',!n)}}
+function render(note){const L=filtered(),x=Math.min(L.length,SHOWN);
+ document.getElementById('count').textContent=`${note?note+' ':''}Showing ${x.toLocaleString('en-US')} of ${L.length.toLocaleString('en-US')} matching · ${INNS.length.toLocaleString('en-US')} in the register`;
+ document.getElementById('sortF').hidden=VIEW==='index';
+ srSay('reg',`${note?note+' ':''}Showing ${x.toLocaleString('en-US')} of ${L.length.toLocaleString('en-US')} inns.`);
+ liveCounts();renderIso(L);
  if(!L.length){out.innerHTML=`<div class="empty">No inns match these filters.<br><button class="link" type="button" data-clear>Clear filters</button></div>`;return}
- if(VIEW==='cards'){out.innerHTML=`<div class="grid">${L.slice(0,SHOWN).map(cardHTML).join('')}</div>${L.length>SHOWN?`<div class="pager"><button class="btn" type="button" data-more>Show ${Math.min(48,L.length-SHOWN)} more</button></div>`:''}`}
+ if(VIEW==='cards'){out.innerHTML=`<div class="grid">${L.slice(0,SHOWN).map(cardHTML).join('')}</div>${L.length>SHOWN?`<div class="pager"><button class="btn" type="button" data-more>Show ${Math.min(PAGE(),L.length-SHOWN)} more</button></div>`:''}`}
  else{const k=IDXSORT.k,d=IDXSORT.d;const M=[...L].sort((a,b)=>(k==='year'?a.year-b.year:String(a[k]).localeCompare(String(b[k])))*d);
   const th=(key,lab,cls='')=>`<th class="${cls}" aria-sort="${k===key?(d>0?'ascending':'descending'):'none'}"><button type="button" data-sort="${key}">${lab}${k===key?(d>0?' ↑':' ↓'):''}</button></th>`;
-  out.innerHTML=`<div class="scroll"><table class="idx"><thead><tr>${th('name','Inn')}${th('town','Town')}${th('state','State')}${th('year','Built','y')}${th('typology','Typology','hide')}</tr></thead><tbody>${M.map(i=>`<tr><td><button type="button" data-open="${esc(i.id)}">${esc(i.name)}</button>${i.src==='curated'?' <span class="small">★</span>':''}</td><td>${esc(i.town)}</td><td>${i.state}</td><td class="y">${yr(i)}</td><td class="hide">${esc(i.typology)}</td></tr>`).join('')}</tbody></table></div><p class="small">★ has a written story.</p>`}}
-function toggle(c){if(!c)return;const on=!c.classList.contains('lock');c.classList.toggle('lock',on);if(!on)c.classList.add('nohover');c.setAttribute('aria-pressed',on)}
+  out.innerHTML=`<div class="scroll"><table class="idx"><thead><tr>${th('name','Inn')}${th('town','Town')}${th('state','State')}${th('year','Built','y')}${th('typology','Typology','hide')}</tr></thead><tbody>${M.slice(0,SHOWN).map(i=>`<tr><td><button type="button" data-open="${esc(i.id)}">${esc(i.name)}</button>${i.src==='curated'?' <span class="small">★</span>':''}</td><td>${esc(i.town)}</td><td>${i.state}</td><td class="y">${yr(i)}</td><td class="hide">${esc(i.typology)}</td></tr>`).join('')}</tbody></table></div><p class="small key">${KEY}</p>${L.length>SHOWN?`<div class="pager"><button class="btn" type="button" data-more>Show ${Math.min(PAGE(),L.length-SHOWN)} more</button></div>`:''}`}}
+function toggle(c,force){if(!c||c.closest('#picked'))return;const on=force??!c.classList.contains('lock');c.classList.toggle('lock',on);if(!on)c.classList.add('nohover');
+ c.querySelector('.pinb')?.setAttribute('aria-pressed',on);c.querySelector('.front').inert=on;c.querySelector('.back').inert=!on}
 for(const box of[out,picked]){
- box.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))return clearF();if(e.target.closest('[data-more]')){SHOWN+=48;return render()}
+ box.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))return clearF();if(e.target.closest('[data-more]')){SHOWN+=PAGE();return render()}
   const s=e.target.closest('[data-sort]');if(s){IDXSORT={k:s.dataset.sort,d:IDXSORT.k===s.dataset.sort?-IDXSORT.d:1};return render()}
-  const o=e.target.closest('[data-open]');if(o)return openCard(o.dataset.open);
-  if(e.target.closest('[data-unpick]')){picked.innerHTML='';return}
+  const o=e.target.closest('[data-open]');if(o)return openCard(o.dataset.open,'index');
+  if(e.target.closest('[data-back]'))return goBack();
+  if(e.target.closest('[data-unpick]')){picked.innerHTML='';return goBack(true)}
   toggle(e.target.closest('.card'))});
- box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();toggle(e.target)}});
+ box.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(box===picked&&picked.firstChild){e.preventDefault();return goBack()}
+  const c=e.target.closest('.card.lock');if(c){e.preventDefault();toggle(c,false);c.querySelector('.pinb').focus()}});
  box.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.classList.remove('nohover')});}
-function openCard(id){const i=BYID.get(id);if(!i)return;
- picked.innerHTML=`<div class="lab"><b>Selected from the map</b><button class="link" type="button" data-unpick>Close</button></div>${cardHTML(i)}`;
- const c=picked.querySelector('.card');c.classList.add('lock','hl');
- picked.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});c.focus({preventScroll:true})}
+function openCard(id,from='results'){const i=BYID.get(id);if(!i)return;
+ const ae=document.activeElement;BACK={el:ae&&ae!==document.body&&!picked.contains(ae)?ae:null,id,from};
+ const lab={results:'From your halfway results',map:'From the map',index:'From the index'}[from]||'From your halfway results',to=from==='index'?'the index':from==='map'?'the map':'your results';
+ picked.innerHTML=`<div class="lab"><b>${lab}</b><span class="acts"><button class="link" type="button" data-back>← Back to ${to}</button><button class="link" type="button" data-unpick>Close</button></span></div>${cardHTML(i)}`;
+ const c=picked.querySelector('.card');c.classList.add('lock','hl');c.querySelector('.pinb').remove();c.querySelector('.front').inert=true;
+ const bk=c.querySelector('.back');bk.inert=false;const h=bk.querySelector('h3');h.tabIndex=-1;
+ picked.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});h.focus({preventScroll:true})}
+/* back to whatever opened the card: the same button if it still exists, else its row, else the section */
+function goBack(stay){if(!BACK)return;const box=BACK.from==='index'?out:BACK.from==='map'?svg:document.getElementById('results');let el=BACK.el;
+ if(!el||!el.isConnected)el=BACK.from==='map'?svg:box.querySelector(`[data-open="${CSS.escape(BACK.id)}"]`);
+ if(!el){el=box;if(!el.hasAttribute('tabindex'))el.tabIndex=-1}
+ if(!stay)el.scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'});el.focus({preventScroll:true})}
 
 function buildFilters(){
  document.getElementById('typ').innerHTML+=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
  document.getElementById('states').className='stiles';
- document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06,n=INNS.filter(i=>i.state===s).length;return`<button type="button" class="stile stamp" aria-pressed="false" data-st="${s}" aria-label="${ABBR[s]}, ${n} inns"><span class="sv" style="background:var(--s${s})"><i class="vg" style="--m:${VIG[s]}"></i><b>${n}</b>${MOTTO[s]?`<span class="mot">“${MOTTO[s]}”</span>`:''}<svg class="mini" viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--card)"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/60}"/></svg><svg class="cx" viewBox="0 0 100 100" aria-hidden="true">${ringIn('cx'+s,'SELECTED · IN INNS · ','✓ '+s,'')}</svg></span><span class="nm">${ABBR[s]}</span></button>`}).join('');
+ document.getElementById('states').innerHTML=ORDER.map(s=>{const b=BBOX[s],p=Math.max(b[2]-b[0],b[3]-b[1])*.06,n=INNS.filter(i=>i.state===s).length;return`<button type="button" class="stile stamp" aria-pressed="false" data-st="${s}" aria-label="${ABBR[s]}, ${n} inns match"><span class="sv" style="--sc:var(--s${s});background:var(--sc)"><i class="vg" style="--m:${VIG[s]}"></i><b>${n}</b>${MOTTO[s]?`<span class="mot"><span>“${MOTTO[s]}”</span></span>`:''}<svg class="mini" viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="${STATES[s]}" fill="var(--card)"/><path d="${STATES[s]}" fill="url(#cp${s})" stroke="var(--ink)" stroke-width="${Math.max(b[2]-b[0],b[3]-b[1])/60}"/></svg><svg class="cx" viewBox="0 0 100 100" aria-hidden="true">${ringIn('cx'+s,'SELECTED · IN INNS · ','✓ '+s,'')}</svg></span><span class="nm">${ABBR[s]}</span></button>`}).join('');
  const foods=[...new Set(INNS.flatMap(i=>i.food))].sort((a,b)=>(a==='Not recorded')-(b==='Not recorded')||a.localeCompare(b));
  document.getElementById('foods').className='stiles ftiles';
- document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="stile" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 100 100" aria-hidden="true">${FOODI[f]||FOODI['Not recorded']}</svg><b>${INNS.filter(i=>i.food.includes(f)).length}</b><span>${esc(f)}</span></button>`).join('');
- const ys=INNS.map(i=>i.year),mn=Math.min(...ys),mx=Math.max(...ys);
- for(const id of['y0','y1']){const el=document.getElementById(id);el.min=mn;el.max=mx;el.placeholder=id==='y0'?mn:mx}
+ document.getElementById('foods').innerHTML=foods.map(f=>`<button type="button" class="stile" aria-pressed="false" data-fd="${esc(f)}"><svg viewBox="0 0 100 100" aria-hidden="true">${FOODI[f]||FOODI['Not recorded']}</svg><b>${INNS.filter(i=>i.food.includes(f)).length}</b><span>${f==='Not recorded'?'No food data':esc(f)}</span></button>`).join('');
+ const ys=INNS.map(i=>i.year);YMIN=Math.min(...ys);YMAX=Math.max(...ys);
+ for(const id of['y0','y1']){const el=document.getElementById(id);el.min=YMIN;el.max=YMAX;el.placeholder=id==='y0'?'From':'To'}
+ document.getElementById('yHint').textContent=`Built between ${YMIN} and ${YMAX}`;
  buildRad()}
 function buildRad(){document.getElementById('rad').innerHTML=RADS.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===RAD}">${r} min</button>`).join('')}
-function refresh(){SHOWN=48;showAll=false;render();update()}
+function refresh(note){SHOWN=PAGE();showAll=false;render(note);update()}
 function clearF(){F.q='';F.typ='';F.y0=F.y1=null;F.states.clear();F.foods.clear();F.told=false;
  for(const id of['q','y0','y1'])document.getElementById(id).value='';document.getElementById('typ').value='';document.getElementById('told').checked=false;
- document.querySelectorAll('#states .chip,#foods .chip').forEach(b=>b.setAttribute('aria-pressed','false'));refresh()}
+ document.querySelectorAll('#states [data-st],#foods [data-fd]').forEach(b=>b.setAttribute('aria-pressed','false'));refresh()}
 function bind(){
  cA=combo('A','A');cB=combo('B','B');
- document.getElementById('swap').addEventListener('click',()=>{[A,B]=[B,A];cA.fill(A);cB.fill(B);T=100-T;document.getElementById('t').value=T;store.set('A',A&&{name:A.name,s:A.s});store.set('B',B&&{name:B.name,s:B.s});update()});
+ document.getElementById('swap').addEventListener('click',()=>{[A,B]=[B,A];cA.fill(A);cB.fill(B);T=100-T;document.getElementById('t').value=T;store.set('t',T);
+  const sv=o=>o&&{name:o.name,s:o.s,lat:o.lat,lng:o.lng};store.set('A',sv(A));store.set('B',sv(B));
+  // the road is the same road: reverse it in place instead of fetching it again, so the meeting point does not move
+  if(typeof RT!=='undefined'){if(RT&&A&&B)RT={...RT,coords:[...RT.coords].reverse(),durs:[...RT.durs].reverse(),key:`${A.lat},${A.lng};${B.lat},${B.lng}`};LEGS=null;SEL=null}
+  if(typeof TIMES!=='undefined')for(const [k,v] of TIMES)TIMES.set(k,{...v,a:v.b,b:v.a});
+  update()});
  const tr=document.getElementById('t');tr.addEventListener('input',()=>{T=+tr.value;store.set('t',T);update()});
  document.getElementById('even').addEventListener('click',()=>{T=50;tr.value=50;store.set('t',T);update()});
  document.getElementById('rad').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;RAD=+b.dataset.r;showAll=false;store.set('radm',RAD);document.querySelectorAll('#rad .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));update()});
  let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();refresh()},250)});
  document.getElementById('typ').addEventListener('change',e=>{F.typ=e.target.value;refresh()});
- document.getElementById('sort').addEventListener('change',e=>{F.sort=e.target.value;SHOWN=48;render()});
+ document.getElementById('sort').addEventListener('change',e=>{F.sort=e.target.value;SHOWN=PAGE();render()});
  document.getElementById('told').addEventListener('change',e=>{F.told=e.target.checked;refresh()});
- for(const id of['y0','y1'])document.getElementById(id).addEventListener('change',e=>{F[id]=e.target.value===''?null:+e.target.value;refresh()});
- document.getElementById('states').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=b.dataset.st,on=!F.states.has(s);on?F.states.add(s):F.states.delete(s);b.setAttribute('aria-pressed',on);SHOWN=48;render()});
+ for(const id of['y0','y1'])document.getElementById(id).addEventListener('change',()=>{const e0=document.getElementById('y0'),e1=document.getElementById('y1');
+  const cl=el=>{if(el.value==='')return null;const v=Math.round(+el.value);if(!isFinite(v)){el.value='';return null}const c=Math.min(YMAX,Math.max(YMIN,v));el.value=c;return c};
+  let a=cl(e0),b=cl(e1),note='';if(a!=null&&b!=null&&a>b){[a,b]=[b,a];e0.value=a;e1.value=b;note=`Years swapped to ${a}–${b}.`}
+  F.y0=a;F.y1=b;refresh(note)});
+ document.getElementById('states').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=b.dataset.st,on=!F.states.has(s);on?F.states.add(s):F.states.delete(s);b.setAttribute('aria-pressed',on);SHOWN=PAGE();render()});
  document.getElementById('foods').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(!b)return;const s=b.dataset.fd,on=!F.foods.has(s);on?F.foods.add(s):F.foods.delete(s);b.setAttribute('aria-pressed',on);refresh()});
- document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VIEW=b.dataset.v;document.querySelectorAll('.views .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+ document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='index'&&VIEW!=='index')IDXSORT={old:{k:'year',d:1},new:{k:'year',d:-1},az:{k:'name',d:1},st:{k:'state',d:1}}[F.sort];VIEW=b.dataset.v;SHOWN=PAGE();document.querySelectorAll('.views .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
  document.getElementById('clear').addEventListener('click',clearF)}
 
 for(const t of document.querySelectorAll('.kicker .tog')){const id=t.getAttribute('aria-controls'),b=document.getElementById(id),k=t.closest('.kicker');
  const setOpen=o=>{b.hidden=!o;t.setAttribute('aria-expanded',o);k.classList.toggle('closed',!o);store.set('sec-'+id,o);if(o&&id==='sb1')requestAnimationFrame(()=>drawMap&&drawMap())};
  if(store.get('sec-'+id)===false)setOpen(false);t.addEventListener('click',()=>setOpen(b.hidden))}
-document.getElementById('tpause').addEventListener('click',e=>{const p=document.body.classList.toggle('paused');e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p)});
+document.getElementById('tpause').addEventListener('click',e=>{const p=document.body.classList.toggle('paused');e.currentTarget.setAttribute('aria-pressed',p)});
 document.getElementById('dateline').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 Promise.all([fetch('data/inns.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/towns.json').then(r=>{if(!r.ok)throw r;return r.json()})]).then(([inns,towns])=>{
  INNS=inns;document.getElementById('tally').textContent=`${INNS.length.toLocaleString('en-US')} inns, 100 years or older`;for(const i of INNS){i._s=norm(i.name+' '+i.town+' '+(ABBR[i.state]||''));BYID.set(i.id,i)}
@@ -765,8 +856,13 @@ Promise.all([fetch('data/inns.json').then(r=>{if(!r.ok)throw r;return r.json()})
  const find=o=>o&&TOWNS.find(t=>t.name===o.name&&t.s===o.s);
  const ok=o=>o&&typeof o.lat==='number'&&typeof o.lng==='number'?o:null;const tw=o=>o?{name:o.name+', '+o.s,s:o.s,lat:o.lat,lng:o.lng}:null;
  A=ok(store.get('A'))||tw(find({name:'Boston',s:'MA'}));B=ok(store.get('B'))||tw(find({name:'Albany',s:'NY'}));
+ EXAMPLE=!ok(store.get('A'))||!ok(store.get('B'));
  const st=store.get('t');if(typeof st==='number'&&st>=10&&st<=90){T=st;document.getElementById('t').value=T}
- cA.fill(A);cB.fill(B);render();update();
+ cA.fill(A);cB.fill(B);if(EXAMPLE)cA.note('Example trip. Type over it with your own addresses.');
+ const nCur=INNS.filter(i=>i.src==='curated').length;
+ document.getElementById('regKey').innerHTML=KEY;
+ document.getElementById('srcLine').textContent=`Sources: ${nCur} inns researched for In Inns (December 2026); ${(INNS.length-nCur).toLocaleString('en-US')} from the iloveinns.com historic inns index (retrieved 2026). ${DRIVE_NOTE}`;
+ render();update();
  const cur=INNS.filter(i=>i.src==='curated').sort((a,b)=>a.year-b.year);
  const t1=cur.map(i=>`<span>${esc(i.name)} · ${esc(i.town)} · ${yr(i)}<b></b></span>`).join('');
  document.querySelector('#t1 .tr').innerHTML=t1+t1;
