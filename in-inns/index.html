@@ -177,6 +177,30 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .group h4{font-size:13px;font-weight:600;margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .group h4 i{display:inline-block;width:16px;border-top:1.5px dashed var(--red)}
 .res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:56px}
+
+/* ---- full-width map; trip controls above, map buttons on the map (chosen in layout tests) ---- */
+html,body{overflow-x:clip}
+.mapcol{position:relative}
+.maprow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.maprow .legend{margin:0;flex:1 1 320px}
+.maprow .zb{display:inline-flex}
+.maprow .zb .chip:first-child{border-radius:999px 0 0 999px}.maprow .zb .chip:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
+.mpan{position:absolute;left:14px;bottom:14px;z-index:3;display:grid!important;grid-template-columns:repeat(4,44px);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--ink);padding:4px}
+.mpan[hidden]{display:none!important}
+.mpan .chip{border-radius:0!important;margin:0!important}
+.zb .chip:focus-visible{position:relative;z-index:2}
+@media(min-width:901px){
+ .tool{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,56px);row-gap:22px;align-items:end;
+  grid-template-areas:"who who who" "split split rad" "note note note" "map map map" "leg leg leg"}
+ .panel,.mapcol{display:contents}
+ .who{grid-area:who;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:28px;align-items:start}
+ .who .swap{align-self:center;margin-top:22px;justify-self:center}
+ .split{grid-area:split}.radw{grid-area:rad;align-self:end}.pnote{grid-area:note}
+ .mapbox{grid-area:map;width:100vw;margin-inline:calc(50% - 50vw);aspect-ratio:auto;height:clamp(460px,calc(100svh - 120px),800px);max-height:none;border-block:2px solid var(--ink)}
+ .maprow{grid-area:leg}
+ .mapctl{grid-area:map;align-self:start;justify-self:end;z-index:3;margin:16px calc(50% - 50vw + 16px) 0 0;flex-wrap:nowrap;background:color-mix(in srgb,var(--card) 92%,transparent);padding:6px;border:1px solid var(--ink)}
+}
+@media(max-width:900px){.mapctl{margin-bottom:-6px}.maprow .dragh{display:none}}
 /* consecutive single-inn bands pair up side by side */
 .resbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
 .resbody>*{grid-column:1/-1}
@@ -315,7 +339,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer b{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
 footer .wm{font:400 44px/1 Kihim,Georgia,serif;color:var(--ink)}
 footer a{color:var(--ink)}
-@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.tool{gap:24px}.panel{display:contents}.who{order:-2}.mapcol{order:-1}.mapbox{max-height:none}.mapctl .small{display:none}}
+@media(max-width:900px){.tool,.lead,.iso{grid-template-columns:minmax(0,1fr)}.tool{gap:24px}.panel{display:contents}.mapbox{max-height:none}.mapctl .small{display:none}}
 @media(max-width:600px){.idx .hide{display:none}.cart{max-width:calc(100% - 150px)}.cart b{font-size:15px}.mast .ear span:nth-child(2),.mast .ear span:nth-child(3){display:none}.mast .ear{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
@@ -355,23 +379,23 @@ footer a{color:var(--ink)}
     <div class="drives"><div>A travels<strong id="dA">–</strong></div><div>B travels<strong id="dB">–</strong></div></div>
     <div class="bar" aria-hidden="true"><i id="barA" style="background:var(--ink)"></i><i id="barB" style="background:var(--blue)"></i></div>
    </div>
-   <div><div class="label" id="radLbl" style="margin-bottom:10px">Drive time from the meeting point</div><div class="chips" role="group" aria-labelledby="radLbl" id="rad"></div></div>
-   <p class="small" style="margin:0"><span id="fNote"></span></p>
+   <div class="radw"><div class="label" id="radLbl" style="margin-bottom:10px">Drive time from the meeting point</div><div class="chips" role="group" aria-labelledby="radLbl" id="rad"></div></div>
+   <p class="small pnote" style="margin:0"><span id="fNote"></span></p>
   </div>
-  <div class="mapcol"><div class="mapbox">
-   <svg id="map" role="img" tabindex="0" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns. Every numbered inn is also in the list below."></svg>
-   <div class="cart" id="cart"><b>The halfway map</b><span>Each dot an inn of 100 years or more</span></div>
-   <div class="tip" id="tip" hidden></div>
-  </div>
-  <div class="legend" id="legend"></div>
+  <div class="mapcol">
   <div class="mapctl" role="group" aria-label="Map view">
    <button class="chip" type="button" data-view="trip" aria-pressed="true">Zoom to trip</button>
    <button class="chip" type="button" data-view="whole" aria-pressed="false">Whole region</button>
    <span class="zb"><button class="chip" type="button" data-zoom="1" aria-label="Zoom in">+</button><button class="chip" type="button" data-zoom="-1" aria-label="Zoom out">−</button></span>
-   <span class="zb pan" id="pan" role="group" aria-label="Move the map" hidden><button class="chip" type="button" data-pan="0,-1" aria-label="Move map up">↑</button><button class="chip" type="button" data-pan="-1,0" aria-label="Move map left">←</button><button class="chip" type="button" data-pan="1,0" aria-label="Move map right">→</button><button class="chip" type="button" data-pan="0,1" aria-label="Move map down">↓</button></span>
-   <span class="zb" role="group" aria-label="Distance units"><button class="chip" type="button" data-unit="mi" aria-pressed="false">Miles</button><button class="chip" type="button" data-unit="km" aria-pressed="false">Km</button></span>
-   <span class="small">Drag the map to move around</span>
-  </div></div>
+  </div>
+  <div class="mapbox">
+   <svg id="map" role="img" tabindex="0" aria-label="Map of New England and eastern New York with the two starting points, the meeting point and nearby inns. Every numbered inn is also in the list below."></svg>
+   <div class="cart" id="cart"><b>The halfway map</b><span>Each dot an inn of 100 years or more</span></div>
+   <div class="tip" id="tip" hidden></div>
+   <span class="zb pan mpan" id="pan" role="group" aria-label="Move the map" hidden><button class="chip" type="button" data-pan="0,-1" aria-label="Move map up">↑</button><button class="chip" type="button" data-pan="-1,0" aria-label="Move map left">←</button><button class="chip" type="button" data-pan="1,0" aria-label="Move map right">→</button><button class="chip" type="button" data-pan="0,1" aria-label="Move map down">↓</button></span>
+  </div>
+  <div class="maprow"><div class="legend" id="legend"></div><span class="small dragh">Drag the map to move around</span><span class="zb" role="group" aria-label="Distance units"><button class="chip" type="button" data-unit="mi" aria-pressed="false">Miles</button><button class="chip" type="button" data-unit="km" aria-pressed="false">Km</button></span></div>
+</div>
  </div>
  <div class="results" id="results"></div>
  <p id="sr" class="vh" role="status"></p>
@@ -603,7 +627,7 @@ function drawMap(){
  let {x0,y0,x1,y1}=BASE;const pts=[A,B].filter(Boolean).map(t=>P(t.lat,t.lng));
  if(RT)for(const c of thin(RT.coords,80))pts.push(P(c[1],c[0]));
  if(A&&B&&mid&&!WHOLE){const [mx,my]=P(mid.lat,mid.lng),r=RAD*.75*U;pts.push([mx-r,my-r],[mx+r,my+r]);for(const n of WITHIN.slice(0,20))pts.push(P(n.i.lat,n.i.lng));
-  x0=Math.min(...pts.map(p=>p[0]))-60;x1=Math.max(...pts.map(p=>p[0]))+60;y0=Math.min(...pts.map(p=>p[1]))-70;y1=Math.max(...pts.map(p=>p[1]))+60}
+  x0=Math.min(...pts.map(p=>p[0]))-60;x1=Math.max(...pts.map(p=>p[0]))+60;y0=Math.min(...pts.map(p=>p[1]))-120;y1=Math.max(...pts.map(p=>p[1]))+60}
  else for(const [x,y] of pts){x0=Math.min(x0,x-40);y0=Math.min(y0,y-40);x1=Math.max(x1,x+40);y1=Math.max(y1,y+40)}
  const cw=svg.clientWidth||600,ch=svg.clientHeight||600,ar=cw/ch;let W=Math.max(x1-x0,240),H=Math.max(y1-y0,240);
  let cx=(x0+x1)/2+PAN[0],cy=(y0+y1)/2+PAN[1];if(W/H<ar)W=H*ar;else H=W/ar;W/=ZOOM;H/=ZOOM;x0=cx-W/2;y0=cy-H/2;x1=x0+W;y1=y0+H;VB={x0,y0,W,H};
