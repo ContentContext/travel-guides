@@ -1,0 +1,37 @@
+[
+{
+"state": "ME",
+"bird": "Black-capped chickadee",
+"file": "ME.svg"
+},
+{
+"state": "MA",
+"bird": "Black-capped chickadee",
+"file": "MA.svg"
+},
+{
+"state": "NH",
+"bird": "Purple finch",
+"file": "NH.svg"
+},
+{
+"state": "VT",
+"bird": "Hermit thrush",
+"file": "VT.svg"
+},
+{
+"state": "RI",
+"bird": "Rhode Island Red",
+"file": "RI.svg"
+},
+{
+"state": "CT",
+"bird": "American robin",
+"file": "CT.svg"
+},
+{
+"state": "NY",
+"bird": "Eastern bluebird",
+"file": "NY.svg"
+}
+]

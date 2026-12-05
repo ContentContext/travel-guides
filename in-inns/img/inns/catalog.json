@@ -1,0 +1,925 @@
+[
+{
+"n": 1,
+"file": "inn-001.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 2,
+"file": "inn-002.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 3,
+"file": "inn-003.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 4,
+"file": "inn-004.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 5,
+"file": "inn-005.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 6,
+"file": "inn-006.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 7,
+"file": "inn-007.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 8,
+"file": "inn-008.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 9,
+"file": "inn-009.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 10,
+"file": "inn-010.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 11,
+"file": "inn-011.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 12,
+"file": "inn-012.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 13,
+"file": "inn-013.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 14,
+"file": "inn-014.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 15,
+"file": "inn-015.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 16,
+"file": "inn-016.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 17,
+"file": "inn-017.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 18,
+"file": "inn-018.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 19,
+"file": "inn-019.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 20,
+"file": "inn-020.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 21,
+"file": "inn-021.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 22,
+"file": "inn-022.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 23,
+"file": "inn-023.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 24,
+"file": "inn-024.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 25,
+"file": "inn-025.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 26,
+"file": "inn-026.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 27,
+"file": "inn-027.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 28,
+"file": "inn-028.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 29,
+"file": "inn-029.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 30,
+"file": "inn-030.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 31,
+"file": "inn-031.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 32,
+"file": "inn-032.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 33,
+"file": "inn-033.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 34,
+"file": "inn-034.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 35,
+"file": "inn-035.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 36,
+"file": "inn-036.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 37,
+"file": "inn-037.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 38,
+"file": "inn-038.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 39,
+"file": "inn-039.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 40,
+"file": "inn-040.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 41,
+"file": "inn-041.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 42,
+"file": "inn-042.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 43,
+"file": "inn-043.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 44,
+"file": "inn-044.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 45,
+"file": "inn-045.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 46,
+"file": "inn-046.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 47,
+"file": "inn-047.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 48,
+"file": "inn-048.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 49,
+"file": "inn-049.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 50,
+"file": "inn-050.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 51,
+"file": "inn-051.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 52,
+"file": "inn-052.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 53,
+"file": "inn-053.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 54,
+"file": "inn-054.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 55,
+"file": "inn-055.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 56,
+"file": "inn-056.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 57,
+"file": "inn-057.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 58,
+"file": "inn-058.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 59,
+"file": "inn-059.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 60,
+"file": "inn-060.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 61,
+"file": "inn-061.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 62,
+"file": "inn-062.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 63,
+"file": "inn-063.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 64,
+"file": "inn-064.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 65,
+"file": "inn-065.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 66,
+"file": "inn-066.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 67,
+"file": "inn-067.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 68,
+"file": "inn-068.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 69,
+"file": "inn-069.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 70,
+"file": "inn-070.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 71,
+"file": "inn-071.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 72,
+"file": "inn-072.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 73,
+"file": "inn-073.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 74,
+"file": "inn-074.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 75,
+"file": "inn-075.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 76,
+"file": "inn-076.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 77,
+"file": "inn-077.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 78,
+"file": "inn-078.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 79,
+"file": "inn-079.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 80,
+"file": "inn-080.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 81,
+"file": "inn-081.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 82,
+"file": "inn-082.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 83,
+"file": "inn-083.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 84,
+"file": "inn-084.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 85,
+"file": "inn-085.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 86,
+"file": "inn-086.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+},
+{
+"n": 87,
+"file": "inn-087.svg",
+"family": "Coaching inn",
+"typologies": [
+"Stagecoach inn",
+"Country inn",
+"Village inn"
+]
+},
+{
+"n": 88,
+"file": "inn-088.svg",
+"family": "Cape Cod house",
+"typologies": [
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 89,
+"file": "inn-089.svg",
+"family": "Saltbox",
+"typologies": [
+"Colonial tavern",
+"Bed & breakfast"
+]
+},
+{
+"n": 90,
+"file": "inn-090.svg",
+"family": "Dutch gambrel",
+"typologies": [
+"Country inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 91,
+"file": "inn-091.svg",
+"family": "Greek Revival",
+"typologies": [
+"Village inn",
+"Bed & breakfast",
+"Country inn"
+]
+},
+{
+"n": 92,
+"file": "inn-092.svg",
+"family": "Connected farm",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 93,
+"file": "inn-093.svg",
+"family": "Queen Anne",
+"typologies": [
+"Bed & breakfast",
+"Seaside inn"
+]
+},
+{
+"n": 94,
+"file": "inn-094.svg",
+"family": "Second Empire",
+"typologies": [
+"Town hotel",
+"Bed & breakfast",
+"Country estate"
+]
+},
+{
+"n": 95,
+"file": "inn-095.svg",
+"family": "Grand resort",
+"typologies": [
+"Grand resort"
+]
+},
+{
+"n": 96,
+"file": "inn-096.svg",
+"family": "Shingle-style cottage",
+"typologies": [
+"Seaside inn",
+"Bed & breakfast"
+]
+},
+{
+"n": 97,
+"file": "inn-097.svg",
+"family": "Brick town hotel",
+"typologies": [
+"Town hotel"
+]
+},
+{
+"n": 98,
+"file": "inn-098.svg",
+"family": "Fieldstone inn",
+"typologies": [
+"Country inn",
+"Country estate"
+]
+},
+{
+"n": 99,
+"file": "inn-099.svg",
+"family": "Georgian tavern",
+"typologies": [
+"Colonial tavern",
+"Village inn",
+"Country inn"
+]
+},
+{
+"n": 100,
+"file": "inn-100.svg",
+"family": "Federal inn",
+"typologies": [
+"Village inn",
+"Town hotel",
+"Country inn"
+]
+}
+]

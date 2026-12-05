@@ -1,0 +1,158 @@
+[
+{
+"id": "key",
+"name": "Key",
+"use": "Open now",
+"file": "key.svg"
+},
+{
+"id": "lantern",
+"name": "Lantern",
+"use": "Evening, after dark",
+"file": "lantern.svg"
+},
+{
+"id": "tankard",
+"name": "Tankard",
+"use": "Tavern fare",
+"file": "tankard.svg"
+},
+{
+"id": "quill",
+"name": "Quill & ink",
+"use": "Written story",
+"file": "quill.svg"
+},
+{
+"id": "milestone",
+"name": "Milestone",
+"use": "Distance",
+"file": "milestone.svg"
+},
+{
+"id": "signpost",
+"name": "Tavern sign",
+"use": "Colonial tavern",
+"file": "signpost.svg"
+},
+{
+"id": "coach",
+"name": "Stagecoach",
+"use": "Stagecoach inn",
+"file": "coach.svg"
+},
+{
+"id": "bed",
+"name": "Four-poster",
+"use": "Rooms",
+"file": "bed.svg"
+},
+{
+"id": "hearth",
+"name": "Hearth",
+"use": "Country inn",
+"file": "hearth.svg"
+},
+{
+"id": "candle",
+"name": "Candle",
+"use": "Year built",
+"file": "candle.svg"
+},
+{
+"id": "compass",
+"name": "Compass rose",
+"use": "Meeting point",
+"file": "compass.svg"
+},
+{
+"id": "clam",
+"name": "Clam shell",
+"use": "Seafood",
+"file": "clam.svg"
+},
+{
+"id": "fish",
+"name": "Cod",
+"use": "Seaside",
+"file": "fish.svg"
+},
+{
+"id": "cutlery",
+"name": "Fork & knife",
+"use": "Restaurant",
+"file": "cutlery.svg"
+},
+{
+"id": "wine",
+"name": "Glass & bottle",
+"use": "Fine dining",
+"file": "wine.svg"
+},
+{
+"id": "teapot",
+"name": "Teapot",
+"use": "Breakfast",
+"file": "teapot.svg"
+},
+{
+"id": "loaf",
+"name": "Loaf",
+"use": "Bakery, breakfast",
+"file": "loaf.svg"
+},
+{
+"id": "apple",
+"name": "Apple",
+"use": "Farm-to-table",
+"file": "apple.svg"
+},
+{
+"id": "maple",
+"name": "Maple leaf",
+"use": "Vermont, autumn",
+"file": "maple.svg"
+},
+{
+"id": "pine",
+"name": "White pine",
+"use": "Maine, the woods",
+"file": "pine.svg"
+},
+{
+"id": "bridge",
+"name": "Covered bridge",
+"use": "Village inn",
+"file": "bridge.svg"
+},
+{
+"id": "lighthouse",
+"name": "Lighthouse",
+"use": "Seaside inn",
+"file": "lighthouse.svg"
+},
+{
+"id": "steeple",
+"name": "Meetinghouse",
+"use": "Town hotel",
+"file": "steeple.svg"
+},
+{
+"id": "anchor",
+"name": "Anchor",
+"use": "Harbour",
+"file": "anchor.svg"
+},
+{
+"id": "horseshoe",
+"name": "Horseshoe",
+"use": "Country estate",
+"file": "horseshoe.svg"
+},
+{
+"id": "rooster",
+"name": "Weathervane",
+"use": "Grand resort",
+"file": "rooster.svg"
+}
+]
